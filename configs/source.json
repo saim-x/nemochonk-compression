@@ -1,0 +1,23 @@
+{
+  "repo": "OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored",
+  "revision": "ebe02149e9b716be26b00563031bbeed35c69ba2",
+  "runtime": "c6a808e3c4b9dfd7f1691a891137490d6046c223",
+  "shards": {
+    "consolidated-00001-of-00004.safetensors": {
+      "size": 19998636842,
+      "sha256": "df3e4b7e4724cbec304c80f1eb415aefaccd724eec3b9709407d7e73e9140d1c"
+    },
+    "consolidated-00002-of-00004.safetensors": {
+      "size": 19978548978,
+      "sha256": "ff4c7957e1b4a43ff01790ce25d56e5c56ab6ed15d376b91c8d41ce459bd49a4"
+    },
+    "consolidated-00003-of-00004.safetensors": {
+      "size": 19998712196,
+      "sha256": "17e21cae720a2a5a84490fd04e1782a42eb53f4db466ac99d2edd6fd38afdc1a"
+    },
+    "consolidated-00004-of-00004.safetensors": {
+      "size": 3314684526,
+      "sha256": "259048d286b6ba23b26c9664336be73976a7d9f296ac975420152c9a26b5bf54"
+    }
+  }
+}

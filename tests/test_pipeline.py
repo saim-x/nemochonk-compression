@@ -1,0 +1,86 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from audit import inspect_shard
+from calibration import corpus
+from prune import remap, select, write_subset
+from quant import weights
+
+
+class AuditTests(unittest.TestCase):
+    def test_header(self):
+        h = json.dumps({"a": {"data_offsets": [0, 4]}}).encode()
+        self.assertIn("a", inspect_shard(h, len(h) + 12))
+        with self.assertRaises(ValueError):
+            inspect_shard(h, len(h) + 13)
+
+    def test_calibration(self):
+        self.assertEqual(list(corpus()), list(corpus()))
+        self.assertEqual(len(list(corpus())), 44)
+
+
+class SelectionTests(unittest.TestCase):
+    def test_ties_and_order(self):
+        ids = select([1, 4, 4, 6], [1, 4, 4, 6], 2)
+        np.testing.assert_array_equal(ids, [1, 3])
+
+    def test_bad_profile(self):
+        for counts in ([0, 0], [-2, 10], [2, np.nan]):
+            with self.assertRaises(ValueError):
+                select(counts, [1, 2], 1)
+
+    def test_frequency_and_energy_differ(self):
+        self.assertEqual(select([10, 9], [1, 1000], 1).item(), 1)
+        self.assertEqual(select([10, 9], [1, 1000], 1, "frequency").item(), 0)
+
+    def test_shrinkage(self):
+        w = weights(np.array([[0, 0], [0, 100]]), np.array([0, 2]))
+        np.testing.assert_allclose(w.mean(axis=1), 1)
+        self.assertTrue(np.all(w > 0))
+
+    def test_bad_axis(self):
+        with self.assertRaises(ValueError):
+            remap("blk.0.ffn_up_exps.weight", (256, 512), {"blk.0.": {"ids": [7]}}, False)
+
+    def test_round_trip(self):
+        import gguf
+
+        with tempfile.TemporaryDirectory() as td:
+            src, dst = (Path(td) / f"{s}.gguf" for s in ("in", "out"))
+            w = gguf.GGUFWriter(src, "nemochonk")
+            w.add_uint32("nemochonk.expert_count", 512)
+            w.add_uint32("nemochonk.expert_used_count", 10)
+            w.add_array("test.tags", ["x", "y"])
+            arrays = {}
+            for name, shape in [
+                ("ffn_up_exps.weight", (512, 3, 4)),
+                ("ffn_down_exps.weight", (512, 4, 3)),
+                ("ffn_gate_inp.weight", (512, 4)),
+                ("exp_probs_b.bias", (512,)),
+                ("ffn_up_shexp.weight", (512, 4)),
+            ]:
+                value = np.arange(np.prod(shape), dtype=np.float32).reshape(shape)
+                arrays["blk.3." + name] = value
+                w.add_tensor("blk.3." + name, value)
+            w.write_header_to_file()
+            w.write_kv_data_to_file()
+            w.write_tensors_to_file()
+            w.close()
+            ids = list(range(5, 65, 5))
+            write_subset(gguf.GGUFReader(src), dst, {"blk.3.": {"ids": ids}}, len(ids))
+            rd = gguf.GGUFReader(dst)
+            self.assertEqual(rd.fields["nemochonk.expert_count"].contents(), len(ids))
+            self.assertEqual(rd.fields["nemochonk.expert_used_count"].contents(), 10)
+            self.assertEqual(rd.fields["test.tags"].contents(), ["x", "y"])
+            for t in rd.tensors:
+                expected = arrays[t.name]
+                if "shexp" not in t.name:
+                    expected = expected[ids]
+                np.testing.assert_array_equal(t.data, expected)
+            del t, rd

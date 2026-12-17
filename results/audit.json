@@ -1,0 +1,54 @@
+{
+  "header_sha256": {
+    "consolidated-00001-of-00004.safetensors": "294835d52c07ff0d6f98b59b47ed1b9a83899048ca2800d9830600a9b5b5b59c",
+    "consolidated-00002-of-00004.safetensors": "edb63be07468271b18bb98690ad589c74384faf588eaad40767ca3eea9059b8e",
+    "consolidated-00003-of-00004.safetensors": "14e096243cf97296b75c08a84d4ebfdd1bb084d8282d7a1ee3b679182a3abdd6",
+    "consolidated-00004-of-00004.safetensors": "4a2243e470db928bec741fd5b3a4eb62a53a5416ecf1a7b762ea4e0e2c75abd7"
+  },
+  "tensor_count": 60861,
+  "tensors": {
+    "other_text": 1160,
+    "mtp": 2081,
+    "routed": 57344,
+    "vision": 276
+  },
+  "payload_bytes": {
+    "other_text": 10150420926,
+    "mtp": 1878470656,
+    "routed": 47915728896,
+    "vision": 3339231232
+  },
+  "source_layer_ids": [
+    5,
+    7,
+    9,
+    12,
+    14,
+    16,
+    18,
+    21,
+    23,
+    25,
+    27,
+    30,
+    32,
+    34,
+    36,
+    39,
+    41,
+    43,
+    45,
+    48,
+    50,
+    52,
+    54,
+    57,
+    59,
+    61,
+    64,
+    66
+  ],
+  "routed_parameters": 90194313216,
+  "routed_one_bit_bytes": 11274289152,
+  "total_payload_bytes": 63283851710
+}

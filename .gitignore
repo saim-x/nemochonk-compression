@@ -1,0 +1,12 @@
+.cache/
+.venv/
+__pycache__/
+*.gguf
+*.safetensors
+*.partial
+*.log
+*.env
+.env*
+build/
+.ruff_cache/
+.pytest_cache/

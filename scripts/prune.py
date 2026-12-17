@@ -1,0 +1,167 @@
+"""Apply a single local expert permutation to weights, router and activation statistics."""
+
+import argparse
+import json
+import math
+import re
+from pathlib import Path
+
+import numpy as np
+
+PROJECTIONS = ("ffn_up_exps.weight", "ffn_down_exps.weight")
+ROUTER = ("ffn_gate_inp.weight", "exp_probs_b.bias")
+
+
+def select(count, energy, keep, method="energy"):
+    """Rank by frequency times posterior RMS activation at the down projection."""
+    count = np.asarray(count, dtype=np.float64).reshape(-1)
+    energy = np.asarray(energy, dtype=np.float64).reshape(-1)
+    if count.shape != energy.shape or not 1 <= keep <= count.size:
+        raise ValueError("Invalid shape or expert budget")
+    for x in (count, energy):
+        if not np.isfinite(x).all() or x.min() < 0 or x.sum() <= 0:
+            raise ValueError("Empty or invalid calibration")
+    mean = energy.sum() / count.sum()
+    rms = np.sqrt((energy + 8 * mean) / (count + 8))
+    score = count * rms if method == "energy" else count
+    return np.sort(np.argsort(-score, kind="stable")[:keep])
+
+
+def plan(tensors, keep, method):
+    plan = {}
+    for name, mat in tensors.items():
+        m = re.fullmatch(r"blk\.(\d+)\.ffn_down_exps\.weight\.in_sum2", name)
+        if not m:
+            continue
+        prefix = f"blk.{m[1]}."
+        counts = [tensors[prefix + p + ".counts"].reshape(-1) for p in PROJECTIONS]
+        if not np.array_equal(*counts) or mat.shape != (512, 4096) or counts[0].size != 512:
+            raise ValueError(f"Unexpected calibration layout for {prefix}")
+        c = counts[0]
+        energy = mat.sum(axis=1, dtype=np.float64)
+        ids = select(c, energy, keep, method)
+        plan[prefix] = {
+            "ids": ids.tolist(),
+            "observed": int((c > 0).sum()),
+            "assignments": int(c.sum()),
+            "coverage": float(c[ids].sum() / c.sum()),
+            "energy_share": float(energy[ids].sum() / energy.sum()),
+        }
+    if len(plan) != 28 or not 10 <= keep <= 512:
+        raise ValueError("Expected 28 complete routed layers and at least ten experts")
+    return plan
+
+
+def remap(name, shape, plan, calibration):
+    m = re.fullmatch(r"(blk\.\d+\.)(.+)", name)
+    if not m:
+        return None
+    prefix, suffix = m.groups()
+    if calibration:
+        base, _, field = suffix.rpartition(".")
+        if base not in PROJECTIONS or field not in ("counts", "in_sum", "in_sum2"):
+            return None
+    elif suffix not in PROJECTIONS + ROUTER:
+        return None
+    if shape[0] != 512 or prefix not in plan:
+        raise ValueError(f"Cannot remap {name} shape {shape}")
+    return plan[prefix]["ids"]
+
+
+def write_subset(reader, output, plan, keep, calibration=False, moments=None):
+    import gguf
+
+    tmp = output.with_suffix(".partial")
+    arch = "imatrix" if calibration else reader.fields["general.architecture"].contents()
+    if not calibration and (
+        arch != "nemochonk" or reader.fields[arch + ".expert_count"].contents() != 512
+    ):
+        raise ValueError("Expected an unpruned NemoChonk model")
+    writer = gguf.GGUFWriter(tmp, arch)
+    for key, field in reader.fields.items():
+        if key.startswith("GGUF.") or key == "general.architecture":
+            continue
+        value = field.contents()
+        if key == arch + ".expert_count":
+            value = keep
+        elif key == "general.name" and not calibration:
+            value = f"NemoChonk Nano Uncensored {keep}E experimental"
+        elif key in ("general.size_label", "general.basename"):
+            continue
+        sub = field.types[-1] if field.types[0] == gguf.GGUFValueType.ARRAY else None
+        writer.add_key_value(key, value, field.types[0], sub_type=sub)
+    rows = []
+    for t in reader.tensors:
+        if calibration and t.name.endswith(".stats"):
+            continue
+        shape = t.data.shape
+        ids = remap(t.name, shape, plan, calibration)
+        if ids is not None:
+            shape = (keep, *shape[1:])
+        quantize = moments is not None and t.name.endswith(PROJECTIONS)
+        kind = t.tensor_type
+        if quantize:
+            if kind != gguf.GGMLQuantizationType.MXFP4 or shape[-1] % 34:
+                raise ValueError(f"Expected MXFP4 expert input for {t.name}")
+            shape = (*shape[:-1], shape[-1] // 34 * 18)
+            kind = gguf.GGMLQuantizationType.Q2_0
+        writer.add_tensor_info(
+            t.name, shape, t.data.dtype, math.prod(shape) * t.data.itemsize, kind
+        )
+        rows.append((t, ids, quantize))
+    if not calibration and sum(ids is not None for _, ids, _ in rows) != len(plan) * 4:
+        raise ValueError("Missing router, bias or expert weights")
+    writer.write_header_to_file()
+    writer.write_kv_data_to_file()
+    writer.write_ti_data_to_file()
+    for t, ids, quantize in rows:
+        data = t.data if ids is None else t.data[ids]
+        if quantize:
+            from quant import compress, weights
+
+            print("Q2_0", t.name, flush=True)
+            w = weights(moments[t.name + ".in_sum2"], moments[t.name + ".counts"])
+            data = compress(data, w[ids])
+        writer.write_tensor_data(data, tensor_endianess=reader.endianess)
+    writer.close()
+    tmp.replace(output)
+
+
+def main():
+    import gguf
+
+    p = argparse.ArgumentParser()
+    p.add_argument("model")
+    p.add_argument("imatrix")
+    p.add_argument("out", type=Path)
+    p.add_argument("--keep", type=int, required=True)
+    p.add_argument("--method", choices=["energy", "frequency"], default="energy")
+    p.add_argument("--plan-only", action="store_true")
+    p.add_argument("--q2", action="store_true")
+    args = p.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    im = gguf.GGUFReader(args.imatrix)
+    stats = {t.name: t.data for t in im.tensors}
+    layers = plan(stats, args.keep, args.method)
+    summary = {
+        "keep": args.keep,
+        "method": args.method,
+        "layers": layers,
+        "mean_coverage": float(np.mean([v["coverage"] for v in layers.values()])),
+        "mean_energy_share": float(np.mean([v["energy_share"] for v in layers.values()])),
+    }
+    (args.out / "plan.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print({k: v for k, v in summary.items() if k != "layers"}, flush=True)
+    if not args.plan_only:
+        write_subset(im, args.out / "imatrix.gguf", layers, args.keep, True)
+        write_subset(
+            gguf.GGUFReader(args.model),
+            args.out / "subset.gguf",
+            layers,
+            args.keep,
+            moments=stats if args.q2 else None,
+        )
+
+
+if __name__ == "__main__":
+    main()

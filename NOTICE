@@ -1,0 +1,14 @@
+NemoChonk compression experiments
+Copyright 2026 Muhammad Saim
+
+The Python and native compression tools in this repository are provided under Apache 2.0.
+
+The original model is Mistral's NemoChonk Nano 95B A7B Preview.
+The source checkpoint is OpenUncensored's NemoChonk Nano 95B A7B Uncensored.
+Attribution notice 2026 - Mistral. The model terms in MODEL_LICENSE.md apply
+to the checkpoint, its configuration and derivative weights.
+
+Runtime and conversion depend on llama.cpp and its GGUF Python package (MIT).
+The signed scale search follows the approach used in saim-x/inkling-prune.
+Evaluation uses the WikiText-2 raw test split. Dataset text is downloaded
+separately and is not included here.

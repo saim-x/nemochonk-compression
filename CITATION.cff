@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the software revision and weight digest used for experiments."
+type: software
+title: "NemoChonk Nano compression for consumer GPUs"
+authors:
+  - family-names: Saim
+    given-names: Muhammad
+    orcid: "https://orcid.org/0009-0002-0077-6012"
+repository-code: "https://github.com/saim-x/nemochonk-compression"
+license: Apache-2.0

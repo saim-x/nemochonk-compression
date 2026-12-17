@@ -1,0 +1,4 @@
+{"experts":112,"cols":768,"rows":4096,"mean_us":84.921,"relative_l2":6.10351562e-05}
+{"experts":112,"cols":4096,"rows":768,"mean_us":63.169,"relative_l2":6.10351562e-05}
+{"experts":224,"cols":768,"rows":4096,"mean_us":70.105,"relative_l2":6.10351562e-05}
+{"experts":224,"cols":4096,"rows":768,"mean_us":52.784,"relative_l2":6.10351562e-05}

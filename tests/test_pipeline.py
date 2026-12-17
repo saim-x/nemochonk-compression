@@ -9,7 +9,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit import inspect_shard
 from calibration import corpus
-from prune import remap, select, write_subset
+from evaluate import correct
+from prune import chunk_count, matrix, remap, select, write_subset
 from quant import weights
 
 
@@ -26,6 +27,33 @@ class AuditTests(unittest.TestCase):
 
 
 class SelectionTests(unittest.TestCase):
+    def test_chunk_count(self):
+        rows = {"a": {"assignments": 15360}, "b": {"assignments": 15360}}
+        self.assertEqual(chunk_count(rows, 512), 3)
+        rows["a"]["assignments"] = 999
+        with self.assertRaises(ValueError):
+            chunk_count(rows, 512)
+
+    def test_ggml_padded_axes(self):
+        self.assertEqual(matrix(np.zeros((1, 1, 512, 1))).shape, (512, 1))
+        self.assertEqual(matrix(np.zeros((1, 1, 512, 768))).shape, (512, 768))
+        with self.assertRaises(ValueError):
+            matrix(np.zeros((2, 1, 512, 1)))
+
+    def test_imatrix_mapping(self):
+        lookup = {"blk.4.": {"ids": [6, 10]}}
+        for suffix in ("counts", "in_sum", "in_sum2"):
+            name = "blk.4.ffn_down_exps.weight." + suffix
+            self.assertEqual(remap(name, (512, 1), lookup, True), [6, 10])
+        self.assertIsNone(remap("blk.4.ffn_gate_inp.weight.in_sum2", (1, 3072), lookup, True))
+
+    def test_strict_grading(self):
+        self.assertTrue(correct("  Tokyo. ", "Tokyo"))
+        self.assertFalse(correct("It could be Tokyo", "Tokyo"))
+        self.assertFalse(correct('{"ok": 1}', {"ok": True}))
+        self.assertTrue(correct('{"ok":true}', {"ok": True}))
+        self.assertFalse(correct('{"ok":true,"details":1}', {"ok": True}))
+
     def test_ties_and_order(self):
         ids = select([1, 4, 4, 6], [1, 4, 4, 6], 2)
         np.testing.assert_array_equal(ids, [1, 3])

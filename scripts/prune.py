@@ -27,6 +27,13 @@ def select(count, energy, keep, method="energy"):
     return np.sort(np.argsort(-score, kind="stable")[:keep])
 
 
+def matrix(data):
+    """GGML serializes 2-D imatrix tensors with up to two leading singleton axes."""
+    if data.ndim < 2 or any(d != 1 for d in data.shape[:-2]):
+        raise ValueError(f"Unexpected statistics shape {data.shape}")
+    return data.reshape(data.shape[-2:])
+
+
 def plan(tensors, keep, method):
     plan = {}
     for name, mat in tensors.items():
@@ -84,6 +91,8 @@ def write_subset(reader, output, plan, keep, calibration=False, moments=None):
         value = field.contents()
         if key == arch + ".expert_count":
             value = keep
+        elif calibration and key == "imatrix.chunk_count":
+            value = chunk_count(plan, reader.fields["imatrix.chunk_size"].contents())
         elif key == "general.name" and not calibration:
             value = f"NemoChonk Nano Uncensored {keep}E experimental"
         elif key in ("general.size_label", "general.basename"):
@@ -94,7 +103,7 @@ def write_subset(reader, output, plan, keep, calibration=False, moments=None):
     for t in reader.tensors:
         if calibration and t.name.endswith(".stats"):
             continue
-        shape = t.data.shape
+        shape = matrix(t.data).shape if calibration else t.data.shape
         ids = remap(t.name, shape, plan, calibration)
         if ids is not None:
             shape = (keep, *shape[1:])
@@ -115,7 +124,9 @@ def write_subset(reader, output, plan, keep, calibration=False, moments=None):
     writer.write_kv_data_to_file()
     writer.write_ti_data_to_file()
     for t, ids, quantize in rows:
-        data = t.data if ids is None else t.data[ids]
+        data = matrix(t.data) if calibration else t.data
+        if ids is not None:
+            data = data[ids]
         if quantize:
             from quant import compress, weights
 
@@ -125,6 +136,17 @@ def write_subset(reader, output, plan, keep, calibration=False, moments=None):
         writer.write_tensor_data(data, tensor_endianess=reader.endianess)
     writer.close()
     tmp.replace(output)
+
+
+def chunk_count(layers, size):
+    """Infer text chunks from 10 routed assignments per input token."""
+    totals = {row["assignments"] for row in layers.values()}
+    if len(totals) != 1 or size <= 0:
+        raise ValueError("Inconsistent assignment counts")
+    count, extra = divmod(totals.pop(), 10 * size)
+    if extra or count <= 0:
+        raise ValueError("Incomplete routing data")
+    return count
 
 
 def main():
@@ -141,7 +163,7 @@ def main():
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     im = gguf.GGUFReader(args.imatrix)
-    stats = {t.name: t.data for t in im.tensors}
+    stats = {t.name: matrix(t.data) for t in im.tensors if not t.name.endswith(".stats")}
     layers = plan(stats, args.keep, args.method)
     summary = {
         "keep": args.keep,

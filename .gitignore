@@ -5,6 +5,12 @@ __pycache__/
 *.safetensors
 *.partial
 *.log
+*.so
+*.bin
+source/
+p[0-9]*/
+calibration.txt
+heldout.txt
 *.env
 .env*
 build/

@@ -1,0 +1,38 @@
+[
+  {
+    "keep": 112,
+    "method": "energy",
+    "mean_coverage": 0.7571730826582227,
+    "mean_energy_share": 0.796946015382944
+  },
+  {
+    "keep": 224,
+    "method": "energy",
+    "mean_coverage": 0.9151436941964286,
+    "mean_energy_share": 0.9328458963581114
+  },
+  {
+    "keep": 320,
+    "method": "energy",
+    "mean_coverage": 0.9736653651509967,
+    "mean_energy_share": 0.9799108266310438
+  },
+  {
+    "keep": 112,
+    "method": "frequency",
+    "mean_coverage": 0.7632184645959309,
+    "mean_energy_share": 0.7489131412886073
+  },
+  {
+    "keep": 224,
+    "method": "frequency",
+    "mean_coverage": 0.9173711857625416,
+    "mean_energy_share": 0.9184922704748032
+  },
+  {
+    "keep": 320,
+    "method": "frequency",
+    "mean_coverage": 0.9740815652268273,
+    "mean_energy_share": 0.9754174685092777
+  }
+]

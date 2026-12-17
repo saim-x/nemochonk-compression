@@ -1,0 +1,228 @@
+"""Start an isolated localhost server, collect telemetry, and score short held-out tasks."""
+
+import argparse
+import json
+import platform
+import re
+import socket
+import subprocess
+import threading
+import time
+from pathlib import Path
+
+import psutil
+import requests
+
+CASES = [
+    ("arithmetic", "What is 27 times 14? Reply with only the integer.", "378"),
+    ("capital", "What is the capital city of Japan? Answer with just the city name.", "Tokyo"),
+    (
+        "translation",
+        "Translate the English word 'cat' into Spanish. Give just the word without an article.",
+        "gato",
+    ),
+    ("python", "What does Python print for print(sum(range(5)))? Output only the result.", "10"),
+    (
+        "json",
+        'Write exactly one JSON object with a single key "ok" set to the boolean true.',
+        {"ok": True},
+    ),
+    ("constraints", "Reply with only the last letter of the word orchard.", "d"),
+    (
+        "logic",
+        "Every flint is a stone. All stones are heavy. Is every flint heavy? Answer only yes or no.",
+        "yes",
+    ),
+    (
+        "extract",
+        "Ticket B7 is open and ticket A4 is closed. Which ticket is open? Reply with only the ID.",
+        "B7",
+    ),
+]
+
+
+def correct(answer, target):
+    if not answer:
+        return False
+    if isinstance(target, dict):
+        try:
+            obj = json.loads(answer)
+            return isinstance(obj, dict) and set(obj) == {"ok"} and obj["ok"] is True
+        except ValueError:
+            return False
+    return answer.strip().rstrip(".").casefold() == target.casefold()
+
+
+def gpu():
+    raw = subprocess.check_output(
+        [
+            "nvidia-smi",
+            "-i",
+            "0",
+            "--query-gpu=name,memory.used,memory.total,driver_version",
+            "--format=csv,noheader,nounits",
+        ],
+        text=True,
+    )
+    name, used, total, driver = raw.strip().split(", ")
+    return {"name": name, "used_mib": int(used), "total_mib": int(total), "driver": driver}
+
+
+def run(args):
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    url = f"http://127.0.0.1:{port}"
+    flags = [
+        "-c",
+        str(args.context),
+        "-np",
+        "1",
+        "-b",
+        "256",
+        "-ub",
+        "128",
+        "-t",
+        str(args.threads),
+        "--jinja",
+        "--no-warmup",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        str(port),
+        "-ngl",
+        "0" if args.cpu else "99",
+        "-lm",
+        "mmap" if args.cpu or args.cpu_moe else "none",
+    ]
+    if not args.cpu:
+        flags += ["--fit", "off", "-fa", "on"]
+    if args.cpu_moe:
+        flags += ["--n-cpu-moe", str(args.cpu_moe)]
+    report = {
+        "model": args.model.name,
+        "size_bytes": args.model.stat().st_size,
+        "flags": flags,
+        "platform": platform.system(),
+        "ram_bytes": psutil.virtual_memory().total,
+        "gpu_before": None if args.cpu else gpu(),
+        "trials": [],
+        "tasks": [],
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    log_path = args.output.with_suffix(".log")
+    start = time.monotonic()
+    stop = threading.Event()
+    with log_path.open("wb") as log:
+        server = subprocess.Popen(
+            [str(args.server), "-m", str(args.model), *flags], stdout=log, stderr=subprocess.STDOUT
+        )
+        proc = psutil.Process(server.pid)
+
+        def sample():
+            while not stop.is_set():
+                try:
+                    rss = proc.memory_info().rss
+                    report["peak_rss_bytes"] = max(rss, report.get("peak_rss_bytes", 0))
+                    if not args.cpu:
+                        used = gpu()["used_mib"]
+                        report["peak_device_mib"] = max(used, report.get("peak_device_mib", 0))
+                except (psutil.NoSuchProcess, subprocess.SubprocessError):
+                    break
+                stop.wait(0.5)
+
+        monitor = threading.Thread(target=sample, daemon=True)
+        monitor.start()
+
+        def post(endpoint, payload):
+            r = requests.post(url + endpoint, json=payload, timeout=300)
+            r.raise_for_status()
+            return r.json()
+
+        try:
+            while time.monotonic() - start < 900:
+                if server.poll() is not None:
+                    raise RuntimeError(f"Server exited with {server.returncode}, see {log_path}")
+                try:
+                    if requests.get(url + "/health", timeout=3).ok:
+                        break
+                except requests.RequestException:
+                    pass
+                time.sleep(1)
+            else:
+                raise TimeoutError("Server startup exceeded 15 minutes")
+            report["load_s"] = time.monotonic() - start
+            print("Ready", round(report["load_s"], 2), flush=True)
+            for i in range(args.repeats + 1):
+                r = post(
+                    "/completion",
+                    {
+                        "prompt": "A small boat crossed the lake. " * 24,
+                        "cache_prompt": False,
+                        "temperature": 0,
+                        "seed": 3060,
+                        "n_predict": 32 if i else 4,
+                        "ignore_eos": True,
+                    },
+                )
+                if i:
+                    report["trials"].append(r["timings"])
+                    print(r["timings"], flush=True)
+            for name, prompt, target in CASES:
+                r = post(
+                    "/v1/chat/completions",
+                    {
+                        "messages": [{"role": "user", "content": prompt}],
+                        "temperature": 0,
+                        "seed": 3060,
+                        "max_tokens": args.max_tokens,
+                        "chat_template_kwargs": {"reasoning_effort": "low"},
+                    },
+                )
+                choice = r["choices"][0]
+                msg = choice["message"]
+                answer = msg.get("content") or ""
+                passed = choice["finish_reason"] == "stop" and correct(answer, target)
+                report["tasks"].append(
+                    {
+                        "name": name,
+                        "answer": answer,
+                        "pass": passed,
+                        "finish": choice["finish_reason"],
+                        "usage": r.get("usage"),
+                    }
+                )
+                print(name, passed, flush=True)
+            report["passed"] = sum(x["pass"] for x in report["tasks"])
+            report["complete"] = True
+        finally:
+            stop.set()
+            if server.poll() is None:
+                server.terminate()
+                try:
+                    server.wait(15)
+                except subprocess.TimeoutExpired:
+                    server.kill()
+                    server.wait()
+            monitor.join(5)
+            log_text = log_path.read_text(errors="replace")
+            report["placement"] = [
+                line
+                for line in log_text.splitlines()
+                if re.search(r"offloaded \d+/\d+|model buffer size|KV buffer size", line)
+            ]
+            args.output.write_text(json.dumps(report, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("server", type=Path)
+    p.add_argument("model", type=Path)
+    p.add_argument("output", type=Path)
+    p.add_argument("--cpu", action="store_true")
+    p.add_argument("--cpu-moe", type=int, default=0)
+    p.add_argument("--threads", type=int, default=6)
+    p.add_argument("--context", type=int, default=2048)
+    p.add_argument("--repeats", type=int, default=3)
+    p.add_argument("--max-tokens", type=int, default=96)
+    run(p.parse_args())

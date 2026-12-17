@@ -1,0 +1,26 @@
+{
+  "input": "synthetic MXFP4 blocks",
+  "seed": 3060,
+  "results": [
+    {
+      "rows": 4096,
+      "cols": 768,
+      "seconds": 0.024905429000000368,
+      "values": 6291456,
+      "ggml_decode_max_error": 0.0,
+      "negative_scale_rate": 0.4926045735677083,
+      "reference_nmse": 0.33506280183792114,
+      "signed_nmse": 0.12450654059648514
+    },
+    {
+      "rows": 768,
+      "cols": 4096,
+      "seconds": 0.009725599999910628,
+      "values": 6291456,
+      "ggml_decode_max_error": 0.0,
+      "negative_scale_rate": 0.49462890625,
+      "reference_nmse": 0.3360139727592468,
+      "signed_nmse": 0.12466780096292496
+    }
+  ]
+}

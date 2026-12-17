@@ -1,0 +1,30 @@
+name: Pipeline checks
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install GGUF reader from the runtime revision
+        run: |
+          rev=$(python -c 'import json; print(json.load(open("configs/source.json"))["runtime"])')
+          python -m pip install '.[dev]' "https://github.com/ggml-org/llama.cpp/archive/$rev.tar.gz#subdirectory=gguf-py"
+      - run: ruff check scripts tests
+      - run: ruff format --check scripts tests
+      - run: python -m unittest discover tests -v
+      - name: Compile native libraries
+        run: |
+          g++ -O3 -fPIC -shared -march=native scripts/repack.cpp -o scripts/repack.so
+          g++ -O3 -fPIC -shared -march=native -fopenmp -ffast-math scripts/quant.cpp -o scripts/libquant.so
+          bash -n scripts/prepare.sh
+          bash -n scripts/build_candidate.sh

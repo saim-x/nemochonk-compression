@@ -1,0 +1,16 @@
+{
+  "name": "NemoChonk-128E-MXFP4-Q4_K_M-v2.gguf",
+  "bytes": 15182527328,
+  "experts": 128,
+  "tensor_types": {
+    "F32": 518,
+    "Q6_K": 37,
+    "Q4_K": 365,
+    "F16": 72,
+    "MXFP4": 56
+  },
+  "parameters": 27513663631,
+  "scale_sample": 0,
+  "negative_scales": 0,
+  "chat_template": true
+}

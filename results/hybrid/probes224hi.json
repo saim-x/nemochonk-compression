@@ -1,0 +1,1074 @@
+{
+  "model": "NemoChonk-224E-MXFP4-Q8_0-v2.gguf",
+  "size_bytes": 26331096992,
+  "max_tokens": 512,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-b",
+    "256",
+    "-ub",
+    "128",
+    "-t",
+    "8",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "38605",
+    "-ngl",
+    "99",
+    "-lm",
+    "none",
+    "--fit",
+    "off",
+    "-fa",
+    "on",
+    "-lv",
+    "4",
+    "--cache-ram",
+    "0",
+    "--ctx-checkpoints",
+    "0",
+    "--n-cpu-moe",
+    "26"
+  ],
+  "platform": "Linux",
+  "ram_bytes": 54750392320,
+  "ram_available_before": 53211500544,
+  "gpu_before": {
+    "name": "Tesla T4",
+    "used_mib": 0,
+    "total_mib": 15360,
+    "driver": "580.82.07"
+  },
+  "trials": [],
+  "tasks": [
+    {
+      "name": "arithmetic",
+      "answer": "378",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 29,
+        "total_tokens": 68,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "capital",
+      "answer": "Tokyo",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 30,
+        "total_tokens": 61,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "translation",
+      "answer": "cat",
+      "pass": false,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 33,
+        "total_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "python",
+      "answer": "10",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 32,
+        "total_tokens": 79,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "json",
+      "answer": "{\"ok\":true}",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 33,
+        "total_tokens": 67,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "constraints",
+      "answer": "d",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 27,
+        "total_tokens": 68,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "logic",
+      "answer": "yes",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 39,
+        "total_tokens": 83,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "extract",
+      "answer": "B7",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 38,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ],
+  "min_ram_available": 36737794048,
+  "peak_rss_bytes": 15791251456,
+  "peak_device_mib": 11401,
+  "load_s": 15.377012121000007,
+  "io_snapshots": {
+    "ready": {
+      "elapsed_s": 15.377470625000115,
+      "server_page_faults": null,
+      "server_read_bytes": 6766592,
+      "system_disk_read_bytes": 145303889408
+    },
+    "warm": {
+      "elapsed_s": 16.886889825000253,
+      "server_page_faults": null,
+      "server_read_bytes": 9097216,
+      "system_disk_read_bytes": 145307497984
+    },
+    "timed": {
+      "elapsed_s": 16.88730733500006,
+      "server_page_faults": null,
+      "server_read_bytes": 9097216,
+      "system_disk_read_bytes": 145307497984
+    },
+    "short": {
+      "elapsed_s": 50.09843946199999,
+      "server_page_faults": null,
+      "server_read_bytes": 9113600,
+      "system_disk_read_bytes": 145308554752
+    },
+    "end": {
+      "elapsed_s": 1730.842573556,
+      "server_page_faults": null,
+      "server_read_bytes": 9240576,
+      "system_disk_read_bytes": 145340823040
+    }
+  },
+  "passed": 7,
+  "tools": {
+    "correct": 8,
+    "n": 8,
+    "rows": [
+      {
+        "prompt": "Look up the book Dune.",
+        "calls": [
+          {
+            "name": "lookup_book",
+            "arguments": "{\"title\": \"Dune\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_tokens": 328,
+          "total_tokens": 358,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Is SKU H-21 in stock at store 4?",
+        "calls": [
+          {
+            "name": "stock",
+            "arguments": "{\"sku\": \"H-21\", \"store\": 4}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 40,
+          "prompt_tokens": 333,
+          "total_tokens": 373,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Find trains from Tours to Paris.",
+        "calls": [
+          {
+            "name": "train",
+            "arguments": "{\"origin\": \"Tours\", \"destination\": \"Paris\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 328,
+          "total_tokens": 363,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Convert 21 USD to PKR.",
+        "calls": [
+          {
+            "name": "convert",
+            "arguments": "{\"amount\": 21, \"source\": \"USD\", \"target\": \"PKR\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 46,
+          "prompt_tokens": 329,
+          "total_tokens": 375,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Find the library title The Left Hand of Darkness.",
+        "calls": [
+          {
+            "name": "lookup_book",
+            "arguments": "{\"title\": \"The Left Hand of Darkness\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 39,
+          "prompt_tokens": 332,
+          "total_tokens": 371,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Check store 17 for item 0048-B.",
+        "calls": [
+          {
+            "name": "stock",
+            "arguments": "{\"sku\": \"0048-B\", \"store\": 17}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 41,
+          "prompt_tokens": 332,
+          "total_tokens": 373,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "I need to get to Milan by train, leaving from Rome.",
+        "calls": [
+          {
+            "name": "train",
+            "arguments": "{\"origin\": \"Rome\", \"destination\": \"Milan\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 37,
+          "prompt_tokens": 334,
+          "total_tokens": 371,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "How much JPY can I get for 42.50 EUR?",
+        "calls": [
+          {
+            "name": "convert",
+            "arguments": "{\"amount\": 42.5, \"source\": \"EUR\", \"target\": \"JPY\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 49,
+          "prompt_tokens": 334,
+          "total_tokens": 383,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "crux": {
+    "dataset": "cruxeval-org/cruxeval",
+    "revision": "b96af0450242eb4da433032b90998f25588a5d0f",
+    "correct": 19,
+    "n": 50,
+    "rows": [
+      {
+        "id": "sample_0",
+        "answer": "[(3, 1), (2, 3)]",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 271,
+          "prompt_tokens": 96,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_1",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 92,
+          "total_tokens": 604,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_2",
+        "answer": "'hbtofdeiequ'",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 185,
+          "prompt_tokens": 88,
+          "total_tokens": 273,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_3",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 78,
+          "total_tokens": 590,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_4",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 76,
+          "total_tokens": 588,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_5",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 132,
+          "total_tokens": 644,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_6",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 112,
+          "total_tokens": 624,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_7",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 108,
+          "total_tokens": 620,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_8",
+        "answer": "'UppEr'",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 107,
+          "prompt_tokens": 82,
+          "total_tokens": 189,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_9",
+        "answer": "False",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 318,
+          "prompt_tokens": 74,
+          "total_tokens": 392,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_10",
+        "answer": "''",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 146,
+          "prompt_tokens": 94,
+          "total_tokens": 240,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_11",
+        "answer": "{'foo': ['bar']}",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 123,
+          "prompt_tokens": 96,
+          "total_tokens": 219,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_12",
+        "answer": "'If you want to live a happy life! Daniel'",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 183,
+          "prompt_tokens": 107,
+          "total_tokens": 290,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_13",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 102,
+          "total_tokens": 614,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_14",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 70,
+          "total_tokens": 582,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_15",
+        "answer": "\"ZN KGD JW LNT\"",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 107,
+          "prompt_tokens": 84,
+          "total_tokens": 191,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_16",
+        "answer": "'zejrohaj'",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 63,
+          "prompt_tokens": 79,
+          "total_tokens": 142,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_17",
+        "answer": "9",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 164,
+          "prompt_tokens": 66,
+          "total_tokens": 230,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_18",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 115,
+          "total_tokens": 627,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_19",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 110,
+          "total_tokens": 622,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_20",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 82,
+          "total_tokens": 594,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_21",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 78,
+          "total_tokens": 590,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_22",
+        "answer": "0",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 504,
+          "prompt_tokens": 106,
+          "total_tokens": 610,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_23",
+        "answer": "'new-medium-performing-application  XQuery '",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 314,
+          "prompt_tokens": 109,
+          "total_tokens": 423,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_24",
+        "answer": "[45, 3, 61, 39, 27, 47]",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 219,
+          "prompt_tokens": 83,
+          "total_tokens": 302,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_25",
+        "answer": "{'l': 1, 't': 2, 'x:': 3}",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 367,
+          "prompt_tokens": 82,
+          "total_tokens": 449,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_26",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 125,
+          "total_tokens": 637,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_27",
+        "answer": "False",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 409,
+          "prompt_tokens": 111,
+          "total_tokens": 520,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_28",
+        "answer": "[8, 5]",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 363,
+          "prompt_tokens": 83,
+          "total_tokens": 446,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_29",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 82,
+          "total_tokens": 594,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_30",
+        "answer": "[\"a\", \"b\", \"c\"]",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 144,
+          "prompt_tokens": 99,
+          "total_tokens": 243,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_31",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 95,
+          "total_tokens": 607,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_32",
+        "answer": "\";*ume;*vo\"",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 426,
+          "prompt_tokens": 80,
+          "total_tokens": 506,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_33",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 125,
+          "total_tokens": 637,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_34",
+        "answer": "[2, 7, 7, 6, 8, 4, 2, 5, 21]",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 214,
+          "prompt_tokens": 143,
+          "total_tokens": 357,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_35",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 107,
+          "total_tokens": 619,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_36",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 67,
+          "total_tokens": 579,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_37",
+        "answer": "['123', '23', '3']",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 215,
+          "prompt_tokens": 76,
+          "total_tokens": 291,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_38",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 69,
+          "total_tokens": 581,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_39",
+        "answer": "0",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 363,
+          "prompt_tokens": 82,
+          "total_tokens": 445,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_40",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 68,
+          "total_tokens": 580,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_41",
+        "answer": "[58, 92, 21]",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 495,
+          "prompt_tokens": 89,
+          "total_tokens": 584,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_42",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 93,
+          "total_tokens": 605,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_43",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 81,
+          "total_tokens": 593,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_44",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 103,
+          "total_tokens": 615,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_45",
+        "answer": "2",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 402,
+          "prompt_tokens": 118,
+          "total_tokens": 520,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_46",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 74,
+          "total_tokens": 586,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_47",
+        "answer": "False",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 489,
+          "prompt_tokens": 98,
+          "total_tokens": 587,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_48",
+        "answer": "\"\"\n```",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 113,
+          "prompt_tokens": 101,
+          "total_tokens": 214,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_49",
+        "answer": "'816'",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 101,
+          "prompt_tokens": 80,
+          "total_tokens": 181,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "complete": true,
+  "placement": [
+    "0.08.343.639 I load_tensors: offloaded 41/41 layers to GPU",
+    "0.08.343.651 I load_tensors:        CUDA0 model buffer size = 10710.97 MiB",
+    "0.08.343.653 I load_tensors:    CUDA_Host model buffer size = 14382.00 MiB",
+    "0.14.063.163 I llama_kv_cache:      CUDA0 KV buffer size =    16.00 MiB",
+    "0.14.063.895 I llama_kv_cache:      CUDA0 KV buffer size =     4.00 MiB"
+  ]
+}

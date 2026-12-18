@@ -1,0 +1,1586 @@
+{
+  "model": "NemoChonk-224E-MXFP4-Q8_0-v2.gguf",
+  "size_bytes": 26331096992,
+  "max_tokens": 96,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "4",
+    "-b",
+    "512",
+    "-ub",
+    "512",
+    "-t",
+    "8",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "47161",
+    "-ngl",
+    "99",
+    "-lm",
+    "none",
+    "--fit",
+    "off",
+    "-fa",
+    "on",
+    "-lv",
+    "4",
+    "--cache-ram",
+    "0",
+    "--ctx-checkpoints",
+    "0",
+    "--n-cpu-moe",
+    "26"
+  ],
+  "platform": "Linux",
+  "ram_bytes": 54750392320,
+  "ram_available_before": 52764950528,
+  "gpu_before": {
+    "name": "Tesla T4",
+    "used_mib": 0,
+    "total_mib": 15360,
+    "driver": "580.82.07"
+  },
+  "trials": [],
+  "tasks": [],
+  "min_ram_available": 37167165440,
+  "peak_rss_bytes": 15840436224,
+  "peak_device_mib": 11683,
+  "load_s": 30.894167444999766,
+  "io_snapshots": {
+    "ready": {
+      "elapsed_s": 30.89593095300006,
+      "server_page_faults": null,
+      "server_read_bytes": 2940112896,
+      "system_disk_read_bytes": 152067130880
+    },
+    "end": {
+      "elapsed_s": 241.34786485699988,
+      "server_page_faults": null,
+      "server_read_bytes": 2943664128,
+      "system_disk_read_bytes": 152132548096
+    }
+  },
+  "arc": {
+    "dataset": "allenai/ai2_arc",
+    "revision": "210d026faf9955653af8916fad021475a3f00453",
+    "split": "ARC-Challenge/test",
+    "protocol": "First n canonical ABCD items, zero-shot raw completion, grammar-constrained greedy label",
+    "correct": 225,
+    "n": 250,
+    "rows": [
+      {
+        "id": "Mercury_7175875",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_409171",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_408547",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_407327",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2006_9_44",
+        "expected": "D",
+        "predicted": "C",
+        "pass": false
+      },
+      {
+        "id": "Mercury_7270393",
+        "expected": "B",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "MCAS_2014_5_7",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7086660",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7168805",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2003_8_11",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7250058",
+        "expected": "B",
+        "predicted": "C",
+        "pass": false
+      },
+      {
+        "id": "Mercury_7012740",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_LBS10610",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_407400",
+        "expected": "C",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "Mercury_7212993",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_413240",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7186358",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7166425",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "MDSA_2007_8_3",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7094290",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7186568",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_402216",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_404894",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2002_8_11",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_405086",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_408324",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7218820",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_412202",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_409139",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_400687",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7171605",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7210245",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "AKDE&ED_2008_4_25",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "AKDE&ED_2008_4_19",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_400402",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7234308",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "ACTAAP_2014_5_8",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_400407",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7116288",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2004_9_15-v1",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "NYSEDREGENTS_2015_4_26",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401620",
+        "expected": "A",
+        "predicted": "C",
+        "pass": false
+      },
+      {
+        "id": "Mercury_400877",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7174213",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7212398",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401290",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_402120",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_184975",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_400578",
+        "expected": "A",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "MCAS_2001_8_4",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2003_5_33",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7068513",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "AKDE&ED_2008_4_26",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7235638",
+        "expected": "C",
+        "predicted": "B",
+        "pass": false
+      },
+      {
+        "id": "MDSA_2009_5_20",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_178325",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7212678",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "TAKS_2009_8_32",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_412681",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_400440",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_416529",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2006_8_1",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "TIMSS_2003_8_pg80",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_416645",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_406777",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_LBS11018",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7139878",
+        "expected": "C",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "Mercury_417147",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7016765",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_415303",
+        "expected": "A",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "Mercury_7215845",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7136885",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_400059",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7044328",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "MEA_2010_8_1",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_414099",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_410807",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_403234",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7011323",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7109463",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401277",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2005_5_25",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401272",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7103600",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "MDSA_2009_8_2",
+        "expected": "A",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "Mercury_7127943",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "ACTAAP_2009_7_8",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2006_9_43",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7252088",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7084665",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "FCAT_2008_5_2",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_414041",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2014_8_20",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401116",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7064680",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7211680",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_180373",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7216248",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_417677",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7221655",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2006_9_12",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2004_9_2",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_180005",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7071523",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7263375",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "TIMSS_2011_8_pg102",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_406550",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_400057",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "TAKS_2009_5_26",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "LEAP_2007_8_10417",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7027405",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7058415",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7215828",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7064575",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7097493",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "AKDE&ED_2008_8_47",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_405136",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_415086",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7228725",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7201740",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "MEAP_2005_8_21",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7026355",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7249708",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7107170",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_183820",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401357",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_416650",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "NCEOGA_2013_5_20",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_400500",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401366",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7141610",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7247013",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "ACTAAP_2011_5_16",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7093153",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7013965",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7034843",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_407610",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_405947",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "AKDE&ED_2012_8_6",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7011130",
+        "expected": "A",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "Mercury_LBS11022",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "TIMSS_1995_8_J1",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_408366",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7009993",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_401699",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7056858",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7027160",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_400811",
+        "expected": "D",
+        "predicted": "A",
+        "pass": false
+      },
+      {
+        "id": "Mercury_SC_400062",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_400699",
+        "expected": "B",
+        "predicted": "C",
+        "pass": false
+      },
+      {
+        "id": "Mercury_7029803",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401372",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7271128",
+        "expected": "C",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "Mercury_407260",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_416155",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_402145",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "AIMS_2009_4_5",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "TIMSS_2003_4_pg7",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7142415",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7212818",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_413299",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7132020",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "MEA_2014_8_10",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "TIMSS_1995_8_N2",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7024465",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_415762",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_415093",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "LEAP_2005_8_10404",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "AIMS_2008_8_6",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7057173",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "TIMSS_2007_8_pg60",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "AIMS_2009_8_14",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_185010",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7206938",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_402501",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2011_8_15365",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401766",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7162400",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7086695",
+        "expected": "C",
+        "predicted": "B",
+        "pass": false
+      },
+      {
+        "id": "Mercury_SC_402994",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7056298",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_409115",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_409647",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_414352",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_185325",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_412374",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401818",
+        "expected": "C",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "Mercury_SC_413549",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7093958",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7102323",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7222793",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_400701",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_409301",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_400383",
+        "expected": "C",
+        "predicted": "B",
+        "pass": false
+      },
+      {
+        "id": "CSZ_2005_5_CSZ10021",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_407070",
+        "expected": "B",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "Mercury_SC_400708",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7075040",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7137165",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_400046",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7099330",
+        "expected": "D",
+        "predicted": "C",
+        "pass": false
+      },
+      {
+        "id": "MDSA_2007_5_2",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7271758",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2003_8_31",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "AKDE&ED_2008_8_53",
+        "expected": "C",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "TIMSS_2007_8_pg109",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_175385",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_410669",
+        "expected": "D",
+        "predicted": "C",
+        "pass": false
+      },
+      {
+        "id": "MEAP_2005_8_39",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_408568",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "AKDE&ED_2008_8_7",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7082845",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_405726",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_415407",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401792",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "LEAP_2000_8_4",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_413439",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "ACTAAP_2014_7_13",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_402638",
+        "expected": "A",
+        "predicted": "C",
+        "pass": false
+      },
+      {
+        "id": "Mercury_SC_406725",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "NYSEDREGENTS_2015_4_29",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_406136",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "MSA_2012_5_23",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_405873",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7043820",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2005_5_34",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7182245",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "MSA_2012_8_30",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7252753",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "TAKS_2009_8_36",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_415473",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_413624",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7016800",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_407228",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_414504",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "TIMSS_2011_4_pg27",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_402029",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7131845",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_405533",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7086748",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "MDSA_2007_8_17",
+        "expected": "B",
+        "predicted": "A",
+        "pass": false
+      },
+      {
+        "id": "Mercury_7210473",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7214340",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2005_9_17",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "MEA_2016_8_12",
+        "expected": "B",
+        "predicted": "A",
+        "pass": false
+      },
+      {
+        "id": "Mercury_SC_401278",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_407689",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7230405",
+        "expected": "B",
+        "predicted": "A",
+        "pass": false
+      },
+      {
+        "id": "Mercury_SC_405640",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7201775",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      }
+    ]
+  },
+  "complete": true,
+  "placement": [
+    "0.07.830.579 I load_tensors: offloaded 41/41 layers to GPU",
+    "0.07.836.618 I load_tensors:        CUDA0 model buffer size = 10710.97 MiB",
+    "0.07.836.628 I load_tensors:    CUDA_Host model buffer size = 14382.00 MiB",
+    "0.29.955.693 I llama_kv_cache:      CUDA0 KV buffer size =    16.00 MiB",
+    "0.29.957.454 I llama_kv_cache:      CUDA0 KV buffer size =     4.00 MiB"
+  ]
+}

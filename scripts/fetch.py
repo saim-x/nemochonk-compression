@@ -11,12 +11,16 @@ import requests
 from huggingface_hub import HfApi, get_token, hf_hub_url
 
 
-def fetch(repo, name, folder):
+def fetch(repo, name, folder, manifest=None):
     api = HfApi()
     model = api.model_info(repo, files_metadata=True)
     spec = next(x for x in model.siblings if x.rfilename == name)
     if not spec.lfs or not spec.size:
         raise ValueError("Expected a large-file SHA-256")
+    if manifest:
+        locked = dict(line.split("  ", 1)[::-1] for line in manifest.read_text().splitlines())
+        if locked.get(name) != spec.lfs.sha256:
+            raise ValueError("The Hub artifact does not match this release")
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / Path(name).name
     part = target.with_suffix("." + spec.lfs.sha256[:16] + ".partial")
@@ -75,6 +79,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("name")
     p.add_argument("folder", type=Path)
+    p.add_argument("--manifest", type=Path)
     p.add_argument("--repo", default="saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF")
     args = p.parse_args()
-    fetch(args.repo, args.name, args.folder)
+    fetch(args.repo, args.name, args.folder, args.manifest)

@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from arc_eval import run_arc
 from audit import inspect_shard
 from calibration import corpus
+from capabilities import matches_call, matches_literal
 from compare import read_metrics
 from evaluate import correct
 from prune import chunk_count, matrix, remap, select, write_subset
@@ -17,6 +18,21 @@ from quant import weights
 
 
 class AuditTests(unittest.TestCase):
+    def test_literal_grading(self):
+        self.assertTrue(matches_literal(" [1, 'a'] ", '[1, "a"]'))
+        self.assertFalse(matches_literal("True", "1"))
+        self.assertFalse(matches_literal("list(range(3))", "[0, 1, 2]"))
+        self.assertFalse(matches_literal("3 followed by text", "3"))
+
+    def test_function_calls(self):
+        params = {"sku": "005", "store": 1}
+        call = {"function": {"name": "stock", "arguments": json.dumps(params)}}
+        self.assertTrue(matches_call([call], "stock", params))
+        self.assertFalse(matches_call([call], "other", params))
+        self.assertFalse(matches_call([call, call], "stock", params))
+        call["function"]["arguments"] = '{"sku":"005","store":true}'
+        self.assertFalse(matches_call([call], "stock", params))
+
     def test_arc_grader(self):
         from unittest.mock import patch
 

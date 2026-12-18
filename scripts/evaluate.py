@@ -117,6 +117,8 @@ def run(args):
         "-lm",
         "mmap" if args.cpu or args.cpu_moe else "none",
     ]
+    if args.cpu:
+        flags += ["--poll", "0"]
     if not args.cpu:
         flags += ["--fit", "off", "-fa", "on"]
     if args.cpu_moe:
@@ -135,6 +137,7 @@ def run(args):
     report = {
         "model": args.model.name,
         "size_bytes": args.model.stat().st_size,
+        "max_tokens": args.max_tokens,
         "flags": flags,
         "platform": platform.system(),
         "ram_bytes": psutil.virtual_memory().total,
@@ -186,6 +189,15 @@ def run(args):
                 raise TimeoutError("Server startup exceeded 15 minutes")
             report["load_s"] = time.monotonic() - start
             print("Ready", round(report["load_s"], 2), flush=True)
+            if args.crux or args.tools:
+                from capabilities import run_crux, run_tools
+
+                if args.crux:
+                    report["crux"] = run_crux(post, args.crux, args.crux_file, args.max_tokens)
+                if args.tools:
+                    report["tools"] = run_tools(post, args.max_tokens)
+                report["complete"] = True
+                return
             if args.arc:
                 from arc_eval import run_arc
 
@@ -261,6 +273,9 @@ if __name__ == "__main__":
     p.add_argument("--cpu", action="store_true")
     p.add_argument("--arc", type=int, default=0)
     p.add_argument("--arc-file", type=Path)
+    p.add_argument("--crux", type=int, default=0)
+    p.add_argument("--crux-file", type=Path)
+    p.add_argument("--tools", action="store_true")
     p.add_argument("--mmproj", type=Path)
     p.add_argument("--draft", type=Path)
     p.add_argument("--cpu-moe", type=int, default=0)

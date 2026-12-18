@@ -1,0 +1,348 @@
+{
+  "model": "NemoChonk-160E-MXFP4-Q4_K_M-v2.gguf",
+  "size_bytes": 18188274016,
+  "max_tokens": 512,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-b",
+    "256",
+    "-ub",
+    "128",
+    "-t",
+    "8",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "42457",
+    "-ngl",
+    "0",
+    "-lm",
+    "mmap",
+    "--poll",
+    "0",
+    "--cache-ram",
+    "0",
+    "--ctx-checkpoints",
+    "0"
+  ],
+  "platform": "Linux",
+  "ram_bytes": 54750392320,
+  "ram_available_before": 53332918272,
+  "gpu_before": null,
+  "trials": [],
+  "tasks": [
+    {
+      "name": "arithmetic",
+      "answer": "378",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 29,
+        "total_tokens": 71,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "capital",
+      "answer": "Tokyo",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 30,
+        "total_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "translation",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 33,
+        "total_tokens": 545,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "python",
+      "answer": "15",
+      "pass": false,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 32,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "json",
+      "answer": "{\"ok\":\"true\"}",
+      "pass": false,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 169,
+        "prompt_tokens": 33,
+        "total_tokens": 202,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "constraints",
+      "answer": "d",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 27,
+        "total_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "logic",
+      "answer": "Yes",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 39,
+        "total_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "extract",
+      "answer": "B7",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 38,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ],
+  "min_ram_available": 26135281664,
+  "peak_rss_bytes": 35072217088,
+  "load_s": 47.197087394000846,
+  "io_snapshots": {
+    "ready": {
+      "elapsed_s": 47.197709473999566,
+      "server_page_faults": null,
+      "server_read_bytes": 4269367296,
+      "system_disk_read_bytes": 636739290624
+    },
+    "warm": {
+      "elapsed_s": 57.23534166200079,
+      "server_page_faults": null,
+      "server_read_bytes": 4269367296,
+      "system_disk_read_bytes": 636739290624
+    },
+    "timed": {
+      "elapsed_s": 57.235729272000754,
+      "server_page_faults": null,
+      "server_read_bytes": 4269367296,
+      "system_disk_read_bytes": 636739290624
+    },
+    "short": {
+      "elapsed_s": 213.43996592300027,
+      "server_page_faults": null,
+      "server_read_bytes": 4269367296,
+      "system_disk_read_bytes": 636741199360
+    },
+    "end": {
+      "elapsed_s": 437.02737692200026,
+      "server_page_faults": null,
+      "server_read_bytes": 4269367296,
+      "system_disk_read_bytes": 636756248064
+    }
+  },
+  "passed": 5,
+  "tools": {
+    "correct": 8,
+    "n": 8,
+    "rows": [
+      {
+        "prompt": "Look up the book Dune.",
+        "calls": [
+          {
+            "name": "lookup_book",
+            "arguments": "{\"title\": \"Dune\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 34,
+          "prompt_tokens": 328,
+          "total_tokens": 362,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Is SKU H-21 in stock at store 4?",
+        "calls": [
+          {
+            "name": "stock",
+            "arguments": "{\"sku\": \"H-21\", \"store\": 4}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 44,
+          "prompt_tokens": 333,
+          "total_tokens": 377,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Find trains from Tours to Paris.",
+        "calls": [
+          {
+            "name": "train",
+            "arguments": "{\"origin\": \"Tours\", \"destination\": \"Paris\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 56,
+          "prompt_tokens": 328,
+          "total_tokens": 384,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Convert 21 USD to PKR.",
+        "calls": [
+          {
+            "name": "convert",
+            "arguments": "{\"amount\": 21, \"source\": \"USD\", \"target\": \"PKR\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 49,
+          "prompt_tokens": 329,
+          "total_tokens": 378,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Find the library title The Left Hand of Darkness.",
+        "calls": [
+          {
+            "name": "lookup_book",
+            "arguments": "{\"title\": \"The Left Hand of Darkness\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 332,
+          "total_tokens": 375,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Check store 17 for item 0048-B.",
+        "calls": [
+          {
+            "name": "stock",
+            "arguments": "{\"sku\": \"0048-B\", \"store\": 17}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 46,
+          "prompt_tokens": 332,
+          "total_tokens": 378,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "I need to get to Milan by train, leaving from Rome.",
+        "calls": [
+          {
+            "name": "train",
+            "arguments": "{\"origin\": \"Rome\", \"destination\": \"Milan\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 41,
+          "prompt_tokens": 334,
+          "total_tokens": 375,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "How much JPY can I get for 42.50 EUR?",
+        "calls": [
+          {
+            "name": "convert",
+            "arguments": "{\"amount\": 42.50, \"source\": \"EUR\", \"target\": \"JPY\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 51,
+          "prompt_tokens": 334,
+          "total_tokens": 385,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "complete": true,
+  "placement": []
+}

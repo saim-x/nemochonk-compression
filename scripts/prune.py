@@ -34,7 +34,7 @@ def matrix(data):
     return data.reshape(data.shape[-2:])
 
 
-def plan(tensors, keep, method):
+def plan(tensors, keep, method, source_experts=512):
     plan = {}
     for name, mat in tensors.items():
         m = re.fullmatch(r"blk\.(\d+)\.ffn_down_exps\.weight\.in_sum2", name)
@@ -42,7 +42,7 @@ def plan(tensors, keep, method):
             continue
         prefix = f"blk.{m[1]}."
         counts = [tensors[prefix + p + ".counts"].reshape(-1) for p in PROJECTIONS]
-        if not np.array_equal(*counts) or mat.shape != (512, 4096) or counts[0].size != 512:
+        if not np.array_equal(*counts) or mat.shape != (source_experts, 4096) or counts[0].size != source_experts:
             raise ValueError(f"Unexpected calibration layout for {prefix}")
         c = counts[0]
         energy = mat.sum(axis=1, dtype=np.float64)
@@ -54,12 +54,12 @@ def plan(tensors, keep, method):
             "coverage": float(c[ids].sum() / c.sum()),
             "energy_share": float(energy[ids].sum() / energy.sum()),
         }
-    if len(plan) != 28 or not 10 <= keep <= 512:
-        raise ValueError("Expected 28 complete routed layers and at least ten experts")
+    if len(plan) != 28 or not 10 <= keep <= source_experts:
+        raise ValueError("Expected 28 complete routed layers and valid expert budget")
     return plan
 
 
-def remap(name, shape, plan, calibration):
+def remap(name, shape, plan, calibration, source_experts=512):
     m = re.fullmatch(r"(blk\.\d+\.)(.+)", name)
     if not m:
         return None
@@ -70,7 +70,7 @@ def remap(name, shape, plan, calibration):
             return None
     elif suffix not in PROJECTIONS + ROUTER:
         return None
-    if shape[0] != 512 or prefix not in plan:
+    if shape[0] != source_experts or prefix not in plan:
         raise ValueError(f"Cannot remap {name} shape {shape}")
     return plan[prefix]["ids"]
 
@@ -86,15 +86,15 @@ def logical_view(tensor, calibration):
     return x
 
 
-def write_subset(reader, output, plan, keep, calibration=False, moments=None):
+def write_subset(reader, output, plan, keep, calibration=False, moments=None, source_experts=512):
     import gguf
 
     tmp = output.with_suffix(".partial")
     arch = "imatrix" if calibration else reader.fields["general.architecture"].contents()
     if not calibration and (
-        arch != "nemochonk" or reader.fields[arch + ".expert_count"].contents() != 512
+        arch != "nemochonk" or reader.fields[arch + ".expert_count"].contents() != source_experts
     ):
-        raise ValueError("Expected an unpruned NemoChonk model")
+        raise ValueError(f"Expected a {source_experts}E NemoChonk model")
     writer = gguf.GGUFWriter(tmp, arch)
     for key, field in reader.fields.items():
         if key.startswith("GGUF.") or key == "general.architecture":
@@ -105,7 +105,7 @@ def write_subset(reader, output, plan, keep, calibration=False, moments=None):
         elif calibration and key == "imatrix.chunk_count":
             value = chunk_count(plan, reader.fields["imatrix.chunk_size"].contents())
         elif key == "general.name" and not calibration:
-            value = f"NemoChonk Nano Uncensored {keep}E experimental"
+            value = f"NemoChonk Nano Uncensored {keep}E"
         elif key in ("general.size_label", "general.basename"):
             continue
         sub = field.types[-1] if field.types[0] == gguf.GGUFValueType.ARRAY else None
@@ -115,7 +115,7 @@ def write_subset(reader, output, plan, keep, calibration=False, moments=None):
         if calibration and t.name.endswith(".stats"):
             continue
         shape = logical_view(t, calibration).shape
-        ids = remap(t.name, shape, plan, calibration)
+        ids = remap(t.name, shape, plan, calibration, source_experts=source_experts)
         if ids is not None:
             shape = (keep, *shape[1:])
         quantize = moments is not None and t.name.endswith(PROJECTIONS)
@@ -168,6 +168,7 @@ def main():
     p.add_argument("imatrix")
     p.add_argument("out", type=Path)
     p.add_argument("--keep", type=int, required=True)
+    p.add_argument("--source-experts", type=int, default=512)
     p.add_argument("--method", choices=["energy", "frequency"], default="energy")
     p.add_argument("--plan-only", action="store_true")
     p.add_argument("--q2", action="store_true")
@@ -175,8 +176,9 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     im = gguf.GGUFReader(args.imatrix)
     stats = {t.name: matrix(t.data) for t in im.tensors if not t.name.endswith(".stats")}
-    layers = plan(stats, args.keep, args.method)
+    layers = plan(stats, args.keep, args.method, source_experts=args.source_experts)
     summary = {
+        "source_experts": args.source_experts,
         "keep": args.keep,
         "method": args.method,
         "layers": layers,
@@ -186,13 +188,16 @@ def main():
     (args.out / "plan.json").write_text(json.dumps(summary, indent=2) + "\n")
     print({k: v for k, v in summary.items() if k != "layers"}, flush=True)
     if not args.plan_only:
-        write_subset(im, args.out / "imatrix.gguf", layers, args.keep, True)
+        write_subset(
+            im, args.out / "imatrix.gguf", layers, args.keep, True, source_experts=args.source_experts
+        )
         write_subset(
             gguf.GGUFReader(args.model),
             args.out / "subset.gguf",
             layers,
             args.keep,
             moments=stats if args.q2 else None,
+            source_experts=args.source_experts,
         )
 
 

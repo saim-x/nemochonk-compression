@@ -115,7 +115,7 @@ def run(args):
         "-ngl",
         "0" if args.cpu else "99",
         "-lm",
-        "mmap" if args.cpu or args.cpu_moe else "none",
+        args.load_mode or ("mmap" if args.cpu else "none"),
     ]
     if args.cpu:
         flags += ["--poll", "0"]
@@ -124,6 +124,10 @@ def run(args):
     flags += ["--cache-ram", "0", "--ctx-checkpoints", "0"]
     if args.cpu_moe:
         flags += ["--n-cpu-moe", str(args.cpu_moe)]
+    if args.reasoning_budget is not None:
+        flags += ["--reasoning-budget", str(args.reasoning_budget)]
+    if args.moe_cache:
+        flags += ["--moe-cache-mib", str(args.moe_cache)]
     if args.mmproj:
         flags += ["--mmproj", str(args.mmproj)]
     if args.draft:
@@ -142,6 +146,7 @@ def run(args):
         "flags": flags,
         "platform": platform.system(),
         "ram_bytes": psutil.virtual_memory().total,
+        "ram_available_before": psutil.virtual_memory().available,
         "gpu_before": None if args.cpu else gpu(),
         "trials": [],
         "tasks": [],
@@ -160,6 +165,10 @@ def run(args):
             while not stop.is_set():
                 try:
                     rss = proc.memory_info().rss
+                    available = psutil.virtual_memory().available
+                    report["min_ram_available"] = min(
+                        available, report.get("min_ram_available", available)
+                    )
                     report["peak_rss_bytes"] = max(rss, report.get("peak_rss_bytes", 0))
                     if not args.cpu:
                         used = gpu()["used_mib"]
@@ -170,6 +179,18 @@ def run(args):
 
         monitor = threading.Thread(target=sample, daemon=True)
         monitor.start()
+
+        def counters():
+            try:
+                disk = psutil.disk_io_counters()
+                return {
+                    "elapsed_s": time.monotonic() - start,
+                    "server_page_faults": getattr(proc.memory_info(), "num_page_faults", None),
+                    "server_read_bytes": proc.io_counters().read_bytes,
+                    "system_disk_read_bytes": disk.read_bytes if disk else None,
+                }
+            except (psutil.Error, OSError, AttributeError):
+                return {}
 
         def post(endpoint, payload):
             # Stateless, seeded local inference. Retry only a broken transport.
@@ -199,8 +220,9 @@ def run(args):
             else:
                 raise TimeoutError("Server startup exceeded 15 minutes")
             report["load_s"] = time.monotonic() - start
+            report["io_snapshots"] = {"ready": counters()}
             print("Ready", round(report["load_s"], 2), flush=True)
-            if args.crux or args.tools:
+            if (args.crux or args.tools) and not args.suite:
                 from capabilities import run_crux, run_tools
 
                 if args.crux:
@@ -209,7 +231,7 @@ def run(args):
                     report["tools"] = run_tools(post, args.max_tokens)
                 report["complete"] = True
                 return
-            if args.arc:
+            if args.arc and not args.suite:
                 from arc_eval import run_arc
 
                 checkpoint = args.output.with_suffix(".partial")
@@ -233,6 +255,9 @@ def run(args):
                 if i:
                     report["trials"].append(r["timings"])
                     print(r["timings"], flush=True)
+                else:
+                    report["io_snapshots"]["warm"] = counters()
+            report["io_snapshots"]["timed"] = counters()
             for name, prompt, target in vision_cases() if args.mmproj else CASES:
                 r = post(
                     "/v1/chat/completions",
@@ -259,9 +284,29 @@ def run(args):
                 )
                 print(name, passed, flush=True)
             report["passed"] = sum(x["pass"] for x in report["tasks"])
+            report["io_snapshots"]["short"] = counters()
+            if args.suite:
+                from arc_eval import run_arc
+                from capabilities import run_crux, run_tools
+
+                def save_progress():
+                    args.output.with_suffix(".partial").write_text(json.dumps(report, indent=2))
+
+                save_progress()
+                if args.arc:
+                    report["arc"] = run_arc(post, args.arc, args.arc_file)
+                    report["io_snapshots"]["arc"] = counters()
+                    save_progress()
+                if args.tools:
+                    report["tools"] = run_tools(post, args.max_tokens)
+                    save_progress()
+                if args.crux:
+                    report["crux"] = run_crux(post, args.crux, args.crux_file, args.max_tokens)
             report["complete"] = True
         finally:
             stop.set()
+            if "io_snapshots" in report:
+                report["io_snapshots"]["end"] = counters()
             if server.poll() is None:
                 server.terminate()
                 try:
@@ -297,6 +342,14 @@ if __name__ == "__main__":
     p.add_argument("--mmproj", type=Path)
     p.add_argument("--draft", type=Path)
     p.add_argument("--cpu-moe", type=int, default=0)
+    p.add_argument("--load-mode", choices=["none", "mmap", "dio"])
+    p.add_argument("--moe-cache", type=int, default=0)
+    p.add_argument("--reasoning-budget", type=int)
+    p.add_argument(
+        "--suite",
+        action="store_true",
+        help="Keep one server for timing, prompts and requested tasks",
+    )
     p.add_argument("--threads", type=int, default=6)
     p.add_argument("--context", type=int, default=2048)
     p.add_argument("--repeats", type=int, default=3)

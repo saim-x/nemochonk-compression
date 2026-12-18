@@ -37,7 +37,7 @@ def inspect(path, keep, fmt="Q2_0"):
             if "exps" in name:
                 if t.tensor_type.name != fmt:
                     raise ValueError(f"Lost {fmt} codes for {t.name}")
-                if fmt == "MXFP4":
+                if fmt != "Q2_0":
                     continue
                 sample = t.data.reshape(keep, shape[1], -1)[0, :128]
                 scales = sample.reshape(-1, 18)[:, :2].copy().view("<f2")
@@ -63,6 +63,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("path", type=Path)
     p.add_argument("--keep", type=int, required=True)
-    p.add_argument("--fmt", choices=["MXFP4", "Q2_0"], default="Q2_0")
+    p.add_argument("--fmt", choices=["MXFP4", "Q2_0", "IQ2_S", "Q3_K"], default="Q2_0")
     opts = p.parse_args()
     print(json.dumps(inspect(opts.path, opts.keep, opts.fmt), indent=2))

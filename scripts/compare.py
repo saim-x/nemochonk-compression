@@ -31,7 +31,7 @@ def compare(folder, counts):
     records = []
     reference = None
     for n in counts:
-        variant = re.fullmatch(r"(\d+)(mx|mix)?", str(n))
+        variant = re.fullmatch(r"(\d+)(mx|mix|hi|iq|q3)?", str(n))
         if not variant:
             raise ValueError("Invalid variant")
         keep = int(variant[1])
@@ -45,7 +45,8 @@ def compare(folder, counts):
             raise ValueError("Mismatched reference perplexities")
         reference = base
         inventory = json.loads((folder / f"inventory{n}.json").read_text())
-        fmt = "MXFP4" if variant[2] == "mx" else "Q2_0"
+        types = {"mx": "MXFP4", "hi": "MXFP4", "iq": "IQ2_S", "q3": "Q3_K"}
+        fmt = types.get(variant[2], "Q2_0")
         if inventory["experts"] != keep or inventory["tensor_types"].get(fmt) != 56:
             raise ValueError("Mismatched inventory")
         records.append(
@@ -72,6 +73,6 @@ def compare(folder, counts):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
-    p.add_argument("experts", nargs="+", help="Counts or controls, e.g. 112 224 512 112mx 112mix")
+    p.add_argument("experts", nargs="+", help="Counts or controls, e.g. 112 224 224hi 224iq 160q3")
     args = p.parse_args()
     print(json.dumps(compare(args.folder, args.experts), indent=2))

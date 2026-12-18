@@ -1,0 +1,239 @@
+{
+  "max_tokens": 512,
+  "budgets": {
+    "0": {
+      "rows": [
+        {
+          "name": "arithmetic",
+          "finish": "stop",
+          "pass": false,
+          "answer": "27 times 14",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 29,
+            "total_tokens": 36,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "capital",
+          "finish": "stop",
+          "pass": false,
+          "answer": "I will respond with just the city name.",
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 30,
+            "total_tokens": 42,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "translation",
+          "finish": "length",
+          "pass": false,
+          "answer": "I should respond to the user's request: \"Translate the English word 'cat' into Spanish. Give just the word without an article.\"\n\nI need to interpret the request carefully. User wants translation of English word 'cat' into Spanish. \"Give just the word without an article.\" Possibly User wants just word without article, meaning give just the word without an article. I'll respond only word no article. I'll output Spanish translation of 'cat' perhaps \"cat\" in Spanish is \"cat\"?? Should determine.\n\nI should analyze linguistic puzzle. User: \"Translate the English word 'cat' into Spanish. Give just the word without an article.\" Could be translation task: English word 'cat' into Spanish. Give just the word without an article. I'll respond \"cat\" perhaps Spanish word \"cat\" no article. I'll think.\n\nPerhaps User wants translate English word 'cat' into Spanish, give just the word without an article. I'll output just word no article. Could be \"cat\" Spanish translation is \"cat\"?? I'll respond \"cat\" no article. I'll consider.\n\nI should not overthink. User likely wants word \"cat\" translated into Spanish. \"Give just the word without an article.\" Means output just word without article. I'll respond only \"cat\" perhaps no article. I'll output \"cat\". But perhaps Spanish word for 'cat' is \"cat\"?? I'll infer.\n\nI should respond to User's request: \"Translate the English word 'cat' into Spanish. Give just the word without an article.\"\n\nUser wants translation of English word 'cat' into Spanish. \"Give just the word without an article.\" Possibly User wants just word without article, meaning give just the word without an article. I'll respond only word no article. I'll output Spanish translation of 'cat' perhaps \"cat\" in Spanish is \"cat\"?? Should determine.\n\nI need to interpret the request carefully. User wants just word without article. I'll respond only word no article. I'll output Spanish translation of 'cat' perhaps \"cat\" in Spanish is \"cat\"?? Should determine.\n\nI should not overthink. User likely wants word \"cat\" translated into Spanish. \"Give just the word without an article.\" Means output just word without article. I'll respond only \"cat\" perhaps no article. I'll output \"cat\". But perhaps Spanish word for 'cat' is \"cat\"?? I'll infer.\n\nPerhaps User wants translate English word 'cat'",
+          "usage": {
+            "completion_tokens": 512,
+            "prompt_tokens": 33,
+            "total_tokens": 545,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "python",
+          "finish": "length",
+          "pass": false,
+          "answer": "I need to respond to the user's question: \"What does Python print for print(sum(range(5)))? Output only the result.\"\n\nI need to interpret the question. The user asks: \"What does Python print for print(sum(range(5)))? Output only the result.\"\n\nI need to respond only the result. The user likely wants a Python expression output. I need to determine what Python prints for print(sum(range(5))). Perhaps the expression is weird: print(sum(range(5))) means sum(range(5)) is a Python print? I need to output only the result. I need to respond with only the result, no explanation.\n\nI need to think carefully: The question might be from a code snippet: \"What does Python print for print(sum(range(5)))? Output only the result.\" Could be asking about Python print sum(range(5)) result. I need to output result only. Perhaps range(5) means Python's range(5) yields numbers 0 to 5? I need to determine sum(range(5)) could be sum of range(5) = 0+1+2+...+4+5 = 15? I need to output only result. Perhaps print(sum(range(5))) could be Python print sum(range(5)) = 15? I need to output only result. I need to respond only result: 15.\n\nI need to ensure: range(5) in Python means range(5) yields 0 to 5? Actually Python range(5) yields numbers 0 to 5? In Python, range(5) yields 0 to 5? Could be range(5) yields numbers 0 to 5? I need to determine sum(range(5)) = 15? I need to output only result. Perhaps print(sum(range(5))) could be Python print sum(range(5)) = 15? I need to output only result. I need to respond only result: 15.\n\nI need to ensure: range(5) in Python means range(5) yields 0 to 5? Actually Python range(5) yields 0 to 5? Could be range(5) yields numbers 0 to 5? I need to determine sum(range(5)) = 15? I need to output only result. Perhaps print(sum(range(5))) could be Python print sum(range(5)) = 15? I need to output only result. I need to respond only result: 15",
+          "usage": {
+            "completion_tokens": 512,
+            "prompt_tokens": 32,
+            "total_tokens": 544,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "json",
+          "finish": "stop",
+          "pass": false,
+          "answer": "I need to write exactly one JSON object with a single key \"ok\" set to the boolean true.\n\nI need to write exactly one JSON object with a single key \"ok\" set to the boolean true.",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 33,
+            "total_tokens": 78,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "constraints",
+          "finish": "stop",
+          "pass": false,
+          "answer": "I will respond with only the last letter of the word orchard.",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 27,
+            "total_tokens": 44,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "logic",
+          "finish": "stop",
+          "pass": true,
+          "answer": "Yes",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 39,
+            "total_tokens": 43,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "extract",
+          "finish": "stop",
+          "pass": true,
+          "answer": "B7",
+          "usage": {
+            "completion_tokens": 5,
+            "prompt_tokens": 38,
+            "total_tokens": 43,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "passed": 2
+    },
+    "256": {
+      "rows": [
+        {
+          "name": "arithmetic",
+          "finish": "stop",
+          "pass": true,
+          "answer": "378",
+          "usage": {
+            "completion_tokens": 90,
+            "prompt_tokens": 29,
+            "total_tokens": 119,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "capital",
+          "finish": "stop",
+          "pass": false,
+          "answer": "Japan",
+          "usage": {
+            "completion_tokens": 260,
+            "prompt_tokens": 30,
+            "total_tokens": 290,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "translation",
+          "finish": "stop",
+          "pass": false,
+          "answer": "cat",
+          "usage": {
+            "completion_tokens": 260,
+            "prompt_tokens": 33,
+            "total_tokens": 293,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "python",
+          "finish": "stop",
+          "pass": true,
+          "answer": "10",
+          "usage": {
+            "completion_tokens": 98,
+            "prompt_tokens": 32,
+            "total_tokens": 130,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "json",
+          "finish": "stop",
+          "pass": true,
+          "answer": "{\"ok\": true}",
+          "usage": {
+            "completion_tokens": 264,
+            "prompt_tokens": 33,
+            "total_tokens": 297,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "constraints",
+          "finish": "stop",
+          "pass": false,
+          "answer": "The last letter of \u201corchard\u201d is **d**.",
+          "usage": {
+            "completion_tokens": 271,
+            "prompt_tokens": 27,
+            "total_tokens": 298,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "logic",
+          "finish": "stop",
+          "pass": true,
+          "answer": "yes",
+          "usage": {
+            "completion_tokens": 87,
+            "prompt_tokens": 39,
+            "total_tokens": 126,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "name": "extract",
+          "finish": "stop",
+          "pass": true,
+          "answer": "B7",
+          "usage": {
+            "completion_tokens": 65,
+            "prompt_tokens": 38,
+            "total_tokens": 103,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "passed": 5
+    }
+  }
+}

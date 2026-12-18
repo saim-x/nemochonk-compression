@@ -3,7 +3,11 @@ param(
     [Parameter(Mandatory)][string]$WorkDir,
     [int]$Port = 8080,
     [int]$Context = 2048,
+    [ValidateSet('112E','224E')][string]$Variant = '112E',
     [ValidateRange(0,40)][int]$CpuMoe = 0,
+    [ValidateRange(-1,1048576)][int]$ReasoningBudget = -1,
+    [switch]$Upgrade,
+    [switch]$PrepareOnly,
     [switch]$RuntimeOnly
 )
 $ErrorActionPreference = 'Stop'
@@ -51,7 +55,19 @@ $devices = & $server --list-devices 2>&1
 $devices | Out-Host
 if ($LASTEXITCODE -or "$devices" -notmatch 'CUDA0:') { throw 'CUDA0 unavailable' }
 if ($RuntimeOnly) { return }
-$model = 'NemoChonk-112E-Q2_0-Q4_K_M.gguf'
-& python "$PSScriptRoot/scripts/fetch.py" $model "$root/models" --manifest "$PSScriptRoot/SHA256SUMS"
+if ($Upgrade) { $Variant = '224E' }
+if ($Variant -eq '224E' -and !$PSBoundParameters.ContainsKey('CpuMoe')) { $CpuMoe = 19 }
+$model = "NemoChonk-$Variant-Q2_0-Q4_K_M.gguf"
+$target = Join-Path $root "models/$model"
+if ($Upgrade -and !(Test-Path -LiteralPath $target)) {
+    $source = Join-Path $root 'models/NemoChonk-112E-Q2_0-Q4_K_M.gguf'
+    if (!(Test-Path -LiteralPath $source)) { throw 'Upgrade requires a local 112E model. Use -Variant 224E for a full download.' }
+    & python "$PSScriptRoot/scripts/fetch.py" 'upgrades/112-to-224.ncd' "$root/models/upgrades" --manifest "$PSScriptRoot/SHA256SUMS"
+    if ($LASTEXITCODE) { throw 'Upgrade download failed' }
+    & python "$PSScriptRoot/scripts/upgrade.py" apply $source $target "$root/models/upgrades/112-to-224.ncd"
+} else {
+    & python "$PSScriptRoot/scripts/fetch.py" $model "$root/models" --manifest "$PSScriptRoot/SHA256SUMS"
+}
 if ($LASTEXITCODE) { throw 'Model verification failed' }
-& "$PSScriptRoot/scripts/run_3060.ps1" -Model "$root/models/$model" -Server $server -Context $Context -CpuMoe $CpuMoe -Port $Port
+if ($PrepareOnly) { return }
+& "$PSScriptRoot/scripts/run_3060.ps1" -Model $target -Server $server -Context $Context -CpuMoe $CpuMoe -Port $Port -ReasoningBudget $ReasoningBudget

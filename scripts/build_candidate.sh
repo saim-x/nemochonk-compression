@@ -12,7 +12,8 @@ dtype=${3:-q2_0}
 case "$dtype" in
     q2_0) flags=(--q2); out="p${keep}-${method}";;
     mxfp4) flags=(); out="p${keep}-${method}-mx";;
-    *) echo 'Expected q2_0 or mxfp4' >&2; exit 1;;
+    q3_k|iq2_s) flags=(); out="p${keep}-${method}-${dtype}";;
+    *) echo 'Expected q2_0, q3_k, iq2_s or mxfp4' >&2; exit 1;;
 esac
 test ! -e "$out/subset.gguf"
 g++ -std=c++17 -O3 -march=native -ffast-math -fopenmp -shared -fPIC "$here/quant.cpp" -o "$here/libquant.so"

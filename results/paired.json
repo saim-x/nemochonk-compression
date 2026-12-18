@@ -1,0 +1,124 @@
+{
+  "dataset": "Salesforce/wikitext wikitext-2-raw-v1 test, beginning",
+  "reference": "512E MXFP4 experts and Q8_0 dense reference",
+  "chunks": 2,
+  "context": 512,
+  "records": [
+    {
+      "variant": "112",
+      "experts": 112,
+      "expert_type": "Q2_0",
+      "model": "NemoChonk-112E-Q2_0-Q4_K_M.gguf",
+      "bytes": 8747152480,
+      "log": "kld112.txt",
+      "log_sha256": "8593ab6d66f21de23ae140a685e0b9d2d2f4fdabf5afb97ed6ff6d0e0d1e4f48",
+      "perplexity": {
+        "value": 45.976514,
+        "se": 7.33077
+      },
+      "reference_perplexity": {
+        "value": 5.577116,
+        "se": 0.61746
+      },
+      "perplexity_ratio": {
+        "value": 8.243779,
+        "se": 1.046863
+      },
+      "kl_nats": {
+        "value": 2.202041,
+        "se": 0.103591
+      },
+      "same_top_percent": {
+        "value": 46.275,
+        "se": 2.21
+      }
+    },
+    {
+      "variant": "224",
+      "experts": 224,
+      "expert_type": "Q2_0",
+      "model": "NemoChonk-224E-Q2_0-Q4_K_M.gguf",
+      "bytes": 14334764384,
+      "log": "kld224.txt",
+      "log_sha256": "83e4802a65f0109fb5a1181ac7710a31c18cf4a5ecd621fe38b3dced26f2c764",
+      "perplexity": {
+        "value": 26.329558,
+        "se": 3.885356
+      },
+      "reference_perplexity": {
+        "value": 5.577116,
+        "se": 0.61746
+      },
+      "perplexity_ratio": {
+        "value": 4.720998,
+        "se": 0.515971
+      },
+      "kl_nats": {
+        "value": 1.622143,
+        "se": 0.085776
+      },
+      "same_top_percent": {
+        "value": 53.922,
+        "se": 2.209
+      }
+    },
+    {
+      "variant": "512",
+      "experts": 512,
+      "expert_type": "Q2_0",
+      "model": "NemoChonk-512E-Q2_0-Q4_K_M.gguf",
+      "bytes": 28702909280,
+      "log": "kld512.txt",
+      "log_sha256": "ff476a3bbdc6ec05fc34c94362e66bb8af497b6bd4e0b28f38cbd1911b3beaa2",
+      "perplexity": {
+        "value": 12.990968,
+        "se": 1.742914
+      },
+      "reference_perplexity": {
+        "value": 5.577116,
+        "se": 0.61746
+      },
+      "perplexity_ratio": {
+        "value": 2.329334,
+        "se": 0.182792
+      },
+      "kl_nats": {
+        "value": 0.86046,
+        "se": 0.056649
+      },
+      "same_top_percent": {
+        "value": 66.275,
+        "se": 2.096
+      }
+    },
+    {
+      "variant": "112mx",
+      "experts": 112,
+      "expert_type": "MXFP4",
+      "model": "NemoChonk-112E-MXFP4-Q4_K_M.gguf",
+      "bytes": 13679653984,
+      "log": "kld112mx.txt",
+      "log_sha256": "082cd018d44bb47107d33274e9bd7e405e301ed4786235f418f5dde866c862a0",
+      "perplexity": {
+        "value": 24.389658,
+        "se": 3.597677
+      },
+      "reference_perplexity": {
+        "value": 5.577116,
+        "se": 0.61746
+      },
+      "perplexity_ratio": {
+        "value": 4.373166,
+        "se": 0.468053
+      },
+      "kl_nats": {
+        "value": 1.521044,
+        "se": 0.08309
+      },
+      "same_top_percent": {
+        "value": 55.882,
+        "se": 2.201
+      }
+    }
+  ]
+}

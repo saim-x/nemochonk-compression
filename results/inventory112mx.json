@@ -1,0 +1,13 @@
+{
+  "name": "NemoChonk-112E-MXFP4-Q4_K_M.gguf",
+  "experts": 112,
+  "bytes": 13679653984,
+  "tensor_types": {
+    "F32": 518,
+    "Q6_K": 37,
+    "Q4_K": 365,
+    "F16": 72,
+    "MXFP4": 56
+  },
+  "parameters": 24693714639
+}

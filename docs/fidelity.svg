@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="434" viewBox="0 0 980 434" role="img" aria-labelledby="title desc">
+<title id="title">NemoChonk file size and next-token agreement</title>
+<desc id="desc">Text model sizes in decimal gigabytes compared to top-token agreement with a converted MXFP4 reference.</desc>
+<rect width="980" height="434" rx="12" fill="#101c2b"/>
+<g font-family="Inter,Arial,sans-serif" font-size="17" fill="#ecf1fa">
+<text x="28" y="43" fill="#ecf1fa" font-size="26" font-weight="700">NemoChonk Nano</text>
+<text x="28" y="82" fill="#b5c7dc" font-size="16" font-weight="400">Expert configuration</text>
+<text x="271" y="82" fill="#b5c7dc" font-size="16" font-weight="400">Text file   /   0–30 GB</text>
+<text x="607" y="82" fill="#b5c7dc" font-size="16" font-weight="400">Same top token   /   0–100%</text>
+<text x="28" y="123" fill="#ecf1fa" font-size="17" font-weight="600">112E · Q2_0</text>
+<text x="28" y="142" fill="#b5c7dc" font-size="14" font-weight="400">release</text>
+<rect x="271" y="114" width="230" height="15" rx="3" fill="#273952"/>
+<rect x="271" y="114" width="67.06" height="15" rx="3" fill="#71dec0"/>
+<text x="513" y="128" fill="#ecf1fa" font-size="18" font-weight="600">8.75</text>
+<rect x="607" y="114" width="230" height="15" rx="3" fill="#273952"/>
+<rect x="607" y="114" width="106.43" height="15" rx="3" fill="#71dec0"/>
+<text x="849" y="128" fill="#ecf1fa" font-size="18" font-weight="600">46.3%</text>
+<text x="28" y="189" fill="#ecf1fa" font-size="17" font-weight="600">224E · Q2_0</text>
+<text x="28" y="208" fill="#b5c7dc" font-size="14" font-weight="400">release</text>
+<rect x="271" y="180" width="230" height="15" rx="3" fill="#273952"/>
+<rect x="271" y="180" width="109.90" height="15" rx="3" fill="#71dec0"/>
+<text x="513" y="194" fill="#ecf1fa" font-size="18" font-weight="600">14.33</text>
+<rect x="607" y="180" width="230" height="15" rx="3" fill="#273952"/>
+<rect x="607" y="180" width="124.02" height="15" rx="3" fill="#71dec0"/>
+<text x="849" y="194" fill="#ecf1fa" font-size="18" font-weight="600">53.9%</text>
+<text x="28" y="255" fill="#ecf1fa" font-size="17" font-weight="600">112E · MXFP4</text>
+<text x="28" y="274" fill="#b5c7dc" font-size="14" font-weight="400">control</text>
+<rect x="271" y="246" width="230" height="15" rx="3" fill="#273952"/>
+<rect x="271" y="246" width="104.88" height="15" rx="3" fill="#9cb9fc"/>
+<text x="513" y="260" fill="#ecf1fa" font-size="18" font-weight="600">13.68</text>
+<rect x="607" y="246" width="230" height="15" rx="3" fill="#273952"/>
+<rect x="607" y="246" width="128.53" height="15" rx="3" fill="#9cb9fc"/>
+<text x="849" y="260" fill="#ecf1fa" font-size="18" font-weight="600">55.9%</text>
+<text x="28" y="321" fill="#ecf1fa" font-size="17" font-weight="600">512E · Q2_0</text>
+<text x="28" y="340" fill="#b5c7dc" font-size="14" font-weight="400">control</text>
+<rect x="271" y="312" width="230" height="15" rx="3" fill="#273952"/>
+<rect x="271" y="312" width="220.06" height="15" rx="3" fill="#9cb9fc"/>
+<text x="513" y="326" fill="#ecf1fa" font-size="18" font-weight="600">28.70</text>
+<rect x="607" y="312" width="230" height="15" rx="3" fill="#273952"/>
+<rect x="607" y="312" width="152.43" height="15" rx="3" fill="#9cb9fc"/>
+<text x="849" y="326" fill="#ecf1fa" font-size="18" font-weight="600">66.3%</text>
+<text x="28" y="411" fill="#b5c7dc" font-size="15" font-weight="400">WikiText-2 raw test   /   510 positions   /   Reference uses all 512 experts at MXFP4 and Q8_0 dense weights.</text>
+</g>
+</svg>

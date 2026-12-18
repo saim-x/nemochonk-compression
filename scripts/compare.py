@@ -31,19 +31,28 @@ def compare(folder, counts):
     records = []
     reference = None
     for n in counts:
+        variant = re.fullmatch(r"(\d+)(mx|mix)?", str(n))
+        if not variant:
+            raise ValueError("Invalid variant")
+        keep = int(variant[1])
         name = f"kld{n}.txt"
         raw = (folder / name).read_bytes()
+        if b"computing over 2 chunks, n_ctx=512" not in raw:
+            raise ValueError("Unexpected score window")
         data = read_metrics(raw.decode("utf8"))
         base = data["reference_perplexity"]["value"]
         if reference is not None and base != reference:
             raise ValueError("Mismatched reference perplexities")
         reference = base
         inventory = json.loads((folder / f"inventory{n}.json").read_text())
-        if inventory["experts"] != n:
+        fmt = "MXFP4" if variant[2] == "mx" else "Q2_0"
+        if inventory["experts"] != keep or inventory["tensor_types"].get(fmt) != 56:
             raise ValueError("Mismatched inventory")
         records.append(
             {
-                "experts": n,
+                "variant": str(n),
+                "experts": keep,
+                "expert_type": fmt,
                 "model": inventory["name"],
                 "bytes": inventory["bytes"],
                 "log": name,
@@ -63,6 +72,6 @@ def compare(folder, counts):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
-    p.add_argument("experts", type=int, nargs="+")
+    p.add_argument("experts", nargs="+", help="Counts or controls, e.g. 112 224 512 112mx 112mix")
     args = p.parse_args()
     print(json.dumps(compare(args.folder, args.experts), indent=2))

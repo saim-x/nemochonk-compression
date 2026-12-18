@@ -8,13 +8,18 @@ export PYTHONPATH="$LLAMA_DIR/gguf-py${PYTHONPATH:+:$PYTHONPATH}"
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-7}
 keep=${1:?Supply an expert count from 10 to 512}
 method=${2:-energy}
-out="p${keep}-${method}"
+dtype=${3:-q2_0}
+case "$dtype" in
+    q2_0) flags=(--q2); out="p${keep}-${method}";;
+    mxfp4) flags=(); out="p${keep}-${method}-mx";;
+    *) echo 'Expected q2_0 or mxfp4' >&2; exit 1;;
+esac
 test ! -e "$out/subset.gguf"
 g++ -std=c++17 -O3 -march=native -ffast-math -fopenmp -shared -fPIC "$here/quant.cpp" -o "$here/libquant.so"
 python "$here/check_quant.py" "$bin/libggml-base.so"
-python "$here/prune.py" base.gguf imatrix.gguf "$out" --keep "$keep" --method "$method" --q2
-model="$out/NemoChonk-${keep}E-Q2_0-Q4_K_M.gguf"
+python "$here/prune.py" base.gguf imatrix.gguf "$out" --keep "$keep" --method "$method" "${flags[@]}"
+model="$out/NemoChonk-${keep}E-${dtype^^}-Q4_K_M.gguf"
 "$bin/llama-quantize" --allow-requantize --imatrix "$out/imatrix.gguf" \
-  --tensor-type ffn_up_exps=q2_0 --tensor-type ffn_down_exps=q2_0 \
+  --tensor-type ffn_up_exps="$dtype" --tensor-type ffn_down_exps="$dtype" \
   "$out/subset.gguf" "$model" Q4_K_M "$OMP_NUM_THREADS"
 sha256sum "$model" > "$out/SHA256SUMS"

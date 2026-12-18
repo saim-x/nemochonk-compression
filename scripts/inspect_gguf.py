@@ -9,7 +9,7 @@ import gguf
 import numpy as np
 
 
-def inspect(path, keep):
+def inspect(path, keep, fmt="Q2_0"):
     reader = gguf.GGUFReader(path)
     fields = reader.fields
     if fields["general.architecture"].contents() != "nemochonk":
@@ -35,15 +35,17 @@ def inspect(path, keep):
             if tuple(t.shape[: len(shape)]) != shape or any(i != 1 for i in t.shape[len(shape) :]):
                 raise ValueError(f"Invalid {t.name} shape {t.shape}")
             if "exps" in name:
-                if t.tensor_type != gguf.GGMLQuantizationType.Q2_0:
-                    raise ValueError(f"Lost Q2_0 codes for {t.name}")
+                if t.tensor_type.name != fmt:
+                    raise ValueError(f"Lost {fmt} codes for {t.name}")
+                if fmt == "MXFP4":
+                    continue
                 sample = t.data.reshape(keep, shape[1], -1)[0, :128]
                 scales = sample.reshape(-1, 18)[:, :2].copy().view("<f2")
                 if not np.isfinite(scales).all():
                     raise ValueError("Non-finite scale")
                 negative += int((scales < 0).sum())
                 samples += scales.size
-    if not 0 < negative < samples:
+    if fmt == "Q2_0" and not 0 < negative < samples:
         raise ValueError("No signed scale variation in sample")
     return {
         "name": path.name,
@@ -61,5 +63,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("path", type=Path)
     p.add_argument("--keep", type=int, required=True)
+    p.add_argument("--fmt", choices=["MXFP4", "Q2_0"], default="Q2_0")
     opts = p.parse_args()
-    print(json.dumps(inspect(opts.path, opts.keep), indent=2))
+    print(json.dumps(inspect(opts.path, opts.keep, opts.fmt), indent=2))

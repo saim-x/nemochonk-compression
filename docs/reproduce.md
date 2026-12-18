@@ -2,7 +2,7 @@
 
 ## Platform and source
 
-The conversion uses a Linux x86-64 CPU with F16C, a C++17 compiler and OpenMP. The experiment used an eight-vCPU high-memory Colab machine. Budget for a 63.3 GB source download, a 53.4 GB text reference and separate candidate files. Use a filesystem with at least 200 GB free if retaining both candidates and their intermediates. More than 64 GiB RAM helps avoid paging.
+The conversion uses a Linux x86-64 CPU with F16C, a C++17 compiler and OpenMP. The experiment used an eight-vCPU high-memory Colab machine. Budget for a 63.3 GB source download, a 53.4 GB text reference and separate candidate files. Allow 200 GB for both released candidates and at least 300 GB if retaining all controls and intermediates. More than 64 GiB RAM helps avoid paging.
 
 Use the [pinned NemoChonk development revision](https://github.com/ggml-org/llama.cpp/commit/c6a808e3c4b9dfd7f1691a891137490d6046c223) for conversion, quantization, evaluation and serving. Its Python GGUF package and runtime must agree about Q2_0, MXFP4 and NemoChonk.
 
@@ -48,3 +48,67 @@ Build the same commit with `-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=86` and th
 Run the benchmark on a local file with `python scripts/evaluate.py path/to/llama-server.exe path/to/model.gguf results/run.json`. Set `--cpu-moe N` to retain expert weights in the first N blocks on the host. A full GPU request sets 99 GPU layers and disables automatic fit. Verify placement from the server log and watch for Windows shared-memory spill. The script samples total device memory every half second plus the server's resident host memory. The device figure includes the desktop and unrelated programs. Timed generations exclude the warm-up and disable prompt reuse. The eight strict prompts are short functional checks. Timeouts and truncated answers count as failures when scoring a finished run. Keep raw output for review.
 
 The test server binds to loopback and exits at the end of the run. Model-generated code is never executed. Reproduce coding benchmarks only with an isolated execution environment and a documented dataset split.
+
+## Controls
+
+Run the following from the same data directory. The 512E comparison keeps all experts at the released precision. The MXFP4 comparison keeps the 112E routing map with the source expert precision. The final control fixes the quantized weights, then changes which experts are kept by adding a second routing profile from WikiText-2 **train**. Its train profile comes from the quantized 512E control. The first profile comes from the MXFP4 reference. None of these commands calibrate on the test file.
+
+```bash
+set -euo pipefail
+bin="$LLAMA_DIR/build/bin"
+bash "$PROJECT/scripts/build_candidate.sh" 512
+bash "$PROJECT/scripts/build_candidate.sh" 112 energy mxfp4
+control=p512-energy/NemoChonk-512E-Q2_0-Q4_K_M.gguf
+mx=p112-energy-mx/NemoChonk-112E-MXFP4-Q4_K_M.gguf
+python "$PROJECT/scripts/heldout.py" --split train
+"$bin/llama-imatrix" -m "$control" -f train.txt -o train.gguf -c 512 -b 512 -ub 512 \
+  -t 8 --chunks 3 --parse-special --output-frequency 10
+python "$PROJECT/scripts/rescore.py" "$control" imatrix.gguf train.gguf rescore112.gguf
+mkdir -p paired
+function measure() {
+  python "$PROJECT/scripts/inspect_gguf.py" "$2" --keep "$3" --fmt "$4" > "paired/inventory$1.json"
+  "$bin/llama-perplexity" -m "$2" -c 512 -b 512 -ub 512 -t 8 --no-warmup \
+    --kl-divergence-base ref.bin --kl-divergence > "paired/kld$1.txt" 2>&1
+}
+measure 112 p112-energy/NemoChonk-112E-Q2_0-Q4_K_M.gguf 112 Q2_0
+measure 224 p224-energy/NemoChonk-224E-Q2_0-Q4_K_M.gguf 224 Q2_0
+measure 512 "$control" 512 Q2_0
+measure 112mx "$mx" 112 MXFP4
+measure 112mix rescore112.gguf 112 Q2_0
+python "$PROJECT/scripts/compare.py" paired 112 224 512 112mx 112mix > paired/paired.json
+```
+
+## Capability and performance commands
+
+The PowerShell examples assume that the launcher has prepared the runtime and downloaded 112E. Stop the interactive server first so that it releases its memory. Install PyArrow for the ARC data reader.
+
+```powershell
+$root = 'E:\nemochonk-3060'
+$server = "$root\bin-rc1\llama-server.exe"
+$m = "$root\models\NemoChonk-112E-Q2_0-Q4_K_M.gguf"
+python -m pip install pyarrow psutil
+python scripts/evaluate.py $server $m results/rtx3060-112e-2048-cpu0.json
+python scripts/evaluate.py $server $m results/arc112.json --arc 250
+python scripts/evaluate.py $server $m results/long112.json --max-tokens 512 --repeats 0
+python scripts/evaluate.py $server $m results/tools112.json --max-tokens 512 --tools
+python scripts/evaluate.py $server $m results/crux112.json --max-tokens 512 --crux 50
+& "$root\bin-rc1\llama-bench.exe" -m $m -p 512 -n 128 -r 3 -b 256 -ub 128 -ngl 99 -ncmoe 0 -lm none -fa on -t 6 -o json > results/bench112.json
+python scripts/summary.py results/rtx3060-112e-2048-cpu0.json
+```
+
+The Linux companion and reference checks use a CPU server. Run each command separately to reduce contention. CPU generation rates from the experiment include concurrent conversion jobs and should be excluded from speed comparisons.
+
+```bash
+model=p224-energy/NemoChonk-224E-Q2_0-Q4_K_M.gguf
+function test_cpu() {
+  python "$PROJECT/scripts/evaluate.py" "$bin/llama-server" "$1" "$2.json" \
+    --cpu --threads 8 --repeats 1 "${@:3}"
+}
+test_cpu "$model" vision --mmproj vision.gguf
+test_cpu "$model" draft --draft draft.gguf
+test_cpu "$model" long224 --max-tokens 512 --repeats 0
+test_cpu "$model" arc224 --arc 50 --threads 4
+test_cpu base.gguf arcbase --arc 50
+```
+
+For a local Windows build, open an x64 Visual Studio Developer PowerShell with Ninja and CMake on PATH. Run `./scripts/build_windows.ps1 -WorkDir E:\nc-build`. To package only the compiled binaries and notices, run `python scripts/package_runtime.py E:/nc-build nemochonk-win-x64-avx2.zip`. The ZIP excludes CUDA DLLs. The launcher fetches those archives separately from the upstream release and verifies their SHA-256 digests. The release archive was packaged from the development machine's MSVC 14.44 build. Compiler and environment differences may change its hash.

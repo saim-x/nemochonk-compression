@@ -1,0 +1,95 @@
+{
+  "model": "NemoChonk-224E-Q2_0-Q4_K_M.gguf",
+  "size_bytes": 14334764384,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-b",
+    "256",
+    "-ub",
+    "128",
+    "-t",
+    "8",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "37901",
+    "-ngl",
+    "0",
+    "-lm",
+    "mmap",
+    "--poll",
+    "0",
+    "--mmproj",
+    "vision.gguf"
+  ],
+  "platform": "Linux",
+  "ram_bytes": 54750392320,
+  "gpu_before": null,
+  "trials": [
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 11707.851,
+      "prompt_per_token_ms": 68.86971176470588,
+      "prompt_per_second": 14.520171122779065,
+      "predicted_n": 32,
+      "predicted_ms": 3653.107,
+      "predicted_per_token_ms": 117.84216129032258,
+      "predicted_per_second": 8.485927184722485
+    }
+  ],
+  "tasks": [
+    {
+      "name": "color_left_blue",
+      "answer": "Blue",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 99,
+        "total_tokens": 125,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "color_left_green",
+      "answer": "Green",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 99,
+        "total_tokens": 126,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "color_left_red",
+      "answer": "Red",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 99,
+        "total_tokens": 124,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ],
+  "peak_rss_bytes": 20057972736,
+  "load_s": 6.017411820000234,
+  "passed": 3,
+  "complete": true,
+  "placement": []
+}

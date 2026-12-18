@@ -15,9 +15,24 @@ from compare import read_metrics
 from evaluate import correct
 from prune import chunk_count, matrix, remap, select, write_subset
 from quant import weights
+from summary import paired_arc
 
 
 class AuditTests(unittest.TestCase):
+    def test_reference_pairing(self):
+        common = {"revision": "pinned", "protocol": "greedy", "split": "test"}
+        correct = {"id": "a", "pass": True, "expected": "B", "predicted": "B"}
+        wrong = {**correct, "pass": False, "predicted": "D"}
+        runs = {
+            "reference": {**common, "rows": [correct]},
+            "candidate": {**common, "rows": [wrong, {**correct, "id": "b"}]},
+        }
+        report = paired_arc(runs)["candidate"]
+        self.assertEqual((report["lost"], report["common"]["n"], report["all"]["n"]), (1, 1, 2))
+        runs["candidate"]["rows"].reverse()
+        with self.assertRaises(ValueError):
+            paired_arc(runs)
+
     def test_literal_grading(self):
         self.assertTrue(matches_literal(" [1, 'a'] ", '[1, "a"]'))
         self.assertFalse(matches_literal("True", "1"))

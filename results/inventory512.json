@@ -1,0 +1,16 @@
+{
+  "name": "NemoChonk-512E-Q2_0-Q4_K_M.gguf",
+  "bytes": 28702909280,
+  "experts": 512,
+  "tensor_types": {
+    "F32": 518,
+    "Q6_K": 37,
+    "Q4_K": 365,
+    "F16": 72,
+    "Q2_0": 56
+  },
+  "parameters": 95192439439,
+  "scale_sample": 272384,
+  "negative_scales": 136015,
+  "chat_template": true
+}

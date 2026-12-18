@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the software revision and weight digest used for experiments."
 type: software
+version: "0.1.0-rc.1"
 title: "NemoChonk Nano compression for consumer GPUs"
 authors:
   - family-names: Saim

@@ -1,0 +1,176 @@
+{
+  "model": "NemoChonk-112E-Q2_0-Q4_K_M.gguf",
+  "size_bytes": 8747152480,
+  "max_tokens": 512,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-b",
+    "256",
+    "-ub",
+    "128",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "60525",
+    "-ngl",
+    "99",
+    "-lm",
+    "none",
+    "--fit",
+    "off",
+    "-fa",
+    "on",
+    "-lv",
+    "4",
+    "--cache-ram",
+    "0",
+    "--ctx-checkpoints",
+    "0"
+  ],
+  "platform": "Windows",
+  "ram_bytes": 16996843520,
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "used_mib": 3172,
+    "total_mib": 12288,
+    "driver": "610.47"
+  },
+  "trials": [],
+  "tasks": [],
+  "peak_rss_bytes": 1395388416,
+  "peak_device_mib": 11338,
+  "load_s": 115.98399999999674,
+  "tools": {
+    "correct": 0,
+    "n": 8,
+    "rows": [
+      {
+        "prompt": "Look up the book Dune.",
+        "calls": [],
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 206,
+          "prompt_tokens": 328,
+          "total_tokens": 534,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Is SKU H-21 in stock at store 4?",
+        "calls": [],
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 190,
+          "prompt_tokens": 333,
+          "total_tokens": 523,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Find trains from Tours to Paris.",
+        "calls": [],
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 195,
+          "prompt_tokens": 328,
+          "total_tokens": 523,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Convert 21 USD to PKR.",
+        "calls": [],
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 235,
+          "prompt_tokens": 329,
+          "total_tokens": 564,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Find the library title The Left Hand of Darkness.",
+        "calls": [],
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 379,
+          "prompt_tokens": 332,
+          "total_tokens": 711,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Check store 17 for item 0048-B.",
+        "calls": [],
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 187,
+          "prompt_tokens": 332,
+          "total_tokens": 519,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "I need to get to Milan by train, leaving from Rome.",
+        "calls": [],
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 305,
+          "prompt_tokens": 334,
+          "total_tokens": 639,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "How much JPY can I get for 42.50 EUR?",
+        "calls": [],
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 315,
+          "prompt_tokens": 334,
+          "total_tokens": 649,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "complete": true,
+  "placement": [
+    "0.01.570.537 I load_tensors: offloaded 41/41 layers to GPU",
+    "0.01.570.541 I load_tensors:        CUDA0 model buffer size =  7891.60 MiB",
+    "0.01.570.542 I load_tensors:    CUDA_Host model buffer size =   432.00 MiB",
+    "1.51.611.976 I llama_kv_cache:      CUDA0 KV buffer size =    16.00 MiB",
+    "1.51.638.099 I llama_kv_cache:      CUDA0 KV buffer size =     4.00 MiB"
+  ]
+}

@@ -34,10 +34,17 @@ Use the [Windows launcher and setup instructions](https://github.com/saim-x/nemo
 
 ```bash
 llama-server -m NemoChonk-112E-Q2_0-Q4_K_M.gguf -ngl 99 --fit off -lm none \
-  -c 2048 -np 1 -fa on -b 256 -ub 128 --jinja --host 127.0.0.1 --port 8080
+  -c 2048 -np 1 -fa on -b 256 -ub 128 --jinja --cache-ram 0 --ctx-checkpoints 0 \
+  --host 127.0.0.1 --port 8080
 ```
 
-## Fidelity
+## Measured limits
+
+**Use these files for compression research.** The 112E build scored 72/250 on a four-choice ARC-Challenge slice, close to chance. For the same first 50 items, the converted reference scored 46/50, the 224E build 19/50 and the 112E build 12/50. The reference and 224E ran on CPU. The 112E model ran on the RTX 3060.
+
+At a 512-token limit, 224E passed eight of eight short instructions and 112E passed four. The 112E build returned three correct answers on 50 CRUXEval code traces, with 45 truncated responses, and produced no structured calls in eight mock tool tests. See the [evaluation summary](results/summary.json). Avoid relying on these models for autonomous actions or production coding.
+
+On an RTX 3060 12 GB with 16 GB host RAM, 112E generated a median **57.25 tokens/s** in [three warmed 32-token trials](https://github.com/saim-x/nemochonk-compression/blob/main/results/rtx3060-112e-2048-cpu0.json). At 2,048 context, peak total device usage was 11,387 MiB, including the desktop. Windows also reported shared GPU memory. The 224E build has CPU results only.
 
 | Model | Perplexity ↓ | KL in nats ↓ | Same top token ↑ |
 |---|---:|---:|---:|

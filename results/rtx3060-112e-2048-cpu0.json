@@ -1,0 +1,194 @@
+{
+  "model": "NemoChonk-112E-Q2_0-Q4_K_M.gguf",
+  "size_bytes": 8747152480,
+  "max_tokens": 96,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-b",
+    "256",
+    "-ub",
+    "128",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "51415",
+    "-ngl",
+    "99",
+    "-lm",
+    "none",
+    "--fit",
+    "off",
+    "-fa",
+    "on"
+  ],
+  "platform": "Windows",
+  "ram_bytes": 16996843520,
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "used_mib": 3238,
+    "total_mib": 12288,
+    "driver": "610.47"
+  },
+  "trials": [
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 424.762,
+      "prompt_per_token_ms": 2.4986,
+      "prompt_per_second": 400.2241255102857,
+      "predicted_n": 32,
+      "predicted_ms": 543.165,
+      "predicted_per_token_ms": 17.521451612903224,
+      "predicted_per_second": 57.07289681772574
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 398.492,
+      "prompt_per_token_ms": 2.344070588235294,
+      "prompt_per_second": 426.6083133412967,
+      "predicted_n": 32,
+      "predicted_ms": 529.107,
+      "predicted_per_token_ms": 17.067967741935483,
+      "predicted_per_second": 58.58928345306337
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 397.03,
+      "prompt_per_token_ms": 2.3354705882352937,
+      "prompt_per_second": 428.1792307886054,
+      "predicted_n": 32,
+      "predicted_ms": 541.486,
+      "predicted_per_token_ms": 17.467290322580645,
+      "predicted_per_second": 57.249864262418605
+    }
+  ],
+  "tasks": [
+    {
+      "name": "arithmetic",
+      "answer": "378",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 29,
+        "total_tokens": 119,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "capital",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 30,
+        "total_tokens": 126,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "translation",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 33,
+        "total_tokens": 129,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "python",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 32,
+        "total_tokens": 128,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "json",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 33,
+        "total_tokens": 129,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "constraints",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 27,
+        "total_tokens": 123,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "logic",
+      "answer": "yes",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 92,
+        "prompt_tokens": 39,
+        "total_tokens": 131,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "extract",
+      "answer": "B7",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 38,
+        "total_tokens": 103,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ],
+  "peak_rss_bytes": 2127073280,
+  "peak_device_mib": 11387,
+  "load_s": 91.01499999999942,
+  "passed": 3,
+  "complete": true,
+  "placement": []
+}

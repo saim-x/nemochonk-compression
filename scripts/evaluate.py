@@ -99,11 +99,11 @@ def run(args):
         "-c",
         str(args.context),
         "-np",
-        "1",
+        str(args.arc_workers if args.arc else 1),
         "-b",
-        "256",
+        "512" if args.arc_workers > 1 else "256",
         "-ub",
-        "128",
+        "512" if args.arc_workers > 1 else "128",
         "-t",
         str(args.threads),
         "--jinja",
@@ -120,7 +120,8 @@ def run(args):
     if args.cpu:
         flags += ["--poll", "0"]
     if not args.cpu:
-        flags += ["--fit", "off", "-fa", "on"]
+        flags += ["--fit", "off", "-fa", "on", "-lv", "4"]
+    flags += ["--cache-ram", "0", "--ctx-checkpoints", "0"]
     if args.cpu_moe:
         flags += ["--n-cpu-moe", str(args.cpu_moe)]
     if args.mmproj:
@@ -171,9 +172,19 @@ def run(args):
         monitor.start()
 
         def post(endpoint, payload):
-            r = requests.post(url + endpoint, json=payload, timeout=300)
-            r.raise_for_status()
-            return r.json()
+            # Stateless, seeded local inference. Retry only a broken transport.
+            for attempt in range(4):
+                try:
+                    r = requests.post(
+                        url + endpoint, json=payload, timeout=600 if args.arc else 300
+                    )
+                    r.raise_for_status()
+                    return r.json()
+                except requests.ConnectionError:
+                    if server.poll() is not None or attempt == 3:
+                        raise
+                    report["transport_retries"] = report.get("transport_retries", 0) + 1
+                    time.sleep(2**attempt)
 
         try:
             while time.monotonic() - start < 900:
@@ -201,7 +212,10 @@ def run(args):
             if args.arc:
                 from arc_eval import run_arc
 
-                report["arc"] = run_arc(post, args.arc, args.arc_file)
+                checkpoint = args.output.with_suffix(".partial")
+                report["arc"] = run_arc(
+                    post, args.arc, args.arc_file, args.arc_workers, checkpoint, args.resume_arc
+                )
                 report["complete"] = True
                 return
             for i in range(args.repeats + 1):
@@ -272,6 +286,10 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--cpu", action="store_true")
     p.add_argument("--arc", type=int, default=0)
+    p.add_argument(
+        "--resume-arc", action="store_true", help="Use only with the same model and ARC protocol"
+    )
+    p.add_argument("--arc-workers", type=int, choices=range(1, 9), default=1)
     p.add_argument("--arc-file", type=Path)
     p.add_argument("--crux", type=int, default=0)
     p.add_argument("--crux-file", type=Path)

@@ -4,7 +4,9 @@ Expert pruning and activation-weighted quantization for [OpenUncensored/NemoChon
 
 [Model files](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF) · [Checksums](SHA256SUMS) · [Methods](docs/methods.md) · [Reproduce](docs/reproduce.md) · [Raw results](results)
 
-**Experimental.** The 8.75 GB text model retains 112 experts per layer and 24.69B parameters. The 14.33 GB version retains 224 experts and 44.43B parameters. The larger file alone exceeds the card's capacity. Both lose substantial next-token accuracy relative to a converted 95B reference.
+**Research release.** The 8.75 GB model runs on the RTX 3060 at a median 57.25 generated tokens/s. It scores 72/250 on four-choice ARC-Challenge, near the 25% chance level. Use it to study compression and inference. We do **not** recommend it for dependable reasoning, coding or agents.
+
+The smaller file retains 112 experts per routed layer and 24.69B parameters. The 14.33 GB version retains 224 experts and 44.43B parameters. The larger file alone exceeds the card's capacity. It performed better on short instructions and still fell well below the converted 95B reference on science questions.
 
 ## Quickstart
 
@@ -31,6 +33,37 @@ $body = @{
 $reply = Invoke-RestMethod -Uri http://127.0.0.1:8080/v1/chat/completions -Method Post -ContentType application/json -Body $body
 $reply.choices[0].message.content
 ```
+
+## RTX 3060 measurements
+
+The 112E model ran on a GeForce RTX 3060 12 GB, Intel Core i5-10400 and 16 GB RAM under Windows with driver 610.47. The test used a single 2,048-token slot, Flash Attention, batch 256 and microbatch 128. The server requested 99 GPU layers with automatic fit disabled.
+
+| [Server trial](results/rtx3060-112e-2048-cpu0.json) | Prompt, 170 tokens | Generation, 32 tokens |
+|---|---:|---:|
+| 1 | 400.22 tok/s | 57.07 tok/s |
+| 2 | 426.61 tok/s | 58.59 tok/s |
+| 3 | 428.18 tok/s | 57.25 tok/s |
+| **Median** | **426.61 tok/s** | **57.25 tok/s** |
+
+Startup took 91.0 seconds on this machine. The first warm-up request is excluded. The benchmark disables prompt reuse. Total device memory rose from 3,238 to 11,387 MiB, leaving 901 MiB at the sampled peak. [Windows process counters](results/memory112.csv) separately recorded peaks of 8,168 MiB dedicated and 575 MiB shared GPU memory. The server's maximum resident host memory was 1.98 GiB. These counters measure different things and should not be added together.
+
+The separate [llama-bench run](results/bench112.json) averaged **748.43 tok/s** for a 512-token prompt and **62.14 tok/s** for 128-token generation across three repeats. Its synthetic workloads differ from the server trials. The [ARC run](results/arc112.json) confirmed GPU placement of 41/41 layers with a 7,891.60 MiB CUDA model buffer and a separate 432 MiB CUDA host model buffer.
+
+The initial ARC run stopped on a host allocation failure. The launcher now disables the RAM prompt cache and context checkpoints. All 250 questions finished with these settings. The short server timing above predates that change.
+
+The margin is small. Start with the text file alone. Close memory-intensive GPU applications if needed. To move experts in the first eight blocks onto the CPU, try `./start.ps1 -WorkDir E:\nemochonk-3060 -CpuMoe 8`. That fallback has no published throughput measurement. The larger 224E file was evaluated on CPU and has no verified RTX 3060 result.
+
+## What survived compression?
+
+| Evaluation | Converted reference, CPU | 224E, CPU | 112E, RTX 3060 |
+|---|---:|---:|---:|
+| ARC-Challenge, same 50 questions | [46/50](results/arcbase.json) | [19/50](results/arc224.json) | [12/50](results/arc112.json) |
+| Eight short instructions, 96 tokens | — | [3/8](results/colab-cpu-224-short.json) | [3/8](results/rtx3060-112e-2048-cpu0.json) |
+| Same instructions, 512 tokens | — | [8/8](results/long224.json) | [4/8](results/long112.json) |
+| Python return values, 512 tokens | — | — | [3/50](results/crux112.json) |
+| Mock function calls, 512 tokens | — | — | [0/8](results/tools112.json) |
+
+The [matched comparison](results/summary.json) checks IDs, expected labels and scoring protocol. The first 50 items are a subset of the 250-item 112E run. Four of the eight longer 112E answers and 45 of the 50 code traces hit the token cap. The tool probe received no structured calls. These are results for this runtime, prompt format and token budget. A dash indicates an untested configuration.
 
 ## Quality trade-off
 

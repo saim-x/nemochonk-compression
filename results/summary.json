@@ -1,0 +1,109 @@
+{
+  "gpu_run": "rtx3060-112e-2048-cpu0.json",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "used_mib": 3238,
+    "total_mib": 12288,
+    "driver": "610.47"
+  },
+  "peak_device_mib": 11387,
+  "load_s": 91.01499999999942,
+  "median_server_tps": {
+    "prompt": 426.6083133412967,
+    "predicted": 57.249864262418605
+  },
+  "strict": {
+    "gpu_112_96": {
+      "correct": 3,
+      "n": 8,
+      "truncated": 5
+    },
+    "colab-cpu-112-short": {
+      "correct": 3,
+      "n": 8,
+      "truncated": 5
+    },
+    "colab-cpu-224-short": {
+      "correct": 3,
+      "n": 8,
+      "truncated": 5
+    },
+    "long224": {
+      "correct": 8,
+      "n": 8,
+      "truncated": 0
+    },
+    "long112": {
+      "correct": 4,
+      "n": 8,
+      "truncated": 4
+    },
+    "vision": {
+      "correct": 3,
+      "n": 3,
+      "truncated": 0
+    },
+    "draft": {
+      "correct": 3,
+      "n": 8,
+      "truncated": 5
+    }
+  },
+  "tools": {
+    "correct": 0,
+    "n": 8,
+    "truncated": 0
+  },
+  "crux": {
+    "correct": 3,
+    "n": 50,
+    "truncated": 45
+  },
+  "arc": {
+    "reference": {
+      "common": {
+        "correct": 46,
+        "n": 50,
+        "truncated": 0
+      },
+      "all": {
+        "correct": 46,
+        "n": 50,
+        "truncated": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "same_label": 50
+    },
+    "224E": {
+      "common": {
+        "correct": 19,
+        "n": 50,
+        "truncated": 0
+      },
+      "all": {
+        "correct": 19,
+        "n": 50,
+        "truncated": 0
+      },
+      "gained": 2,
+      "lost": 29,
+      "same_label": 19
+    },
+    "112E": {
+      "common": {
+        "correct": 12,
+        "n": 50,
+        "truncated": 0
+      },
+      "all": {
+        "correct": 72,
+        "n": 250,
+        "truncated": 0
+      },
+      "gained": 1,
+      "lost": 35,
+      "same_label": 13
+    }
+  }
+}

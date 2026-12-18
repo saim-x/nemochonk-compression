@@ -2,6 +2,8 @@
 
 import hashlib
 import io
+import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -33,10 +35,11 @@ def cases(count, local=None):
         yield row["id"], f"Question: {row['question']}\n{options}\nAnswer:", row["answerKey"]
 
 
-def run_arc(post, count, local=None):
+def run_arc(post, count, local=None, workers=1, checkpoint=None, resume=False):
     """Restrict greedy generation to a single answer label using a grammar."""
-    rows = []
-    for key, prompt, answer in cases(count, local):
+
+    def grade(case):
+        key, prompt, answer = case
         resp = post(
             "/completion",
             {
@@ -66,9 +69,29 @@ def run_arc(post, count, local=None):
         pred = raw.strip()
         if pred not in list("ABCD"):
             raise RuntimeError(f"Missing answer label for {key}")
-        rows.append({"id": key, "expected": answer, "predicted": pred, "pass": answer == pred})
-        if len(rows) % 10 == 0:
-            print("ARC-C", len(rows), sum(r["pass"] for r in rows), flush=True)
+        return {"id": key, "expected": answer, "predicted": pred, "pass": answer == pred}
+
+    rows = []
+    items = list(cases(count, local))
+    if resume:
+        rows = json.loads(checkpoint.read_text())
+        if len(rows) > len(items):
+            raise ValueError("Checkpoint longer than dataset")
+        for row, (key, _, truth) in zip(rows, items):
+            prediction = row["predicted"]
+            if (row["id"], row["expected"]) != (key, truth) or prediction not in list("ABCD"):
+                raise ValueError("Mismatched ARC checkpoint")
+            if row["pass"] != (truth == prediction):
+                raise ValueError("Invalid ARC checkpoint grade")
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for row in pool.map(grade, items[len(rows) :]):
+            rows.append(row)
+            if checkpoint:
+                tmp = checkpoint.with_suffix(".tmp")
+                tmp.write_text(json.dumps(rows))
+                tmp.replace(checkpoint)
+            if len(rows) % 10 == 0:
+                print("ARC-C", len(rows), sum(r["pass"] for r in rows), flush=True)
     return {
         "dataset": "allenai/ai2_arc",
         "revision": REVISION,

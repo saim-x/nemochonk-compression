@@ -1,0 +1,172 @@
+{
+  "model": "NemoChonk-112E-Q2_0-Q4_K_M.gguf",
+  "size_bytes": 8747152480,
+  "max_tokens": 512,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-b",
+    "256",
+    "-ub",
+    "128",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "51746",
+    "-ngl",
+    "99",
+    "-lm",
+    "none",
+    "--fit",
+    "off",
+    "-fa",
+    "on",
+    "-lv",
+    "4",
+    "--cache-ram",
+    "0",
+    "--ctx-checkpoints",
+    "0"
+  ],
+  "platform": "Windows",
+  "ram_bytes": 16996843520,
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "used_mib": 3179,
+    "total_mib": 12288,
+    "driver": "610.47"
+  },
+  "trials": [],
+  "tasks": [
+    {
+      "name": "arithmetic",
+      "answer": "378",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 29,
+        "total_tokens": 109,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "capital",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 30,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "translation",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 33,
+        "total_tokens": 545,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "python",
+      "answer": "10",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 32,
+        "total_tokens": 130,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "json",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 33,
+        "total_tokens": 545,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "constraints",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 27,
+        "total_tokens": 539,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "logic",
+      "answer": "yes",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 39,
+        "total_tokens": 134,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "extract",
+      "answer": "B7",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 38,
+        "total_tokens": 103,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ],
+  "peak_rss_bytes": 1428332544,
+  "peak_device_mib": 11338,
+  "load_s": 100.67200000000594,
+  "passed": 4,
+  "complete": true,
+  "placement": [
+    "0.01.236.348 I load_tensors: offloaded 41/41 layers to GPU",
+    "0.01.236.352 I load_tensors:        CUDA0 model buffer size =  7891.60 MiB",
+    "0.01.236.353 I load_tensors:    CUDA_Host model buffer size =   432.00 MiB",
+    "1.37.087.096 I llama_kv_cache:      CUDA0 KV buffer size =    16.00 MiB",
+    "1.37.101.423 I llama_kv_cache:      CUDA0 KV buffer size =     4.00 MiB"
+  ]
+}

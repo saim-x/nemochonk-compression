@@ -56,6 +56,22 @@ class AuditTests(unittest.TestCase):
             run = run_arc(lambda *_: {"content": next(responses)}, 2)
         self.assertEqual((run["correct"], run["n"]), (1, 2))
 
+    def test_arc_resume(self):
+        from unittest.mock import Mock, patch
+
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "run.partial"
+            with patch("arc_eval.cases", return_value=[("1", "q", "A")]):
+                run_arc(lambda *_: {"content": " A"}, 1, checkpoint=path)
+            post = Mock(return_value={"content": " B"})
+            with patch("arc_eval.cases", return_value=[("1", "q", "A"), ("2", "q", "B")]):
+                r = run_arc(post, 2, checkpoint=path, resume=True)
+                self.assertEqual(r["correct"], 2)
+                post.assert_called_once()
+            with patch("arc_eval.cases", return_value=[("other", "q", "A"), ("2", "q", "B")]):
+                with self.assertRaises(ValueError):
+                    run_arc(post, 2, checkpoint=path, resume=True)
+
     def test_unfinished_log(self):
         with self.assertRaises(ValueError):
             read_metrics("Mean PPL(Q) : 2.1 ± 1.1")
@@ -134,7 +150,10 @@ class SelectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             remap("blk.0.ffn_up_exps.weight", (256, 512), {"blk.0.": {"ids": [7]}}, False)
 
-    def test_round_trip(self):
+    def test_padded_round_trip(self):
+        self.test_round_trip(padded=True)
+
+    def test_round_trip(self, padded=False):
         import gguf
 
         with tempfile.TemporaryDirectory() as td:
@@ -153,6 +172,8 @@ class SelectionTests(unittest.TestCase):
             ]:
                 value = np.arange(np.prod(shape), dtype=np.float32).reshape(shape)
                 arrays["blk.3." + name] = value
+                if padded and "shexp" not in name:
+                    value = value.reshape((1,) * (4 - value.ndim) + value.shape)
                 w.add_tensor("blk.3." + name, value)
             w.write_header_to_file()
             w.write_kv_data_to_file()

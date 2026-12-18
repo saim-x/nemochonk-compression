@@ -1,0 +1,50 @@
+0.04.116.004 I cmn          init: llama threadpool init, n_threads = 3
+0.04.116.081 I 
+0.04.116.223 I system_info: n_threads = 3 (n_threads_batch = 3) / 8 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.04.164.034 I kl_divergence: computing over 2 chunks, n_ctx=512, batch_size=512, n_seq=1
+2.00.167.974 I kl_divergence: 116.00 seconds per pass - ETA 3.87 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+   1      26.6479 ±    5.8422       1.80940 ±    0.17259       1.87719 ±    0.14425    42.094 ±  2.215 %    53.725 ±  3.129 %
+   2      46.1990 ±    7.3610       2.11429 ±    0.12716       2.20419 ±    0.10364    42.796 ±  1.552 %    46.078 ±  2.209 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :  46.198990 ±   7.361006
+Mean PPL(base)                :   5.577116 ±   0.617460
+Cor(ln(PPL(Q)), ln(PPL(base))):  60.87%
+Mean ln(PPL(Q)/PPL(base))     :   2.114286 ±   0.127164
+Mean PPL(Q)/PPL(base)         :   8.283670 ±   1.053383
+Mean PPL(Q)-PPL(base)         :  40.621873 ±   7.002345
+
+====== KL divergence statistics ======
+Mean    KLD:   2.204195 ±   0.103640
+Maximum KLD:  14.488313
+99.9%   KLD:  13.026741
+99.0%   KLD:   9.566007
+95.0%   KLD:   7.328526
+90.0%   KLD:   5.357097
+Median  KLD:   1.372067
+10.0%   KLD:   0.059613
+ 5.0%   KLD:   0.020056
+ 1.0%   KLD:   0.006016
+ 0.1%   KLD:   0.002063
+Minimum KLD:   0.001526
+
+====== Token probability statistics ======
+Mean    Δp: -25.960 ± 1.508 %
+Maximum Δp: 33.305%
+99.9%   Δp: 32.410%
+99.0%   Δp: 23.047%
+95.0%   Δp:  6.725%
+90.0%   Δp:  0.813%
+75.0%   Δp: -0.514%
+Median  Δp: -8.623%
+25.0%   Δp: -48.667%
+10.0%   Δp: -87.234%
+ 5.0%   Δp: -97.730%
+ 1.0%   Δp: -99.718%
+ 0.1%   Δp: -99.940%
+Minimum Δp: -99.941%
+RMS Δp    : 42.796 ± 1.552 %
+Same top p: 46.078 ± 2.209 %
+

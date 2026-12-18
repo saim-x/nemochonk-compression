@@ -75,6 +75,17 @@ def remap(name, shape, plan, calibration):
     return plan[prefix]["ids"]
 
 
+def logical_view(tensor, calibration):
+    if calibration:
+        return matrix(tensor.data)
+    x = tensor.data
+    # The C++ quantizer pads even vectors and matrices to four GGML dimensions.
+    if tensor.name.endswith(PROJECTIONS + ROUTER):
+        while x.ndim > 1 and x.shape[0] == 1:
+            x = x[0]
+    return x
+
+
 def write_subset(reader, output, plan, keep, calibration=False, moments=None):
     import gguf
 
@@ -103,7 +114,7 @@ def write_subset(reader, output, plan, keep, calibration=False, moments=None):
     for t in reader.tensors:
         if calibration and t.name.endswith(".stats"):
             continue
-        shape = matrix(t.data).shape if calibration else t.data.shape
+        shape = logical_view(t, calibration).shape
         ids = remap(t.name, shape, plan, calibration)
         if ids is not None:
             shape = (keep, *shape[1:])
@@ -124,7 +135,7 @@ def write_subset(reader, output, plan, keep, calibration=False, moments=None):
     writer.write_kv_data_to_file()
     writer.write_ti_data_to_file()
     for t, ids, quantize in rows:
-        data = matrix(t.data) if calibration else t.data
+        data = logical_view(t, calibration)
         if ids is not None:
             data = data[ids]
         if quantize:

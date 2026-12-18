@@ -43,6 +43,8 @@ The [repacker](../scripts/repack.cpp) changes the MXFP4 layout without rounding 
 
 ## Reading the evaluations
 
+Two runtime overrides tested whether the 112E model benefits from a change to `nemochonk.expert_weights_scale`. The [2.76 run](../results/kld-scale-2.76.txt) gave KL 2.205 and the [3.56 run](../results/kld-scale-3.56.txt) gave 2.204, compared with 2.202 at the original 3.16. The routed branch applies RMS normalization after combining experts, which helps explain the small differences. The launcher preserves the original value. Reproduce with `--override-kv nemochonk.expert_weights_scale=float:2.76` or `float:3.56` appended to the paired command, replacing only the numeric value.
+
 - Paired fidelity uses identical reference logits from the first two 512-token windows of WikiText-2 raw test. Perplexity, forward KL in nats and top-token agreement use 510 scored positions. The paired reader reconstructs logits from the runtime's saved representation. Its base perplexity of 5.577 differs slightly from the reference pass's direct estimate of 5.593. Ratios use the paired value throughout.
 - ARC-Challenge uses the first items whose four labels are A through D in order. A greedy raw completion chooses a label under a grammar. Results are comparable only on matched items under that protocol. The [ARC script](../scripts/arc_eval.py) records IDs, labels and predictions.
 - Short prompts are graded on the final answer at low reasoning effort, temperature zero and seed 3060. The budget includes reasoning. A length stop counts as failure. Two token budgets distinguish early termination from a wrong final answer.

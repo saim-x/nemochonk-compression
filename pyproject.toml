@@ -1,6 +1,6 @@
 [project]
 name = "nemochonk-compression"
-version = "0.1.0.dev0"
+version = "0.1.0rc1"
 description = "Reproducible expert pruning and mixed-precision inference experiments for NemoChonk Nano"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "requests>=2.32", "psutil>=6", "huggingface-hub>=1.0"]

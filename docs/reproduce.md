@@ -51,7 +51,7 @@ The test server binds to loopback and exits at the end of the run. Model-generat
 
 ## Controls
 
-Run the following from the same data directory. The 512E comparison keeps all experts at the released precision. The MXFP4 comparison keeps the 112E routing map with the source expert precision. The final control fixes the quantized weights, then changes which experts are kept by adding a second routing profile from WikiText-2 **train**. Its train profile comes from the quantized 512E control. The first profile comes from the MXFP4 reference. None of these commands calibrate on the test file.
+Run the following from the same data directory. The 512E comparison keeps all experts at the released precision. The MXFP4 comparison keeps the 112E routing map with the source expert precision. None of these commands calibrate on the test file.
 
 ```bash
 set -euo pipefail
@@ -60,10 +60,6 @@ bash "$PROJECT/scripts/build_candidate.sh" 512
 bash "$PROJECT/scripts/build_candidate.sh" 112 energy mxfp4
 control=p512-energy/NemoChonk-512E-Q2_0-Q4_K_M.gguf
 mx=p112-energy-mx/NemoChonk-112E-MXFP4-Q4_K_M.gguf
-python "$PROJECT/scripts/heldout.py" --split train
-"$bin/llama-imatrix" -m "$control" -f train.txt -o train.gguf -c 512 -b 512 -ub 512 \
-  -t 8 --chunks 3 --parse-special --output-frequency 10
-python "$PROJECT/scripts/rescore.py" "$control" imatrix.gguf train.gguf rescore112.gguf
 mkdir -p paired
 function measure() {
   python "$PROJECT/scripts/inspect_gguf.py" "$2" --keep "$3" --fmt "$4" > "paired/inventory$1.json"
@@ -74,9 +70,11 @@ measure 112 p112-energy/NemoChonk-112E-Q2_0-Q4_K_M.gguf 112 Q2_0
 measure 224 p224-energy/NemoChonk-224E-Q2_0-Q4_K_M.gguf 224 Q2_0
 measure 512 "$control" 512 Q2_0
 measure 112mx "$mx" 112 MXFP4
-measure 112mix rescore112.gguf 112 Q2_0
-python "$PROJECT/scripts/compare.py" paired 112 224 512 112mx 112mix > paired/paired.json
+python "$PROJECT/scripts/compare.py" paired 112 224 512 112mx > paired/paired.json
+python "$PROJECT/scripts/figure.py" paired/paired.json paired/fidelity.svg
 ```
+
+An exploratory mixed-profile run reached calibration on WikiText-2 train but did not produce a verified candidate. The experimental [rescore script](../scripts/rescore.py) combines equally sized profiles from the MXFP4 reference and the compressed 512E control. It is excluded from all release scores. The subset writer now handles both padded and unpadded shapes in synthetic round-trip tests.
 
 ## Capability and performance commands
 
@@ -98,6 +96,10 @@ python scripts/summary.py results/rtx3060-112e-2048-cpu0.json
 
 The Linux companion and reference checks use a CPU server. Run each command separately to reduce contention. CPU generation rates from the experiment include concurrent conversion jobs and should be excluded from speed comparisons.
 
+The reference ARC run used four slots and the same label grammar as the one-slot candidate runs. After a disconnect, the reference run resumed from the first 32 saved labels, with the RAM prompt cache and context checkpoints disabled for the remaining 18. The harness now disables both by default. If interrupted, repeat the original command with `--resume-arc` only for the same model and dataset. The partial file contains graded rows and is checked against the expected IDs and labels.
+
+To capture Windows process counters, run `./scripts/watch_memory.ps1 -BinDir E:/nemochonk-3060/bin-rc1 -Output memory.csv` in another PowerShell window. The published CSV contains only the first server trial series. The separate llama-bench JSON identifies the build as unknown because the source was built from an archive. The archived source hash and revision are locked in the Windows build script and source manifest.
+
 ```bash
 model=p224-energy/NemoChonk-224E-Q2_0-Q4_K_M.gguf
 function test_cpu() {
@@ -108,7 +110,7 @@ test_cpu "$model" vision --mmproj vision.gguf
 test_cpu "$model" draft --draft draft.gguf
 test_cpu "$model" long224 --max-tokens 512 --repeats 0
 test_cpu "$model" arc224 --arc 50 --threads 4
-test_cpu base.gguf arcbase --arc 50
+test_cpu base.gguf arcbase --arc 50 --arc-workers 4
 ```
 
 For a local Windows build, open an x64 Visual Studio Developer PowerShell with Ninja and CMake on PATH. Run `./scripts/build_windows.ps1 -WorkDir E:\nc-build`. To package only the compiled binaries and notices, run `python scripts/package_runtime.py E:/nc-build nemochonk-win-x64-avx2.zip`. The ZIP excludes CUDA DLLs. The launcher fetches those archives separately from the upstream release and verifies their SHA-256 digests. The release archive was packaged from the development machine's MSVC 14.44 build. Compiler and environment differences may change its hash.

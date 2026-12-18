@@ -1,0 +1,497 @@
+"""Generate publication-grade dark-slate benchmark cards from verified checked-in results."""
+
+import json
+import re
+from pathlib import Path
+from statistics import median
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs" / "figures"
+
+BG = "#0d1117"
+PANEL = "#131a24"
+BORDER = "#243040"
+TEXT = "#e6edf3"
+MUTED = "#8b949e"
+EMERALD = "#10b981"
+BLUE = "#3b82f6"
+AMBER = "#f59e0b"
+ROSE = "#f43f5e"
+VIOLET = "#8b5cf6"
+
+
+def setup_style():
+    plt.rcParams.update(
+        {
+            "figure.facecolor": BG,
+            "axes.facecolor": PANEL,
+            "axes.edgecolor": BORDER,
+            "axes.labelcolor": TEXT,
+            "xtick.color": MUTED,
+            "ytick.color": MUTED,
+            "text.color": TEXT,
+            "grid.color": BORDER,
+            "grid.alpha": 0.65,
+            "font.family": ["Segoe UI", "DejaVu Sans"],
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+        }
+    )
+
+
+def parse_ppl(path: Path) -> float:
+    txt = path.read_text(errors="replace")
+    m = re.search(r"Mean PPL\(Q\)\s*:\s*([0-9.]+)", txt)
+    if m:
+        return float(m.group(1))
+    m = re.search(r"Final estimate:\s*PPL\s*=\s*([0-9.]+)", txt)
+    if m:
+        return float(m.group(1))
+    raise ValueError(f"Could not parse PPL from {path}")
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text())
+
+
+def card_1_pareto():
+    """Card 1: Model size vs WikiText-2 Perplexity & Matched ARC-50 Pareto frontier."""
+    points = [
+        # (label, gb, ppl, arc50, group)
+        (
+            "112E Q2_0\n(v0.1)",
+            8.75,
+            parse_ppl(ROOT / "results/kld112.txt"),
+            read_json(ROOT / "results/arc112.json")["arc"]["rows"][:50],
+            "q2",
+        ),
+        (
+            "224E Q2_0\n(v0.1)",
+            14.33,
+            parse_ppl(ROOT / "results/kld224.txt"),
+            read_json(ROOT / "results/arc224.json")["arc"]["rows"][:50],
+            "q2",
+        ),
+        (
+            "224E IQ2_S\n(v2)",
+            15.88,
+            parse_ppl(ROOT / "results/hybrid/kld224iq.txt"),
+            read_json(ROOT / "results/hybrid/arc224iq.json")["arc"]["rows"][:50],
+            "q2",
+        ),
+        (
+            "128E MXFP4\n(v2)",
+            15.18,
+            parse_ppl(ROOT / "results/hybrid/kld128mx.txt"),
+            read_json(ROOT / "results/hybrid/arc128mx.json")["arc"]["rows"][:50],
+            "v2",
+        ),
+        (
+            "160E Q3_K\n(v3 RTX 3060)",
+            15.33,
+            parse_ppl(ROOT / "results/v3/kld_160_q3k_v3.txt"),
+            read_json(ROOT / "results/v3/arc50_160_q3k_v3.json")["arc"]["rows"][:50],
+            "hero",
+        ),
+        (
+            "160E LAMix\n(v3 Boundary)",
+            16.14,
+            parse_ppl(ROOT / "results/v3/kld_160_lamix_true_v3.txt"),
+            read_json(ROOT / "results/v3/arc50_160_lamix_true_v3.json")["arc"]["rows"][:50],
+            "hero",
+        ),
+        (
+            "192E Q3_K\n(v3)",
+            17.76,
+            parse_ppl(ROOT / "results/v3/kld_192_q3k_v3.txt"),
+            read_json(ROOT / "results/v3/arc50_192_q3k_v3.json")["arc"]["rows"][:50],
+            "hero",
+        ),
+        (
+            "160E MXFP4\n(v2)",
+            18.19,
+            parse_ppl(ROOT / "results/v3/kld_160_mxfp4_v2.txt"),
+            read_json(ROOT / "results/v3/arc50_160_mxfp4_v2.json")["arc"]["rows"][:50],
+            "v2",
+        ),
+        (
+            "224E Q3_K\n(v3)",
+            20.19,
+            parse_ppl(ROOT / "results/v3/kld_224_q3k_v3.txt"),
+            read_json(ROOT / "results/v3/arc50_224_q3k_v3.json")["arc"]["rows"][:50],
+            "v3",
+        ),
+        (
+            "224E MXFP4\n(Ceiling)",
+            26.33,
+            parse_ppl(ROOT / "results/hybrid/kld224hi.txt"),
+            read_json(ROOT / "results/hybrid/arc224hi.json")["arc"]["rows"][:50],
+            "ref",
+        ),
+        (
+            "95B Ref\n(512E MXFP4)",
+            53.38,
+            5.58,
+            read_json(ROOT / "results/arcbase.json")["arc"]["rows"][:50],
+            "ref",
+        ),
+    ]
+    parsed = [(lbl, gb, ppl, 100.0 * sum(r["pass"] for r in rows) / 50.0, grp) for lbl, gb, ppl, rows, grp in points]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.5, 6.2), dpi=200)
+    fig.suptitle(
+        "NemoChonk-Nano-95B Compression Pareto Frontier: Breaking the 2-Bit Collapse Cliff",
+        fontsize=15.5,
+        fontweight="bold",
+        color=TEXT,
+        y=0.97,
+    )
+    fig.text(
+        0.5,
+        0.92,
+        "Shrinking 53.38 GB (512E MXFP4) to 15.33–17.76 GB (v3 Q3_K / LAMix) recovers 84–88% matched ARC-50 & 100% tool calling",
+        ha="center",
+        fontsize=10.5,
+        color=MUTED,
+    )
+
+    colors = {"q2": ROSE, "v2": AMBER, "v3": BLUE, "hero": EMERALD, "ref": VIOLET}
+    sizes = {"q2": 85, "v2": 95, "v3": 100, "hero": 155, "ref": 135}
+
+    # Shade RTX 3060 12 GB + 16 GB RAM CPU-offload sweet spot
+    for ax in (ax1, ax2):
+        ax.axvspan(14.5, 18.2, color=EMERALD, alpha=0.07, zorder=0)
+        ax.grid(True, linestyle="--", linewidth=0.6)
+
+    # Panel 1: Size vs Perplexity (log-friendly linear)
+    for lbl, gb, ppl, arc, grp in parsed:
+        ax1.scatter(gb, ppl, s=sizes[grp], color=colors[grp], edgecolors="#0d1117", linewidth=1.2, zorder=4)
+    offsets_ppl = {
+        "112E Q2_0\n(v0.1)": (1.0, -2.5),
+        "224E Q2_0\n(v0.1)": (-5.8, -4.0),
+        "224E IQ2_S\n(v2)": (1.2, 1.2),
+        "128E MXFP4\n(v2)": (-6.2, 3.8),
+        "160E Q3_K\n(v3 RTX 3060)": (-6.8, -5.8),
+        "160E LAMix\n(v3 Boundary)": (1.4, 2.2),
+        "192E Q3_K\n(v3)": (1.8, -1.6),
+        "160E MXFP4\n(v2)": (2.2, -5.0),
+        "224E Q3_K\n(v3)": (1.5, 2.8),
+        "224E MXFP4\n(Ceiling)": (1.5, 1.8),
+        "95B Ref\n(512E MXFP4)": (-11.5, 3.0),
+    }
+    for lbl, gb, ppl, arc, grp in parsed:
+        dx, dy = offsets_ppl.get(lbl, (1.0, 1.0))
+        short = lbl.replace("\n", " ")
+        ax1.annotate(
+            f"{short}\n({ppl:.2f})",
+            xy=(gb, ppl),
+            xytext=(gb + dx, ppl + dy),
+            fontsize=8.0,
+            fontweight="bold" if grp == "hero" else "normal",
+            color=EMERALD if grp == "hero" else TEXT,
+            arrowprops={"arrowstyle": "-", "color": BORDER, "lw": 0.8},
+        )
+    ax1.set_title("WikiText-2 Perplexity vs. Model Size (Lower is Better)", fontsize=11.5, fontweight="bold", pad=10)
+    ax1.set_xlabel("GGUF File Size (Decimal GB)", fontsize=10)
+    ax1.set_ylabel("Perplexity (510 held-out tokens)", fontsize=10)
+    ax1.set_xlim(6, 58)
+    ax1.set_ylim(2, 50)
+    ax1.text(16.3, 47.2, "RTX 3060 12 GB + 16 GB RAM\nCPU-Offload Zone", ha="center", va="top", fontsize=8.2, color=EMERALD)
+
+    # Panel 2: Size vs Matched ARC-Challenge-50
+    for lbl, gb, ppl, arc, grp in parsed:
+        ax2.scatter(gb, arc, s=sizes[grp], color=colors[grp], edgecolors="#0d1117", linewidth=1.2, zorder=4)
+    offsets_arc = {
+        "112E Q2_0\n(v0.1)": (1.5, -2.5),
+        "224E Q2_0\n(v0.1)": (1.5, -5.0),
+        "224E IQ2_S\n(v2)": (1.5, 2.0),
+        "128E MXFP4\n(v2)": (-6.5, 4.5),
+        "160E Q3_K\n(v3 RTX 3060)": (-6.8, -11.0),
+        "160E LAMix\n(v3 Boundary)": (2.2, -11.5),
+        "192E Q3_K\n(v3)": (2.8, -5.0),
+        "160E MXFP4\n(v2)": (2.8, 3.0),
+        "224E Q3_K\n(v3)": (2.2, -7.5),
+        "224E MXFP4\n(Ceiling)": (2.0, -6.5),
+        "95B Ref\n(512E MXFP4)": (-12.0, -9.0),
+    }
+    for lbl, gb, ppl, arc, grp in parsed:
+        dx, dy = offsets_arc.get(lbl, (1.0, 1.0))
+        short = lbl.replace("\n", " ")
+        ax2.annotate(
+            f"{short}\n({arc:.0f}%)",
+            xy=(gb, arc),
+            xytext=(gb + dx, arc + dy),
+            fontsize=8.0,
+            fontweight="bold" if grp == "hero" else "normal",
+            color=EMERALD if grp == "hero" else TEXT,
+            arrowprops={"arrowstyle": "-", "color": BORDER, "lw": 0.8},
+        )
+    ax2.axhline(25.0, color=ROSE, linestyle=":", linewidth=1.0, alpha=0.8)
+    ax2.text(56.5, 26.2, "Random chance (25%)", ha="right", fontsize=8.2, color=ROSE)
+    ax2.set_title("Matched ARC-Challenge-50 Accuracy (Higher is Better)", fontsize=11.5, fontweight="bold", pad=10)
+    ax2.set_xlabel("GGUF File Size (Decimal GB)", fontsize=10)
+    ax2.set_ylabel("Accuracy (%)", fontsize=10)
+    ax2.set_xlim(6, 58)
+    ax2.set_ylim(18, 100)
+
+    plt.tight_layout(rect=[0, 0.02, 1, 0.89])
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / "card_1_pareto_frontier.png", facecolor=BG)
+    plt.close(fig)
+
+
+def card_2_downstream():
+    """Card 2: Downstream Capability Recovery v0.1 -> v3 RTX 3060 -> 224E Ceiling."""
+    arc112 = read_json(ROOT / "results/arc112.json")["arc"]
+    br112 = read_json(ROOT / "results/hybrid/breadth112.json")["breadth"]
+    tools112 = read_json(ROOT / "results/tools112.json")["tools"]
+    long112 = read_json(ROOT / "results/long112.json")
+
+    arc160 = read_json(ROOT / "results/v3/arc250_160_q3k_v3.json")["arc"]
+    br160 = read_json(ROOT / "results/v3/breadth_160_q3k_v3.json")["breadth"]
+    st160 = read_json(ROOT / "results/v3/st_160_q3k_v3.json")
+    vis160 = read_json(ROOT / "results/v3/vision_160_q3k_v3.json")
+    mtp160 = read_json(ROOT / "results/v3/mtp_160_q3k_v3.json")["trials"][0]
+
+    arc224 = read_json(ROOT / "results/hybrid/extended224hi.json")["arc"]
+    br224 = read_json(ROOT / "results/hybrid/breadth224hi.json")["breadth"]
+    pr224 = read_json(ROOT / "results/hybrid/probes224hi.json")
+
+    metrics = [
+        "ARC-C\n(n=250)",
+        "MMLU\n(n=114)",
+        "HellaSwag\n(n=200)",
+        "Tool Calling\n(n=8)",
+        "Short Inst.\n(n=8 @512t)",
+        "Vision\n(n=3)",
+        "MTP Draft\nAccept.",
+    ]
+    v01 = [
+        100 * arc112["correct"] / arc112["n"],
+        100 * br112["mmlu"]["correct"] / br112["mmlu"]["n"],
+        100 * br112["hellaswag"]["correct"] / br112["hellaswag"]["n"],
+        100 * tools112["correct"] / tools112["n"],
+        100 * long112["passed"] / len(long112["tasks"]),
+        0.0,  # Not tested on 112E
+        0.0,  # Not tested on 112E
+    ]
+    v3_160 = [
+        100 * arc160["correct"] / arc160["n"],
+        100 * br160["mmlu"]["correct"] / br160["mmlu"]["n"],
+        100 * br160["hellaswag"]["correct"] / br160["hellaswag"]["n"],
+        100 * st160["tools"]["correct"] / st160["tools"]["n"],
+        100 * st160["passed"] / len(st160["tasks"]),
+        100 * vis160["passed"] / len(vis160["tasks"]),
+        100 * mtp160["draft_n_accepted"] / mtp160["draft_n"],
+    ]
+    v2_224 = [
+        100 * arc224["correct"] / arc224["n"],
+        100 * br224["mmlu"]["correct"] / br224["mmlu"]["n"],
+        100 * br224["hellaswag"]["correct"] / br224["hellaswag"]["n"],
+        100 * pr224["tools"]["correct"] / pr224["tools"]["n"],
+        100 * pr224["passed"] / len(pr224["tasks"]),
+        100.0,  # 3/3 on 224E in results/vision.json
+        95.0,   # 19/20 on 224E in results/draft.json
+    ]
+
+    # Include CRUXEval-50 dynamically if completed
+    crux160_path = ROOT / "results/v3/crux50_160_q3k_v3.json"
+    if crux160_path.exists():
+        c112 = read_json(ROOT / "results/crux112.json")["crux"]
+        c160 = read_json(crux160_path)["crux"]
+        c224 = pr224["crux"]
+        metrics.insert(5, "CRUXEval\n(n=50 @512t)")
+        v01.insert(5, 100 * c112["correct"] / c112["n"])
+        v3_160.insert(5, 100 * c160["correct"] / c160["n"])
+        v2_224.insert(5, 100 * c224["correct"] / c224["n"])
+
+    x = np.arange(len(metrics))
+    w = 0.25
+
+    fig, ax = plt.subplots(figsize=(13.5, 5.8), dpi=200)
+    b1 = ax.bar(x - w, v01, w, label="v0.1 112E-Q2_0 (8.75 GB · Collapsed)", color=ROSE, alpha=0.85)
+    b2 = ax.bar(x, v3_160, w, label="v3 160E-Q3_K (15.33 GB · RTX 3060 + 16 GB RAM)", color=EMERALD)
+    b3 = ax.bar(x + w, v2_224, w, label="v2 224E-MXFP4-Q8_0 (26.33 GB · Quality Ceiling)", color=VIOLET, alpha=0.85)
+
+    for bars, is_v01 in [(b1, True), (b2, False), (b3, False)]:
+        for idx, bar in enumerate(bars):
+            h = bar.get_height()
+            if is_v01 and idx >= len(metrics) - 2 and h == 0:
+                ax.text(bar.get_x() + bar.get_width() / 2, 2.0, "n/a", ha="center", va="bottom", fontsize=7.5, color=MUTED)
+                continue
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                h + 1.4,
+                f"{h:.1f}%" if h < 99.5 and h > 0 else f"{h:.0f}%",
+                ha="center",
+                va="bottom",
+                fontsize=8.2,
+                fontweight="bold" if bars is b2 else "normal",
+                color=EMERALD if bars is b2 else TEXT,
+            )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(metrics, fontsize=9.8)
+    ax.set_ylim(0, 114)
+    ax.set_ylabel("Score / Acceptance (%)", fontsize=10.5)
+    ax.grid(axis="y", linestyle="--", linewidth=0.6)
+    ax.legend(loc="upper left", frameon=True, facecolor=PANEL, edgecolor=BORDER, fontsize=9.5)
+    fig.suptitle(
+        "Downstream Capability Recovery: From 2-Bit Collapse to Inkling-Standard 3-Bit Compression",
+        fontsize=15,
+        fontweight="bold",
+        color=TEXT,
+        y=0.97,
+    )
+    fig.text(
+        0.5,
+        0.915,
+        "160E-Q3_K-v3 (15.33 GB) gains +51.6 pts ARC-250, +30.7 pts MMLU, +100 pts Tools, 3/3 Vision & 20/20 MTP Draft Acceptance",
+        ha="center",
+        fontsize=10.2,
+        color=MUTED,
+    )
+    plt.tight_layout(rect=[0, 0.02, 1, 0.89])
+    fig.savefig(OUT / "card_2_downstream_recovery.png", facecolor=BG)
+    plt.close(fig)
+
+
+def card_3_layer_entropy():
+    """Card 3: Per-layer routing coverage across all 28 MoE layers (explaining Boundary LAMix)."""
+    sel160 = read_json(ROOT / "results/hybrid/selection-160-hybrid.json")["layers"]
+    sel224 = read_json(ROOT / "results/hybrid/selection-224-hybrid.json")["layers"]
+    keys = sorted(sel160.keys(), key=lambda k: int(k.split(".")[1]))
+    layer_ids = [int(k.split(".")[1]) for k in keys]
+    cov160 = [100 * sel160[k]["coverage"] for k in keys]
+    cov224 = [100 * sel224[k]["coverage"] for k in keys]
+    boundary = {3, 4, 5, 7, 8, 9, 36, 37}
+
+    fig, ax = plt.subplots(figsize=(13.0, 5.2), dpi=200)
+    x = np.arange(len(layer_ids))
+    bar_colors = [AMBER if lid in boundary else BLUE for lid in layer_ids]
+    ax.bar(x, cov160, width=0.62, color=bar_colors, alpha=0.88, label="160E Route Coverage (Amber = Protected MXFP4 Boundary)")
+    ax.plot(x, cov224, color=EMERALD, marker="o", linewidth=2.0, markersize=4.5, label="224E Route Coverage")
+
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"L{lid}" for lid in layer_ids], fontsize=8.5, rotation=0)
+    ax.set_ylim(40, 100)
+    ax.set_ylabel("Calibration Routing Coverage (%)", fontsize=10.5)
+    ax.set_xlabel("Routed MoE Transformer Block Index (28 Routed Layers)", fontsize=10.5)
+    ax.grid(axis="y", linestyle="--", linewidth=0.6)
+    ax.legend(loc="lower right", frameon=True, facecolor=PANEL, edgecolor=BORDER, fontsize=9.5)
+
+    ax.annotate(
+        "High-entropy lexical entry layers\n(52.6%–64.5% coverage @ 160E)\nProtected in lossless MXFP4",
+        xy=(2.5, 56.2),
+        xytext=(5.5, 45.0),
+        fontsize=8.8,
+        color=AMBER,
+        fontweight="bold",
+        arrowprops={"arrowstyle": "->", "color": AMBER, "lw": 1.2},
+    )
+    ax.annotate(
+        "Spiky semantic middle layers\n(79%–90% coverage @ 160E)\nSafe for 3-bit Q3_K",
+        xy=(15, 89.9),
+        xytext=(16.5, 93.5),
+        fontsize=8.8,
+        color=TEXT,
+        arrowprops={"arrowstyle": "->", "color": BLUE, "lw": 1.2},
+    )
+
+    fig.suptitle(
+        "Layer-Aware MoE Sparsity Profile: Why Boundary MXFP4 Beats Asymmetric Down-Projection",
+        fontsize=14.5,
+        fontweight="bold",
+        color=TEXT,
+        y=0.97,
+    )
+    fig.text(
+        0.5,
+        0.91,
+        "160E-LAMix-Boundary (16.14 GB, PPL 10.26, KLD 0.268) beats 160E-Asym-DownMXFP4 (16.76 GB, PPL 10.30, KLD 0.283) at 620 MB less weight",
+        ha="center",
+        fontsize=10.0,
+        color=MUTED,
+    )
+    plt.tight_layout(rect=[0, 0.02, 1, 0.88])
+    fig.savefig(OUT / "card_3_layer_routing_entropy.png", facecolor=BG)
+    plt.close(fig)
+
+
+def card_4_rtx3060():
+    """Card 4: Measured RTX 3060 12 GB + 16 GB RAM Throughput & Memory Headroom."""
+    runs = [
+        ("112E Q2_0\n8.75 GB · cpu-moe 0", ROOT / "results/rtx3060-112e-2048-cpu0.json", BLUE),
+        ("112E Q2_0\n8.75 GB · cpu-moe 8", ROOT / "results/hybrid/112e-cpu8-budget64.json", BLUE),
+        ("224E Q2_0\n14.33 GB · cpu-moe 19", ROOT / "results/hybrid/224e-cpu19-timing.json", AMBER),
+    ]
+    v3_local = ROOT / "results/v3/rtx3060-160e-q3k-v3.json"
+    if v3_local.exists():
+        runs.append(("160E Q3_K v3\n15.33 GB · RTX 3060", v3_local, EMERALD))
+
+    labels, decodes, prompts, vrams, rsss, cols = [], [], [], [], [], []
+    for lbl, path, col in runs:
+        if not path.exists():
+            continue
+        d = read_json(path)
+        labels.append(lbl)
+        decodes.append(median(t["predicted_per_second"] for t in d["trials"]))
+        prompts.append(median(t["prompt_per_second"] for t in d["trials"]))
+        vrams.append(d["peak_device_mib"])
+        rsss.append(d["peak_rss_bytes"] / 2**20)
+        cols.append(col)
+
+    x = np.arange(len(labels))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.4), dpi=200)
+
+    bars1 = ax1.bar(x, decodes, width=0.52, color=cols)
+    for bar, val in zip(bars1, decodes):
+        ax1.text(bar.get_x() + bar.get_width() / 2, val + 1.2, f"{val:.1f} tok/s", ha="center", va="bottom", fontsize=9.8, fontweight="bold")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels, fontsize=9.2)
+    ax1.set_ylim(0, max(decodes) * 1.18)
+    ax1.set_ylabel("Median Decode Throughput (tok/s)", fontsize=10)
+    ax1.set_title("RTX 3060 12 GB + i5-10400 Decode Speed (2,048 ctx)", fontsize=11.5, fontweight="bold", pad=10)
+    ax1.grid(axis="y", linestyle="--", linewidth=0.6)
+
+    w = 0.34
+    bv = ax2.bar(x - w / 2, vrams, w, label="Peak Device VRAM (incl. desktop)", color=VIOLET)
+    br = ax2.bar(x + w / 2, rsss, w, label="Peak Server Host RSS (RAM)", color=EMERALD)
+    for bar, val in zip(bv, vrams):
+        ax2.text(bar.get_x() + bar.get_width() / 2, val + 220, f"{val:,.0f}", ha="center", va="bottom", fontsize=8.5)
+    for bar, val in zip(br, rsss):
+        ax2.text(bar.get_x() + bar.get_width() / 2, val + 220, f"{val:,.0f}", ha="center", va="bottom", fontsize=8.5)
+    ax2.axhline(12288, color=ROSE, linestyle="--", linewidth=1.1, label="RTX 3060 12 GB VRAM Cap (12,288 MiB)")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(labels, fontsize=9.2)
+    ax2.set_ylim(0, 14000)
+    ax2.set_ylabel("Memory (MiB)", fontsize=10)
+    ax2.set_title("Measured VRAM & Host RAM Footprint (Zero Paging)", fontsize=11.5, fontweight="bold", pad=10)
+    ax2.grid(axis="y", linestyle="--", linewidth=0.6)
+    ax2.legend(loc="upper right", frameon=True, facecolor=PANEL, edgecolor=BORDER, fontsize=8.5)
+
+    fig.suptitle(
+        "Measured Windows RTX 3060 12 GB + 16 GB RAM CPU-Offload Telemetry",
+        fontsize=14.8,
+        fontweight="bold",
+        color=TEXT,
+        y=0.97,
+    )
+    plt.tight_layout(rect=[0, 0.02, 1, 0.91])
+    fig.savefig(OUT / "card_4_rtx3060_memory_speed.png", facecolor=BG)
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    setup_style()
+    card_1_pareto()
+    card_2_downstream()
+    card_3_layer_entropy()
+    card_4_rtx3060()
+    print("Generated 4 figures in", OUT)

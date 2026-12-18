@@ -1,0 +1,1972 @@
+{
+  "model": "NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf",
+  "size_bytes": 15325661536,
+  "max_tokens": 96,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "4",
+    "-b",
+    "512",
+    "-ub",
+    "512",
+    "-t",
+    "8",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "46111",
+    "-ngl",
+    "0",
+    "-lm",
+    "mmap",
+    "--poll",
+    "0",
+    "--cache-ram",
+    "0",
+    "--ctx-checkpoints",
+    "0"
+  ],
+  "platform": "Linux",
+  "ram_bytes": 54750392320,
+  "ram_available_before": 53336760320,
+  "gpu_before": null,
+  "trials": [],
+  "tasks": [],
+  "min_ram_available": 12620500992,
+  "peak_rss_bytes": 17568718848,
+  "load_s": 8.040315868000107,
+  "io_snapshots": {
+    "ready": {
+      "elapsed_s": 8.040777117999824,
+      "server_page_faults": null,
+      "server_read_bytes": 0,
+      "system_disk_read_bytes": 795273119232
+    },
+    "breadth": {
+      "elapsed_s": 2902.84754205,
+      "server_page_faults": null,
+      "server_read_bytes": 3971338240,
+      "system_disk_read_bytes": 803836945920
+    },
+    "end": {
+      "elapsed_s": 2902.8483495990004,
+      "server_page_faults": null,
+      "server_read_bytes": 3971338240,
+      "system_disk_read_bytes": 803836945920
+    }
+  },
+  "breadth": {
+    "mmlu": {
+      "dataset": "cais/mmlu",
+      "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "split": "all/test-00000-of-00001.parquet",
+      "source_sha256": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+      "protocol": "SHA256 of dataset/group/row ID ascending, 2 per MMLU subject or 200 HellaSwag validation, zero-shot raw completion, grammar-constrained greedy label",
+      "correct": 69,
+      "n": 114,
+      "rows": [
+        {
+          "id": "mmlu/abstract_algebra/39",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "mmlu/abstract_algebra/62",
+          "expected": "C",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "mmlu/anatomy/159",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "mmlu/anatomy/175",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/astronomy/276",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "mmlu/astronomy/249",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/business_ethics/458",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/business_ethics/426",
+          "expected": "B",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "mmlu/clinical_knowledge/537",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/clinical_knowledge/510",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/college_biology/840",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/college_biology/830",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "mmlu/college_chemistry/948",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/college_chemistry/977",
+          "expected": "B",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "mmlu/college_computer_science/1058",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/college_computer_science/1005",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/college_mathematics/1134",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/college_mathematics/1100",
+          "expected": "C",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "mmlu/college_medicine/1340",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/college_medicine/1362",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/college_physics/1431",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "mmlu/college_physics/1396",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/computer_security/1540",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/computer_security/1534",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "mmlu/conceptual_physics/1782",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/conceptual_physics/1592",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/econometrics/1847",
+          "expected": "B",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "mmlu/econometrics/1895",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/electrical_engineering/2041",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/electrical_engineering/2001",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/elementary_mathematics/2126",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/elementary_mathematics/2191",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/formal_logic/2545",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/formal_logic/2521",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/global_facts/2594",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/global_facts/2590",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "mmlu/high_school_biology/2677",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_biology/2670",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/high_school_chemistry/3056",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_chemistry/2989",
+          "expected": "C",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "mmlu/high_school_computer_science/3183",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_computer_science/3190",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_european_history/3438",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_european_history/3444",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_geography/3610",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_geography/3469",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_government_and_politics/3651",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_government_and_politics/3647",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_macroeconomics/4013",
+          "expected": "C",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "mmlu/high_school_macroeconomics/3983",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_mathematics/4372",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "mmlu/high_school_mathematics/4324",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "mmlu/high_school_microeconomics/4547",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_microeconomics/4606",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "mmlu/high_school_physics/4770",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_physics/4826",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_psychology/5423",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/high_school_psychology/4949",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_statistics/5621",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/high_school_statistics/5548",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/high_school_us_history/5689",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_us_history/5851",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_world_history/5926",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/high_school_world_history/5934",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "mmlu/human_aging/6261",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/human_aging/6249",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "mmlu/human_sexuality/6392",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "mmlu/human_sexuality/6332",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/international_law/6449",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/international_law/6527",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/jurisprudence/6670",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/jurisprudence/6638",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/logical_fallacies/6834",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/logical_fallacies/6672",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/machine_learning/6899",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/machine_learning/6896",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/management/7031",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/management/6987",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/marketing/7147",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/marketing/7101",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/medical_genetics/7322",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "mmlu/medical_genetics/7305",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/miscellaneous/7789",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/miscellaneous/7755",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/moral_disputes/8263",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/moral_disputes/8338",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/moral_scenarios/8908",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/moral_scenarios/9348",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/nutrition/9514",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "mmlu/nutrition/9655",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/philosophy/9724",
+          "expected": "C",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "mmlu/philosophy/9783",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/prehistory/10337",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/prehistory/10142",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/professional_accounting/10554",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "mmlu/professional_accounting/10455",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/professional_law/11299",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "mmlu/professional_law/11833",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "mmlu/professional_medicine/12382",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "mmlu/professional_medicine/12263",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "mmlu/professional_psychology/12618",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/professional_psychology/12672",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/public_relations/13138",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/public_relations/13120",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/security_studies/13328",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "mmlu/security_studies/13181",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "mmlu/sociology/13514",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "mmlu/sociology/13566",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/us_foreign_policy/13661",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "mmlu/us_foreign_policy/13652",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "mmlu/virology/13790",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "mmlu/virology/13810",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "mmlu/world_religions/13878",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "mmlu/world_religions/13938",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        }
+      ]
+    },
+    "hellaswag": {
+      "dataset": "Rowan/hellaswag",
+      "revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "split": "data/validation-00000-of-00001.parquet",
+      "source_sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd",
+      "protocol": "SHA256 of dataset/group/row ID ascending, 2 per MMLU subject or 200 HellaSwag validation, zero-shot raw completion, grammar-constrained greedy label",
+      "correct": 87,
+      "n": 200,
+      "rows": [
+        {
+          "id": "hellaswag/validation/3821",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/5328",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5993",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/8808",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/577",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/8162",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/1724",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/3841",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/3078",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/8629",
+          "expected": "B",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/8743",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/3279",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/6350",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6617",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7867",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/574",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7588",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/9362",
+          "expected": "B",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/8767",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7855",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/9890",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7763",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/5314",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7972",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/1320",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/1833",
+          "expected": "B",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6935",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7498",
+          "expected": "B",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/33",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/1520",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5189",
+          "expected": "C",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/3006",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/2958",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7896",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/3504",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7908",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/8118",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/3240",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/5596",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7109",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/1972",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/8278",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/2573",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6225",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1733",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/1375",
+          "expected": "C",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2518",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/3884",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1486",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5321",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/1539",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6577",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/6199",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/713",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/4098",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1259",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7316",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2641",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/256",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/4492",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2190",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/6754",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/9813",
+          "expected": "C",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/3529",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5715",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/77",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2409",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/5862",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2654",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/4088",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1097",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/5494",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/3730",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/4545",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/9315",
+          "expected": "B",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/9472",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/2099",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/5613",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/83",
+          "expected": "B",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5656",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2759",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/1779",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/3197",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6965",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/4353",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7514",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/3846",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2796",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5879",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/797",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/50",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/4516",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/4038",
+          "expected": "B",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2563",
+          "expected": "C",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5260",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/2908",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/9069",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/993",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7359",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/4635",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/9799",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5403",
+          "expected": "B",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1931",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/3802",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7880",
+          "expected": "C",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6786",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/174",
+          "expected": "B",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/801",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/1550",
+          "expected": "B",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5120",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/9409",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/275",
+          "expected": "B",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/573",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/4889",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7197",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7212",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6858",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6741",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/274",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/1559",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6015",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6032",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/6981",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/151",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1855",
+          "expected": "B",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/4835",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/3783",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/9171",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/9602",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/168",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/6581",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1039",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/9483",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/592",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/5090",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/750",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/9824",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/9566",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7384",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/66",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2728",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/3061",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/4814",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/3370",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7411",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/3546",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6335",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/8631",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/3313",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2755",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/745",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/622",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7679",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/6556",
+          "expected": "B",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2944",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7445",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/8757",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7987",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7352",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/4195",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7036",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/4879",
+          "expected": "C",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/932",
+          "expected": "B",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/4385",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/1228",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/2084",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/2827",
+          "expected": "C",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1381",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/9720",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/8584",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7185",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/511",
+          "expected": "A",
+          "predicted": "A",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/9862",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/7224",
+          "expected": "D",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5207",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1770",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1887",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/5037",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7167",
+          "expected": "D",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/666",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/9616",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/957",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/8354",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/8015",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1262",
+          "expected": "A",
+          "predicted": "D",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/3579",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/2957",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/8251",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/6282",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/2081",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7495",
+          "expected": "C",
+          "predicted": "C",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/558",
+          "expected": "A",
+          "predicted": "C",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5728",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/9271",
+          "expected": "B",
+          "predicted": "A",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1827",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1583",
+          "expected": "B",
+          "predicted": "B",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/6298",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        },
+        {
+          "id": "hellaswag/validation/7488",
+          "expected": "D",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/5183",
+          "expected": "A",
+          "predicted": "B",
+          "pass": false
+        },
+        {
+          "id": "hellaswag/validation/1410",
+          "expected": "D",
+          "predicted": "D",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "complete": true,
+  "placement": []
+}

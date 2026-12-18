@@ -1,0 +1,210 @@
+{
+  "model": "NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf",
+  "size_bytes": 15325661536,
+  "max_tokens": 256,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-b",
+    "256",
+    "-ub",
+    "128",
+    "-t",
+    "8",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "33517",
+    "-ngl",
+    "0",
+    "-lm",
+    "mmap",
+    "--poll",
+    "0",
+    "--cache-ram",
+    "0",
+    "--ctx-checkpoints",
+    "0",
+    "--model-draft",
+    "/content/hf/mtp-MXFP4-Q8_0.gguf",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2"
+  ],
+  "platform": "Linux",
+  "ram_bytes": 54750392320,
+  "ram_available_before": 53322235904,
+  "gpu_before": null,
+  "trials": [
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 19758.565,
+      "prompt_per_token_ms": 116.22685294117646,
+      "prompt_per_second": 8.603863691518084,
+      "predicted_n": 32,
+      "predicted_ms": 8205.804,
+      "predicted_per_token_ms": 264.7033548387097,
+      "predicted_per_second": 3.7778138498067952,
+      "draft_n": 20,
+      "draft_n_accepted": 20
+    }
+  ],
+  "tasks": [
+    {
+      "name": "arithmetic",
+      "answer": "378",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 29,
+        "total_tokens": 70,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "capital",
+      "answer": "Tokyo",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 30,
+        "total_tokens": 58,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "translation",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 256,
+        "prompt_tokens": 33,
+        "total_tokens": 289,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "python",
+      "answer": "10",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 32,
+        "total_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "json",
+      "answer": "{\"ok\":true}",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 33,
+        "total_tokens": 69,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "constraints",
+      "answer": "d",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 27,
+        "total_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "logic",
+      "answer": "yes",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 39,
+        "total_tokens": 84,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "extract",
+      "answer": "B7",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 38,
+        "total_tokens": 84,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ],
+  "min_ram_available": 21321617408,
+  "peak_rss_bytes": 22499684352,
+  "load_s": 29.109116068999356,
+  "io_snapshots": {
+    "ready": {
+      "elapsed_s": 29.110006488999716,
+      "server_page_faults": null,
+      "server_read_bytes": 3530391552,
+      "system_disk_read_bytes": 819716298240
+    },
+    "warm": {
+      "elapsed_s": 49.80107970300014,
+      "server_page_faults": null,
+      "server_read_bytes": 3530440704,
+      "system_disk_read_bytes": 819717670400
+    },
+    "timed": {
+      "elapsed_s": 77.77272118700057,
+      "server_page_faults": null,
+      "server_read_bytes": 3530440704,
+      "system_disk_read_bytes": 819727947264
+    },
+    "short": {
+      "elapsed_s": 219.82841956499942,
+      "server_page_faults": null,
+      "server_read_bytes": 3530440704,
+      "system_disk_read_bytes": 819729745408
+    },
+    "end": {
+      "elapsed_s": 219.82881010500023,
+      "server_page_faults": null,
+      "server_read_bytes": 3530440704,
+      "system_disk_read_bytes": 819729745408
+    }
+  },
+  "passed": 7,
+  "complete": true,
+  "placement": []
+}

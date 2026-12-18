@@ -35,7 +35,7 @@ def cases(count, local=None):
         yield row["id"], f"Question: {row['question']}\n{options}\nAnswer:", row["answerKey"]
 
 
-def run_arc(post, count, local=None, workers=1, checkpoint=None, resume=False):
+def grade_choices(post, items, label, workers=1, checkpoint=None, resume=False):
     """Restrict greedy generation to a single answer label using a grammar."""
 
     def grade(case):
@@ -72,7 +72,7 @@ def run_arc(post, count, local=None, workers=1, checkpoint=None, resume=False):
         return {"id": key, "expected": answer, "predicted": pred, "pass": answer == pred}
 
     rows = []
-    items = list(cases(count, local))
+    items = list(items)
     if resume:
         rows = json.loads(checkpoint.read_text())
         if len(rows) > len(items):
@@ -91,7 +91,12 @@ def run_arc(post, count, local=None, workers=1, checkpoint=None, resume=False):
                 tmp.write_text(json.dumps(rows))
                 tmp.replace(checkpoint)
             if len(rows) % 10 == 0:
-                print("ARC-C", len(rows), sum(r["pass"] for r in rows), flush=True)
+                print(label, len(rows), sum(r["pass"] for r in rows), flush=True)
+    return rows
+
+
+def run_arc(post, count, local=None, workers=1, checkpoint=None, resume=False):
+    rows = grade_choices(post, cases(count, local), "ARC-C", workers, checkpoint, resume)
     return {
         "dataset": "allenai/ai2_arc",
         "revision": REVISION,

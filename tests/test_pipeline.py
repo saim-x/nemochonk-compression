@@ -191,3 +191,46 @@ class SelectionTests(unittest.TestCase):
                     expected = expected[ids]
                 np.testing.assert_array_equal(t.data, expected)
             del t, rd
+
+    def test_multistage_subset_round_trip(self):
+        import gguf
+
+        with tempfile.TemporaryDirectory() as td:
+            src, dst = (Path(td) / f"{s}.gguf" for s in ("in224", "out160"))
+            w = gguf.GGUFWriter(src, "nemochonk")
+            w.add_uint32("nemochonk.expert_count", 224)
+            w.add_uint32("nemochonk.expert_used_count", 10)
+            arrays = {}
+            for name, shape in [
+                ("ffn_up_exps.weight", (224, 2, 3)),
+                ("ffn_down_exps.weight", (224, 3, 2)),
+                ("ffn_gate_inp.weight", (224, 3)),
+                ("exp_probs_b.bias", (224,)),
+            ]:
+                value = np.arange(np.prod(shape), dtype=np.float32).reshape(shape)
+                arrays["blk.3." + name] = value
+                w.add_tensor("blk.3." + name, value)
+            w.write_header_to_file()
+            w.write_kv_data_to_file()
+            w.write_tensors_to_file()
+            w.close()
+            ids = list(range(0, 160))
+            write_subset(
+                gguf.GGUFReader(src), dst, {"blk.3.": {"ids": ids}}, len(ids), source_experts=224
+            )
+            rd = gguf.GGUFReader(dst)
+            self.assertEqual(rd.fields["nemochonk.expert_count"].contents(), 160)
+            for t in rd.tensors:
+                np.testing.assert_array_equal(t.data, arrays[t.name][ids])
+            del t, rd
+
+    def test_headroom_v3_estimates(self):
+        from headroom import estimate
+
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf"
+            p.write_bytes(b"\0")
+            # Stub file size check via monkeypatch of stat is overkill; verify non-None tuple shape
+            ram, vram = estimate(p, 19)
+            self.assertGreaterEqual(ram, 4608)
+            self.assertIsInstance(vram, int)

@@ -1,0 +1,242 @@
+{
+  "model": "NemoChonk-224E-Q2_0-Q4_K_M.gguf",
+  "size_bytes": 14334764384,
+  "max_tokens": 512,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-b",
+    "256",
+    "-ub",
+    "128",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "58090",
+    "-ngl",
+    "99",
+    "-lm",
+    "none",
+    "--fit",
+    "off",
+    "-fa",
+    "on",
+    "-lv",
+    "4",
+    "--cache-ram",
+    "0",
+    "--ctx-checkpoints",
+    "0",
+    "--n-cpu-moe",
+    "19"
+  ],
+  "platform": "Windows",
+  "ram_bytes": 16996843520,
+  "ram_available_before": 8821108736,
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "used_mib": 960,
+    "total_mib": 12288,
+    "driver": "610.47"
+  },
+  "trials": [
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 2193.898,
+      "prompt_per_token_ms": 12.905282352941176,
+      "prompt_per_second": 77.48764983604525,
+      "predicted_n": 32,
+      "predicted_ms": 1044.525,
+      "predicted_per_token_ms": 33.69435483870968,
+      "predicted_per_second": 29.6785620258012
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 2190.319,
+      "prompt_per_token_ms": 12.884229411764705,
+      "prompt_per_second": 77.6142653193439,
+      "predicted_n": 32,
+      "predicted_ms": 1022.364,
+      "predicted_per_token_ms": 32.97948387096774,
+      "predicted_per_second": 30.321881443399803
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 2190.075,
+      "prompt_per_token_ms": 12.882794117647057,
+      "prompt_per_second": 77.62291245733594,
+      "predicted_n": 32,
+      "predicted_ms": 990.379,
+      "predicted_per_token_ms": 31.947709677419354,
+      "predicted_per_second": 31.301148348258593
+    }
+  ],
+  "tasks": [
+    {
+      "name": "arithmetic",
+      "answer": "378",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 29,
+        "total_tokens": 53,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "capital",
+      "answer": "Tokyo",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 198,
+        "prompt_tokens": 30,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "translation",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 33,
+        "total_tokens": 545,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "python",
+      "answer": "10",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 207,
+        "prompt_tokens": 32,
+        "total_tokens": 239,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "json",
+      "answer": "{\"ok\": true}",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 256,
+        "prompt_tokens": 33,
+        "total_tokens": 289,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "constraints",
+      "answer": "d",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 130,
+        "prompt_tokens": 27,
+        "total_tokens": 157,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "logic",
+      "answer": "yes",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 39,
+        "total_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "extract",
+      "answer": "B7",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 38,
+        "total_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ],
+  "min_ram_available": 2157785088,
+  "peak_rss_bytes": 6630727680,
+  "peak_device_mib": 9790,
+  "load_s": 114.125,
+  "io_snapshots": {
+    "ready": {
+      "elapsed_s": 114.125,
+      "server_page_faults": 1624390,
+      "server_read_bytes": 14338510046,
+      "system_disk_read_bytes": 433884116480
+    },
+    "warm": {
+      "elapsed_s": 117.4380000000092,
+      "server_page_faults": 1648115,
+      "server_read_bytes": 14338510046,
+      "system_disk_read_bytes": 434208054784
+    },
+    "timed": {
+      "elapsed_s": 127.11000000000058,
+      "server_page_faults": 1661985,
+      "server_read_bytes": 14338510046,
+      "system_disk_read_bytes": 434683052032
+    },
+    "short": {
+      "elapsed_s": 184.14100000000326,
+      "server_page_faults": 1672952,
+      "server_read_bytes": 14338510046,
+      "system_disk_read_bytes": 434729837056
+    },
+    "end": {
+      "elapsed_s": 184.14100000000326,
+      "server_page_faults": 1672952,
+      "server_read_bytes": 14338510046,
+      "system_disk_read_bytes": 434729837056
+    }
+  },
+  "passed": 7,
+  "complete": true,
+  "placement": [
+    "0.05.488.721 I load_tensors: offloaded 41/41 layers to GPU",
+    "0.05.488.727 I load_tensors:        CUDA0 model buffer size =  8306.36 MiB",
+    "0.05.488.728 I load_tensors:    CUDA_Host model buffer size =  5346.00 MiB",
+    "1.47.848.488 I llama_kv_cache:      CUDA0 KV buffer size =    16.00 MiB",
+    "1.47.872.207 I llama_kv_cache:      CUDA0 KV buffer size =     4.00 MiB"
+  ]
+}

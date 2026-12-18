@@ -91,6 +91,10 @@ def gpu():
 
 
 def run(args):
+    if not args.cpu and platform.system() == "Windows" and args.load_mode in (None, "none"):
+        from headroom import wait_for_memory
+
+        wait_for_memory(args.model, args.cpu_moe, gpu, args.wait_memory)
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -99,7 +103,7 @@ def run(args):
         "-c",
         str(args.context),
         "-np",
-        str(args.arc_workers if args.arc else 1),
+        str(args.arc_workers if (args.arc or args.breadth) else 1),
         "-b",
         "512" if args.arc_workers > 1 else "256",
         "-ub",
@@ -222,6 +226,16 @@ def run(args):
             report["load_s"] = time.monotonic() - start
             report["io_snapshots"] = {"ready": counters()}
             print("Ready", round(report["load_s"], 2), flush=True)
+            if args.breadth:
+                from breadth import evaluate_breadth
+
+                report["breadth"] = evaluate_breadth(
+                    post, args.data_dir, args.output, args.arc_workers
+                )
+                report["io_snapshots"]["breadth"] = counters()
+                if not args.arc and not args.suite:
+                    report["complete"] = True
+                    return
             if (args.crux or args.tools) and not args.suite:
                 from capabilities import run_crux, run_tools
 
@@ -336,12 +350,20 @@ if __name__ == "__main__":
     )
     p.add_argument("--arc-workers", type=int, choices=range(1, 9), default=1)
     p.add_argument("--arc-file", type=Path)
+    p.add_argument("--breadth", action="store_true", help="Run MMLU and HellaSwag label probes")
+    p.add_argument("--data-dir", type=Path, help="Local copies of both pinned Parquet files")
     p.add_argument("--crux", type=int, default=0)
     p.add_argument("--crux-file", type=Path)
     p.add_argument("--tools", action="store_true")
     p.add_argument("--mmproj", type=Path)
     p.add_argument("--draft", type=Path)
     p.add_argument("--cpu-moe", type=int, default=0)
+    p.add_argument(
+        "--wait-memory",
+        type=int,
+        default=900,
+        help="Seconds to wait for estimated Q2_0 memory on Windows, 0 skips the check",
+    )
     p.add_argument("--load-mode", choices=["none", "mmap", "dio"])
     p.add_argument("--moe-cache", type=int, default=0)
     p.add_argument("--reasoning-budget", type=int)

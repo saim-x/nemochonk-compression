@@ -7,14 +7,41 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from arc_eval import run_arc
 from audit import inspect_shard
 from calibration import corpus
+from compare import read_metrics
 from evaluate import correct
 from prune import chunk_count, matrix, remap, select, write_subset
 from quant import weights
 
 
 class AuditTests(unittest.TestCase):
+    def test_arc_grader(self):
+        from unittest.mock import patch
+
+        responses = iter([" ", "A", " B"])
+        with patch("arc_eval.cases", return_value=[("1", "q", "A"), ("2", "q", "A")]):
+            run = run_arc(lambda *_: {"content": next(responses)}, 2)
+        self.assertEqual((run["correct"], run["n"]), (1, 2))
+
+    def test_unfinished_log(self):
+        with self.assertRaises(ValueError):
+            read_metrics("Mean PPL(Q) : 2.1 ± 1.1")
+
+    def test_log_parser(self):
+        sample = "\n".join(
+            f"{field} : 1.250 ± 0.010"
+            for field in [
+                "Mean PPL(Q)",
+                "Mean PPL(base)",
+                "Mean PPL(Q)/PPL(base)",
+                "Mean    KLD",
+                "Same top p",
+            ]
+        )
+        self.assertEqual(read_metrics(sample)["kl_nats"], {"value": 1.25, "se": 0.01})
+
     def test_header(self):
         h = json.dumps({"a": {"data_offsets": [0, 4]}}).encode()
         self.assertIn("a", inspect_shard(h, len(h) + 12))

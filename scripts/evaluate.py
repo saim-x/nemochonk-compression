@@ -1,13 +1,16 @@
 """Start an isolated localhost server, collect telemetry, and score short held-out tasks."""
 
 import argparse
+import base64
 import json
 import platform
 import re
 import socket
+import struct
 import subprocess
 import threading
 import time
+import zlib
 from pathlib import Path
 
 import psutil
@@ -39,6 +42,25 @@ CASES = [
         "B7",
     ),
 ]
+
+
+def vision_cases():
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
+
+    colors = {"blue": b"\0\0\xff", "red": b"\xff\0\0", "green": b"\0\xff\0"}
+    for left, right in (("blue", "red"), ("green", "blue"), ("red", "green")):
+        row = b"\0" + colors[left] * 112 + colors[right] * 112
+        png = b"\x89PNG\r\n\x1a\n" + chunk(
+            b"IHDR", struct.pack(">IIBBBBB", 224, 224, 8, 2, 0, 0, 0)
+        )
+        png += chunk(b"IDAT", zlib.compress(row * 224)) + chunk(b"IEND", b"")
+        url = "data:image/png;base64," + base64.b64encode(png).decode()
+        prompt = [
+            {"type": "image_url", "image_url": {"url": url}},
+            {"type": "text", "text": "What color is the left half? Reply with one word."},
+        ]
+        yield "color_left_" + left, prompt, left
 
 
 def correct(answer, target):
@@ -99,6 +121,17 @@ def run(args):
         flags += ["--fit", "off", "-fa", "on"]
     if args.cpu_moe:
         flags += ["--n-cpu-moe", str(args.cpu_moe)]
+    if args.mmproj:
+        flags += ["--mmproj", str(args.mmproj)]
+    if args.draft:
+        flags += [
+            "--model-draft",
+            str(args.draft),
+            "--spec-type",
+            "draft-mtp",
+            "--spec-draft-n-max",
+            "2",
+        ]
     report = {
         "model": args.model.name,
         "size_bytes": args.model.stat().st_size,
@@ -153,6 +186,12 @@ def run(args):
                 raise TimeoutError("Server startup exceeded 15 minutes")
             report["load_s"] = time.monotonic() - start
             print("Ready", round(report["load_s"], 2), flush=True)
+            if args.arc:
+                from arc_eval import run_arc
+
+                report["arc"] = run_arc(post, args.arc, args.arc_file)
+                report["complete"] = True
+                return
             for i in range(args.repeats + 1):
                 r = post(
                     "/completion",
@@ -168,7 +207,7 @@ def run(args):
                 if i:
                     report["trials"].append(r["timings"])
                     print(r["timings"], flush=True)
-            for name, prompt, target in CASES:
+            for name, prompt, target in vision_cases() if args.mmproj else CASES:
                 r = post(
                     "/v1/chat/completions",
                     {
@@ -220,6 +259,10 @@ if __name__ == "__main__":
     p.add_argument("model", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--cpu", action="store_true")
+    p.add_argument("--arc", type=int, default=0)
+    p.add_argument("--arc-file", type=Path)
+    p.add_argument("--mmproj", type=Path)
+    p.add_argument("--draft", type=Path)
     p.add_argument("--cpu-moe", type=int, default=0)
     p.add_argument("--threads", type=int, default=6)
     p.add_argument("--context", type=int, default=2048)

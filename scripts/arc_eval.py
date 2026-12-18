@@ -1,0 +1,80 @@
+"""Greedy 4-way label selection for a fixed ARC-Challenge test slice."""
+
+import hashlib
+import io
+from pathlib import Path
+
+import requests
+
+REVISION = "210d026faf9955653af8916fad021475a3f00453"
+URL = f"https://huggingface.co/datasets/allenai/ai2_arc/resolve/{REVISION}/ARC-Challenge/test-00000-of-00001.parquet"
+DIGEST = "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9"
+
+
+def cases(count, local=None):
+    import pyarrow.parquet as pq
+
+    if local:
+        raw = Path(local).read_bytes()
+    else:
+        resp = requests.get(URL, timeout=120)
+        resp.raise_for_status()
+        raw = resp.content
+    if hashlib.sha256(raw).hexdigest() != DIGEST:
+        raise ValueError("ARC test file failed verification")
+    rows = pq.read_table(io.BytesIO(raw)).to_pylist()
+    selected = [r for r in rows if r["choices"]["label"] == list("ABCD")]
+    if not 1 <= count <= len(selected):
+        raise ValueError("Requested example count unavailable")
+    for row in selected[:count]:
+        options = "\n".join(
+            f"{k}. {v}" for k, v in zip("ABCD", row["choices"]["text"], strict=True)
+        )
+        yield row["id"], f"Question: {row['question']}\n{options}\nAnswer:", row["answerKey"]
+
+
+def run_arc(post, count, local=None):
+    """Restrict greedy generation to a single answer label using a grammar."""
+    rows = []
+    for key, prompt, answer in cases(count, local):
+        resp = post(
+            "/completion",
+            {
+                "prompt": prompt,
+                "temperature": 0,
+                "seed": 3060,
+                "n_predict": 1,
+                "cache_prompt": False,
+                "grammar": 'root ::= " " [ABCD]',
+            },
+        )
+        raw = resp["content"]
+        if raw == " ":
+            # With some vocabularies a space can be its own token.
+            resp = post(
+                "/completion",
+                {
+                    "prompt": prompt + " ",
+                    "temperature": 0,
+                    "seed": 3060,
+                    "n_predict": 1,
+                    "cache_prompt": False,
+                    "grammar": "root ::= [ABCD]",
+                },
+            )
+            raw = resp["content"]
+        pred = raw.strip()
+        if pred not in list("ABCD"):
+            raise RuntimeError(f"Missing answer label for {key}")
+        rows.append({"id": key, "expected": answer, "predicted": pred, "pass": answer == pred})
+        if len(rows) % 10 == 0:
+            print("ARC-C", len(rows), sum(r["pass"] for r in rows), flush=True)
+    return {
+        "dataset": "allenai/ai2_arc",
+        "revision": REVISION,
+        "split": "ARC-Challenge/test",
+        "protocol": "First n canonical ABCD items, zero-shot raw completion, grammar-constrained greedy label",
+        "correct": sum(r["pass"] for r in rows),
+        "n": len(rows),
+        "rows": rows,
+    }

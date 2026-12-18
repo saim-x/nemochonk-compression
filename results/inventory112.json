@@ -1,0 +1,16 @@
+{
+  "name": "NemoChonk-112E-Q2_0-Q4_K_M.gguf",
+  "bytes": 8747152480,
+  "experts": 112,
+  "tensor_types": {
+    "F32": 518,
+    "Q6_K": 37,
+    "Q4_K": 365,
+    "F16": 72,
+    "Q2_0": 56
+  },
+  "parameters": 24693714639,
+  "scale_sample": 272384,
+  "negative_scales": 136265,
+  "chat_template": true
+}

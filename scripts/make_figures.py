@@ -173,17 +173,17 @@ def card_1_pareto():
     for lbl, gb, ppl, arc, grp in parsed:
         ax1.scatter(gb, ppl, s=sizes[grp], color=colors[grp], edgecolors="#0d1117", linewidth=1.2, zorder=4)
     offsets_ppl = {
-        "112E Q2_0\n(v0.1)": (1.0, -2.5),
-        "224E Q2_0\n(v0.1)": (-5.8, -4.0),
-        "224E IQ2_S\n(v2)": (1.2, 1.2),
-        "128E MXFP4\n(v2)": (-6.2, 3.8),
-        "160E Q3_K\n(v3 RTX 3060)": (-6.8, -5.8),
-        "160E LAMix\n(v3 Boundary)": (1.4, 2.2),
-        "192E Q3_K\n(v3)": (1.8, -1.6),
-        "160E MXFP4\n(v2)": (2.2, -5.0),
-        "224E Q3_K\n(v3)": (1.5, 2.8),
-        "224E MXFP4\n(Ceiling)": (1.5, 1.8),
-        "95B Ref\n(512E MXFP4)": (-11.5, 3.0),
+        "112E Q2_0\n(v0.1)": (3.2, -1.5),
+        "224E Q2_0\n(v0.1)": (-7.2, -3.5),
+        "224E IQ2_S\n(v2)": (3.5, 2.5),
+        "128E MXFP4\n(v2)": (-7.8, 5.2),
+        "160E Q3_K\n(v3 RTX 3060)": (-8.2, -5.5),
+        "160E LAMix\n(v3 Boundary)": (6.0, 9.8),
+        "192E Q3_K\n(v3)": (11.5, 5.0),
+        "160E MXFP4\n(v2)": (3.2, -5.2),
+        "224E Q3_K\n(v3)": (14.5, 1.2),
+        "224E MXFP4\n(Ceiling)": (6.0, -4.5),
+        "95B Ref\n(512E MXFP4)": (-11.5, 5.5),
     }
     for lbl, gb, ppl, arc, grp in parsed:
         dx, dy = offsets_ppl.get(lbl, (1.0, 1.0))
@@ -195,30 +195,30 @@ def card_1_pareto():
             fontsize=8.0,
             fontweight="bold" if grp == "hero" else "normal",
             color=EMERALD if grp == "hero" else TEXT,
-            arrowprops={"arrowstyle": "-", "color": BORDER, "lw": 0.8},
+            arrowprops={"arrowstyle": "-", "color": BORDER, "lw": 0.9},
         )
     ax1.set_title("WikiText-2 Perplexity vs. Model Size (Lower is Better)", fontsize=11.5, fontweight="bold", pad=10)
     ax1.set_xlabel("GGUF File Size (Decimal GB)", fontsize=10)
     ax1.set_ylabel("Perplexity (510 held-out tokens)", fontsize=10)
-    ax1.set_xlim(6, 58)
-    ax1.set_ylim(2, 50)
-    ax1.text(16.3, 47.2, "RTX 3060 12 GB + 16 GB RAM\nCPU-Offload Zone", ha="center", va="top", fontsize=8.2, color=EMERALD)
+    ax1.set_xlim(5.5, 58)
+    ax1.set_ylim(2, 52)
+    ax1.text(16.35, 38.0, "RTX 3060 12 GB +\n16 GB RAM Zone", ha="center", va="center", fontsize=8.0, color=EMERALD, alpha=0.9, bbox={"boxstyle": "round,pad=0.3", "facecolor": BG, "edgecolor": EMERALD, "alpha": 0.75, "lw": 0.7})
 
     # Panel 2: Size vs Matched ARC-Challenge-50
     for lbl, gb, ppl, arc, grp in parsed:
         ax2.scatter(gb, arc, s=sizes[grp], color=colors[grp], edgecolors="#0d1117", linewidth=1.2, zorder=4)
     offsets_arc = {
-        "112E Q2_0\n(v0.1)": (1.5, -2.5),
-        "224E Q2_0\n(v0.1)": (1.5, -5.0),
-        "224E IQ2_S\n(v2)": (1.5, 2.0),
-        "128E MXFP4\n(v2)": (-6.5, 4.5),
-        "160E Q3_K\n(v3 RTX 3060)": (-6.8, -11.0),
-        "160E LAMix\n(v3 Boundary)": (2.2, -11.5),
-        "192E Q3_K\n(v3)": (2.8, -5.0),
-        "160E MXFP4\n(v2)": (2.8, 3.0),
-        "224E Q3_K\n(v3)": (2.2, -7.5),
-        "224E MXFP4\n(Ceiling)": (2.0, -6.5),
-        "95B Ref\n(512E MXFP4)": (-12.0, -9.0),
+        "112E Q2_0\n(v0.1)": (2.8, -1.8),
+        "224E Q2_0\n(v0.1)": (2.8, -4.5),
+        "224E IQ2_S\n(v2)": (2.8, 1.5),
+        "128E MXFP4\n(v2)": (-8.5, 4.8),
+        "160E Q3_K\n(v3 RTX 3060)": (-8.5, -13.0),
+        "160E LAMix\n(v3 Boundary)": (1.8, -15.5),
+        "192E Q3_K\n(v3)": (11.0, 4.8),
+        "160E MXFP4\n(v2)": (1.8, 5.2),
+        "224E Q3_K\n(v3)": (6.5, -9.0),
+        "224E MXFP4\n(Ceiling)": (6.2, -3.5),
+        "95B Ref\n(512E MXFP4)": (-12.5, -9.5),
     }
     for lbl, gb, ppl, arc, grp in parsed:
         dx, dy = offsets_arc.get(lbl, (1.0, 1.0))
@@ -388,11 +388,12 @@ def card_3_layer_entropy():
 
     ax.annotate(
         "High-entropy lexical entry layers\n(52.6%–64.5% coverage @ 160E)\nProtected in lossless MXFP4",
-        xy=(2.5, 56.2),
-        xytext=(5.5, 45.0),
+        xy=(2.0, 58.0),
+        xytext=(0.0, 86.5),
         fontsize=8.8,
         color=AMBER,
         fontweight="bold",
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": BG, "edgecolor": AMBER, "alpha": 0.85, "lw": 0.8},
         arrowprops={"arrowstyle": "->", "color": AMBER, "lw": 1.2},
     )
     ax.annotate(

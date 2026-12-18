@@ -37,6 +37,11 @@ ROUTED = (
 EXPERT_MIB = {
     "NemoChonk-112E-Q2_0-Q4_K_M.gguf": 189,
     "NemoChonk-224E-Q2_0-Q4_K_M.gguf": 378,
+    "NemoChonk-160E-Q3_K-Q4_K_M-v2.gguf": 413,
+    "NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf": 413,
+    "NemoChonk-160E-LAMix-Q4_K_M-v3.gguf": 441,
+    "NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf": 495,
+    "NemoChonk-160E-MXFP4-Q4_K_M-v2.gguf": 510,
 }
 
 

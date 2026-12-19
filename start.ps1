@@ -57,8 +57,8 @@ if ($LASTEXITCODE -or "$devices" -notmatch 'CUDA0:') { throw 'CUDA0 unavailable'
 if ($RuntimeOnly) { return }
 if ($Upgrade) { $Variant = '224E' }
 $variantMap = @{
-    '160E-v3'    = @{ File = 'NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf';    CpuMoe = 19 }
-    '160E-LAMix' = @{ File = 'NemoChonk-160E-LAMix-Q4_K_M-v3.gguf';   CpuMoe = 20 }
+    '160E-v3'    = @{ File = 'NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf';    CpuMoe = 16 }
+    '160E-LAMix' = @{ File = 'NemoChonk-160E-LAMix-Q4_K_M-v3.gguf';   CpuMoe = 19 }
     '192E-v3'    = @{ File = 'NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf';    CpuMoe = 22 }
     '112E'       = @{ File = 'NemoChonk-112E-Q2_0-Q4_K_M.gguf';       CpuMoe = 0  }
     '224E'       = @{ File = 'NemoChonk-224E-Q2_0-Q4_K_M.gguf';       CpuMoe = 19 }

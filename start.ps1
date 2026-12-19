@@ -1,10 +1,14 @@
-# Windows x64. Requires GitHub CLI, Python 3.11+ with requests and huggingface_hub, and an NVIDIA driver.
+# Windows x64. Requires Python 3.11+ with requests and huggingface_hub, and an NVIDIA driver.
+# GitHub CLI (gh) is only needed while the repository is private.
 param(
     [Parameter(Mandatory)][string]$WorkDir,
     [int]$Port = 8080,
     [int]$Context = 2048,
-    [ValidateSet('160E-v3','160E-LAMix','192E-v3','112E','224E')][string]$Variant = '160E-v3',
+    [ValidateSet('160E-v3','192E-v3','224E-MXFP4')][string]$Variant = '160E-v3',
     [ValidateRange(0,40)][int]$CpuMoe = 0,
+    [ValidateRange(0,128)][int]$Threads = 0,
+    [ValidateSet('','f16','q8_0','q4_0')][string]$CacheTypeK = '',
+    [ValidateSet('','f16','q8_0','q4_0')][string]$CacheTypeV = '',
     [ValidateRange(-1,1048576)][int]$ReasoningBudget = -1,
     [switch]$Upgrade,
     [switch]$PrepareOnly,
@@ -23,10 +27,19 @@ function Get-CheckedZip([string]$File, [string]$Digest, [string]$Url) {
     if (!(Test-Path -LiteralPath $dest)) {
         if ($Url) {
             & curl.exe -fL --retry 4 -C - --output "$dest.partial" $Url
+            if ($LASTEXITCODE) { throw "Download failed for $File" }
         } else {
-            & gh release download $release --repo saim-x/nemochonk-compression --pattern $File --output "$dest.partial" --clobber
+            $publicUrl = "https://github.com/saim-x/nemochonk-compression/releases/download/$release/$File"
+            & curl.exe -fsSL --retry 2 --output "$dest.partial" $publicUrl 2>$null
+            if ($LASTEXITCODE) {
+                Remove-Item -Force -ErrorAction SilentlyContinue "$dest.partial"
+                if (!(Get-Command gh -ErrorAction SilentlyContinue)) {
+                    throw "Direct download failed for $File and GitHub CLI (gh) is not installed for private repo fallback."
+                }
+                & gh release download $release --repo saim-x/nemochonk-compression --pattern $File --output "$dest.partial" --clobber
+                if ($LASTEXITCODE) { throw "Download failed for $File" }
+            }
         }
-        if ($LASTEXITCODE) { throw "Download failed for $File" }
         if ((Get-FileHash -LiteralPath "$dest.partial").Hash -ne $Digest) { throw "SHA-256 mismatch for $File" }
         Move-Item -LiteralPath "$dest.partial" -Destination $dest
     }
@@ -57,14 +70,16 @@ if ($LASTEXITCODE -or "$devices" -notmatch 'CUDA0:') { throw 'CUDA0 unavailable'
 if ($RuntimeOnly) { return }
 if ($Upgrade) { $Variant = '192E-v3' }
 $variantMap = @{
-    '160E-v3'    = @{ File = 'NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf';    CpuMoe = 16 }
-    '160E-LAMix' = @{ File = 'NemoChonk-160E-LAMix-Q4_K_M-v3.gguf';   CpuMoe = 19 }
-    '192E-v3'    = @{ File = 'NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf';    CpuMoe = 20 }
-    '112E'       = @{ File = 'NemoChonk-112E-Q2_0-Q4_K_M.gguf';       CpuMoe = 0  }
-    '224E'       = @{ File = 'NemoChonk-224E-Q2_0-Q4_K_M.gguf';       CpuMoe = 19 }
+    '160E-v3'    = @{ File = 'NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf';  CpuMoe = 16 }
+    '192E-v3'    = @{ File = 'NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf';  CpuMoe = 20 }
+    '224E-MXFP4' = @{ File = 'NemoChonk-224E-MXFP4-Q8_0-v2.gguf';   CpuMoe = 26 }
 }
 $selected = $variantMap[$Variant]
 if (!$PSBoundParameters.ContainsKey('CpuMoe')) { $CpuMoe = $selected.CpuMoe }
+if ($Context -gt 2048 -and !$CacheTypeK -and !$CacheTypeV) {
+    $CacheTypeK = 'q8_0'
+    $CacheTypeV = 'q8_0'
+}
 $model = $selected.File
 $target = Join-Path $root "models/$model"
 if ($Variant -eq '192E-v3' -and !(Test-Path -LiteralPath $target)) {
@@ -81,4 +96,15 @@ if ($Variant -eq '192E-v3' -and !(Test-Path -LiteralPath $target)) {
 }
 if ($LASTEXITCODE) { throw 'Model verification failed' }
 if ($PrepareOnly) { return }
-& "$PSScriptRoot/scripts/run_3060.ps1" -Model $target -Server $server -Context $Context -CpuMoe $CpuMoe -Port $Port -ReasoningBudget $ReasoningBudget
+$runArgs = @{
+    Model           = $target
+    Server          = $server
+    Context         = $Context
+    CpuMoe          = $CpuMoe
+    Port            = $Port
+    ReasoningBudget = $ReasoningBudget
+}
+if ($Threads -gt 0) { $runArgs.Threads = $Threads }
+if ($CacheTypeK) { $runArgs.CacheTypeK = $CacheTypeK }
+if ($CacheTypeV) { $runArgs.CacheTypeV = $CacheTypeV }
+& "$PSScriptRoot/scripts/run_3060.ps1" @runArgs

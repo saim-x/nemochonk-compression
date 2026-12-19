@@ -433,6 +433,7 @@ def card_4_rtx3060():
         ("224E Q2_0\n14.33 GB\ncpu-moe 19", ROOT / "results/hybrid/224e-cpu19-timing.json", AMBER),
         ("160E Q3_K v3\n15.33 GB\ncpu-moe 18", ROOT / "results/v3/rtx3060-160e-q3k-v3.json", EMERALD),
         ("160E Q3_K v3\n15.33 GB\ncpu-moe 16", ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16.json", EMERALD),
+        ("192E Q3_K v3\n17.76 GB\ncpu-moe 20", ROOT / "results/v3/rtx3060-192e-q3k-v3.json", EMERALD),
     ]
 
     labels, decodes, prompts, vrams, rsss, cols = [], [], [], [], [], []
@@ -448,31 +449,31 @@ def card_4_rtx3060():
         cols.append(col)
 
     x = np.arange(len(labels))
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.8), dpi=200)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 5.8), dpi=200)
 
     bars1 = ax1.bar(x, decodes, width=0.52, color=cols)
     for bar, val in zip(bars1, decodes):
-        ax1.text(bar.get_x() + bar.get_width() / 2, val + 1.2, f"{val:.1f} tok/s", ha="center", va="bottom", fontsize=9.5, fontweight="bold")
+        ax1.text(bar.get_x() + bar.get_width() / 2, val + 1.2, f"{val:.1f} tok/s", ha="center", va="bottom", fontsize=9.0, fontweight="bold")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(labels, fontsize=8.5)
+    ax1.set_xticklabels(labels, fontsize=7.8)
     ax1.set_ylim(0, max(decodes) * 1.18)
     ax1.set_ylabel("Median Decode Throughput (tok/s)", fontsize=10)
     ax1.set_title("RTX 3060 12 GB + i5-10400 Decode Speed (2,048 ctx)", fontsize=11.5, fontweight="bold", pad=10)
     ax1.grid(axis="y", linestyle="--", linewidth=0.6)
 
-    w = 0.34
+    w = 0.36
     bv = ax2.bar(x - w / 2, vrams, w, label="Peak VRAM (incl. desktop)", color=VIOLET)
     br = ax2.bar(x + w / 2, rsss, w, label="Peak Host RSS (RAM)", color=EMERALD)
     for bar, val in zip(bv, vrams):
-        ax2.text(bar.get_x() + bar.get_width() / 2, val + 220, f"{val:,.0f}", ha="center", va="bottom", fontsize=8.2)
+        ax2.text(bar.get_x() + bar.get_width() / 2, val + 220, f"{val:,.0f}", ha="center", va="bottom", fontsize=7.6)
     for bar, val in zip(br, rsss):
-        ax2.text(bar.get_x() + bar.get_width() / 2, val + 220, f"{val:,.0f}", ha="center", va="bottom", fontsize=8.2)
+        ax2.text(bar.get_x() + bar.get_width() / 2, val + 220, f"{val:,.0f}", ha="center", va="bottom", fontsize=7.6)
     ax2.axhline(12288, color=ROSE, linestyle="--", linewidth=1.1, label="12 GB VRAM Cap (12,288 MiB)")
     ax2.set_xticks(x)
-    ax2.set_xticklabels(labels, fontsize=8.5)
-    ax2.set_ylim(0, 15400)
+    ax2.set_xticklabels(labels, fontsize=7.8)
+    ax2.set_ylim(0, 15600)
     ax2.set_ylabel("Memory (MiB)", fontsize=10)
-    ax2.set_title("Measured VRAM & Host RAM Footprint (Zero Paging)", fontsize=11.5, fontweight="bold", pad=10)
+    ax2.set_title("Measured VRAM & Host RAM Footprint (Zero Server Re-Reads)", fontsize=11.5, fontweight="bold", pad=10)
     ax2.grid(axis="y", linestyle="--", linewidth=0.6)
     ax2.legend(loc="upper center", ncol=3, frameon=True, facecolor=PANEL, edgecolor=BORDER, fontsize=7.8)
 

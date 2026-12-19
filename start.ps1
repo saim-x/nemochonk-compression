@@ -55,11 +55,11 @@ $devices = & $server --list-devices 2>&1
 $devices | Out-Host
 if ($LASTEXITCODE -or "$devices" -notmatch 'CUDA0:') { throw 'CUDA0 unavailable' }
 if ($RuntimeOnly) { return }
-if ($Upgrade) { $Variant = '224E' }
+if ($Upgrade) { $Variant = '192E-v3' }
 $variantMap = @{
     '160E-v3'    = @{ File = 'NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf';    CpuMoe = 16 }
     '160E-LAMix' = @{ File = 'NemoChonk-160E-LAMix-Q4_K_M-v3.gguf';   CpuMoe = 19 }
-    '192E-v3'    = @{ File = 'NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf';    CpuMoe = 22 }
+    '192E-v3'    = @{ File = 'NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf';    CpuMoe = 20 }
     '112E'       = @{ File = 'NemoChonk-112E-Q2_0-Q4_K_M.gguf';       CpuMoe = 0  }
     '224E'       = @{ File = 'NemoChonk-224E-Q2_0-Q4_K_M.gguf';       CpuMoe = 19 }
 }
@@ -67,12 +67,15 @@ $selected = $variantMap[$Variant]
 if (!$PSBoundParameters.ContainsKey('CpuMoe')) { $CpuMoe = $selected.CpuMoe }
 $model = $selected.File
 $target = Join-Path $root "models/$model"
-if ($Upgrade -and !(Test-Path -LiteralPath $target)) {
-    $source = Join-Path $root 'models/NemoChonk-112E-Q2_0-Q4_K_M.gguf'
-    if (!(Test-Path -LiteralPath $source)) { throw 'Upgrade requires a local 112E model. Use -Variant 224E for a full download.' }
-    & python "$PSScriptRoot/scripts/fetch.py" 'upgrades/112-to-224.ncd' "$root/models/upgrades" --manifest "$PSScriptRoot/SHA256SUMS"
-    if ($LASTEXITCODE) { throw 'Upgrade download failed' }
-    & python "$PSScriptRoot/scripts/upgrade.py" apply $source $target "$root/models/upgrades/112-to-224.ncd"
+if ($Variant -eq '192E-v3' -and !(Test-Path -LiteralPath $target)) {
+    $source = Join-Path $root 'models/NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf'
+    if (!(Test-Path -LiteralPath $source)) {
+        & python "$PSScriptRoot/scripts/fetch.py" 'NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf' "$root/models" --manifest "$PSScriptRoot/SHA256SUMS"
+        if ($LASTEXITCODE) { throw 'Base 160E-v3 download failed' }
+    }
+    & python "$PSScriptRoot/scripts/fetch.py" 'upgrades/160-to-192-v3.ncd' "$root/models/upgrades" --manifest "$PSScriptRoot/SHA256SUMS"
+    if ($LASTEXITCODE) { throw 'Upgrade patch download failed' }
+    & python "$PSScriptRoot/scripts/upgrade.py" apply $source $target "$root/models/upgrades/160-to-192-v3.ncd"
 } else {
     & python "$PSScriptRoot/scripts/fetch.py" $model "$root/models" --manifest "$PSScriptRoot/SHA256SUMS"
 }

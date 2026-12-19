@@ -465,7 +465,10 @@ def card_4_rtx3060():
     bv = ax2.bar(x - w / 2, vrams, w, label="Peak VRAM (incl. desktop)", color=VIOLET)
     br = ax2.bar(x + w / 2, rsss, w, label="Peak Host RSS (RAM)", color=EMERALD)
     for bar, val in zip(bv, vrams):
-        ax2.text(bar.get_x() + bar.get_width() / 2, val + 220, f"{val:,.0f}", ha="center", va="bottom", fontsize=7.6)
+        if val > 11500:
+            ax2.text(bar.get_x() + bar.get_width() / 2, val - 260, f"{val:,.0f}", ha="center", va="top", fontsize=7.6, fontweight="bold", color="#ffffff")
+        else:
+            ax2.text(bar.get_x() + bar.get_width() / 2, val + 220, f"{val:,.0f}", ha="center", va="bottom", fontsize=7.6)
     for bar, val in zip(br, rsss):
         ax2.text(bar.get_x() + bar.get_width() / 2, val + 220, f"{val:,.0f}", ha="center", va="bottom", fontsize=7.6)
     ax2.axhline(12288, color=ROSE, linestyle="--", linewidth=1.1, label="12 GB VRAM Cap (12,288 MiB)")

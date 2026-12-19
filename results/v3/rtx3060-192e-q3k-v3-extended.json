@@ -1,0 +1,1259 @@
+{
+  "model": "NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf",
+  "size_bytes": 17758885728,
+  "max_tokens": 512,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-b",
+    "256",
+    "-ub",
+    "128",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "54226",
+    "-ngl",
+    "99",
+    "-lm",
+    "none",
+    "--fit",
+    "off",
+    "-fa",
+    "on",
+    "-lv",
+    "4",
+    "--cache-ram",
+    "0",
+    "--ctx-checkpoints",
+    "0",
+    "--n-cpu-moe",
+    "20"
+  ],
+  "platform": "Windows",
+  "ram_bytes": 16996843520,
+  "ram_available_before": 9066852352,
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "used_mib": 872,
+    "total_mib": 12288,
+    "driver": "610.47"
+  },
+  "trials": [],
+  "tasks": [],
+  "min_ram_available": 999424,
+  "peak_rss_bytes": 8814411776,
+  "peak_device_mib": 12010,
+  "load_s": 157.67199999999957,
+  "io_snapshots": {
+    "ready": {
+      "elapsed_s": 157.67199999999957,
+      "server_page_faults": 2139653,
+      "server_read_bytes": 17762634211,
+      "system_disk_read_bytes": 150069837312
+    },
+    "warm": {
+      "elapsed_s": 162.48399999999947,
+      "server_page_faults": 2164262,
+      "server_read_bytes": 17762634211,
+      "system_disk_read_bytes": 150088520704
+    },
+    "timed": {
+      "elapsed_s": 162.48399999999947,
+      "server_page_faults": 2164262,
+      "server_read_bytes": 17762634211,
+      "system_disk_read_bytes": 150088520704
+    },
+    "end": {
+      "elapsed_s": 2457.3590000000004,
+      "server_page_faults": 4262272,
+      "server_read_bytes": 17762634211,
+      "system_disk_read_bytes": 163710657024
+    }
+  },
+  "tools_unseen": {
+    "correct": 24,
+    "n": 24,
+    "rows": [
+      {
+        "prompt": "Book a 45-minute remote meeting about Q3 Roadmap.",
+        "calls": [
+          {
+            "name": "schedule_meeting",
+            "arguments": "{\"topic\": \"Q3 Roadmap\", \"duration_min\": 45, \"remote\": true}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 56,
+          "prompt_tokens": 757,
+          "total_tokens": 813,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Schedule an in-person 30 minute Design Review.",
+        "calls": [
+          {
+            "name": "schedule_meeting",
+            "arguments": "{\"topic\": \"Design Review\", \"duration_min\": 30, \"remote\": false}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 54,
+          "prompt_tokens": 754,
+          "total_tokens": 808,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Set up a 15-minute online sync titled Incident Debrief.",
+        "calls": [
+          {
+            "name": "schedule_meeting",
+            "arguments": "{\"topic\": \"Incident Debrief\", \"duration_min\": 15, \"remote\": true}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 54,
+          "prompt_tokens": 757,
+          "total_tokens": 811,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Pull the last 25 telemetry records for auth-api in eu-west-1.",
+        "calls": [
+          {
+            "name": "query_telemetry",
+            "arguments": "{\"service\": \"auth-api\", \"region\": \"eu-west-1\", \"limit\": 25}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 59,
+          "prompt_tokens": 760,
+          "total_tokens": 819,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Get 100 latency rows for billing-worker in us-east-2.",
+        "calls": [
+          {
+            "name": "query_telemetry",
+            "arguments": "{\"service\": \"billing-worker\", \"region\": \"us-east-2\", \"limit\": 100}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 62,
+          "prompt_tokens": 759,
+          "total_tokens": 821,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Query telemetry for search-index in ap-south-1 with a limit of 50.",
+        "calls": [
+          {
+            "name": "query_telemetry",
+            "arguments": "{\"service\": \"search-index\", \"region\": \"ap-south-1\", \"limit\": 50}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 64,
+          "prompt_tokens": 762,
+          "total_tokens": 826,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Calculate express shipping for a 3.5 kg parcel to postal code 94107.",
+        "calls": [
+          {
+            "name": "calculate_shipping",
+            "arguments": "{\"weight_kg\": 3.5, \"postal_code\": \"94107\", \"express\":true}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 62,
+          "prompt_tokens": 762,
+          "total_tokens": 824,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "How much is standard non-express shipping for 12 kg to SW1A 1AA?",
+        "calls": [
+          {
+            "name": "calculate_shipping",
+            "arguments": "{\"weight_kg\": 12, \"postal_code\": \"SW1A 1AA\", \"express\":false}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 73,
+          "prompt_tokens": 763,
+          "total_tokens": 836,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Estimate express parcel shipping weighing 0.75 kg going to 10115.",
+        "calls": [
+          {
+            "name": "calculate_shipping",
+            "arguments": "{\"weight_kg\":0.75,\"postal_code\":\"10115\",\"express\":true}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 60,
+          "prompt_tokens": 760,
+          "total_tokens": 820,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Resize image asset img_904 to 1280 by 720 pixels.",
+        "calls": [
+          {
+            "name": "resize_image",
+            "arguments": "{\"file_id\": \"img_904\", \"width\": 1280, \"height\": 720}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 56,
+          "prompt_tokens": 759,
+          "total_tokens": 815,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Scale photo banner_v2 to width 1920 and height 1080.",
+        "calls": [
+          {
+            "name": "resize_image",
+            "arguments": "{\"file_id\": \"banner_v2\", \"width\": 1920, \"height\": 1080}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 61,
+          "prompt_tokens": 760,
+          "total_tokens": 821,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Convert thumbnail_7 to 512x512.",
+        "calls": [
+          {
+            "name": "resize_image",
+            "arguments": "{\"file_id\": \"thumbnail_7\", \"width\": 512, \"height\": 512}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 53,
+          "prompt_tokens": 754,
+          "total_tokens": 807,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Open a P1 ticket in project core-router assigned to priya.",
+        "calls": [
+          {
+            "name": "create_ticket",
+            "arguments": "{\"project\": \"core-router\", \"severity\": \"P1\", \"assignee\": \"priya\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 55,
+          "prompt_tokens": 758,
+          "total_tokens": 813,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Create a P3 issue under web-checkout for developer omar.",
+        "calls": [
+          {
+            "name": "create_ticket",
+            "arguments": "{\"project\": \"web-checkout\", \"severity\": \"P3\", \"assignee\": \"omar\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 49,
+          "prompt_tokens": 758,
+          "total_tokens": 807,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "File a P2 ticket on data-ingest and assign it to elena.",
+        "calls": [
+          {
+            "name": "create_ticket",
+            "arguments": "{\"project\": \"data-ingest\", \"severity\": \"P2\", \"assignee\": \"elena\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 60,
+          "prompt_tokens": 760,
+          "total_tokens": 820,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Get the historical CAD to USD exchange rate on 2025-11-14.",
+        "calls": [
+          {
+            "name": "fetch_exchange_rate",
+            "arguments": "{\"base\": \"CAD\", \"quote\": \"USD\", \"date\": \"2025-11-14\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 66,
+          "prompt_tokens": 761,
+          "total_tokens": 827,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "What was the CHF to EUR FX rate on 2026-01-09?",
+        "calls": [
+          {
+            "name": "fetch_exchange_rate",
+            "arguments": "{\"base\": \"CHF\", \"quote\": \"EUR\", \"date\": \"2026-01-09\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 61,
+          "prompt_tokens": 761,
+          "total_tokens": 822,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Look up AUD to SGD rate for 2025-07-01.",
+        "calls": [
+          {
+            "name": "fetch_exchange_rate",
+            "arguments": "{\"base\": \"AUD\", \"quote\": \"SGD\", \"date\": \"2025-07-01\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 68,
+          "prompt_tokens": 759,
+          "total_tokens": 827,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Enable feature flag dark_checkout in staging.",
+        "calls": [
+          {
+            "name": "toggle_feature_flag",
+            "arguments": "{\"flag_key\": \"dark_checkout\", \"environment\": \"staging\", \"enabled\": true}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 54,
+          "prompt_tokens": 753,
+          "total_tokens": 807,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Turn off the feature flag beta_kv_cache in production.",
+        "calls": [
+          {
+            "name": "toggle_feature_flag",
+            "arguments": "{\"flag_key\": \"beta_kv_cache\", \"environment\": \"production\", \"enabled\": false}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 55,
+          "prompt_tokens": 756,
+          "total_tokens": 811,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Switch on fast_tokenizer_v2 in canary.",
+        "calls": [
+          {
+            "name": "toggle_feature_flag",
+            "arguments": "{\"flag_key\": \"fast_tokenizer_v2\", \"environment\": \"canary\", \"enabled\": true}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 58,
+          "prompt_tokens": 755,
+          "total_tokens": 813,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Reserve bench rig-3060-a for 4 hours under owner saim.",
+        "calls": [
+          {
+            "name": "reserve_lab_slot",
+            "arguments": "{\"bench_id\": \"rig-3060-a\", \"hours\": 4, \"owner\": \"saim\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 63,
+          "prompt_tokens": 760,
+          "total_tokens": 823,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Book hardware bench thermal-02 for 2 hours for nadia.",
+        "calls": [
+          {
+            "name": "reserve_lab_slot",
+            "arguments": "{\"bench_id\": \"thermal-02\", \"hours\": 2, \"owner\": \"nadia\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 59,
+          "prompt_tokens": 758,
+          "total_tokens": 817,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Hold test bench gpu-bench-7 for 6 hours assigned to kenji.",
+        "calls": [
+          {
+            "name": "reserve_lab_slot",
+            "arguments": "{\"bench_id\": \"gpu-bench-7\", \"hours\": 6, \"owner\": \"kenji\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 63,
+          "prompt_tokens": 761,
+          "total_tokens": 824,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "crux": {
+    "dataset": "cruxeval-org/cruxeval",
+    "revision": "b96af0450242eb4da433032b90998f25588a5d0f",
+    "correct": 18,
+    "n": 50,
+    "rows": [
+      {
+        "id": "sample_0",
+        "answer": "[(3, 1), (2, 3)]",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 357,
+          "prompt_tokens": 96,
+          "total_tokens": 453,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_1",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 92,
+          "total_tokens": 1116,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_2",
+        "answer": "'hbtofdeiequ'",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 426,
+          "prompt_tokens": 88,
+          "total_tokens": 514,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_3",
+        "answer": "\"bcksrutq\"",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 437,
+          "prompt_tokens": 78,
+          "total_tokens": 515,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_4",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 76,
+          "total_tokens": 1100,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_5",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 132,
+          "total_tokens": 1156,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_6",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 112,
+          "total_tokens": 1136,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_7",
+        "answer": "[]",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 268,
+          "prompt_tokens": 108,
+          "total_tokens": 376,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_8",
+        "answer": "'UppEr'",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 83,
+          "prompt_tokens": 82,
+          "total_tokens": 165,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_9",
+        "answer": "True",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 222,
+          "prompt_tokens": 74,
+          "total_tokens": 296,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_10",
+        "answer": "''\n```",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 236,
+          "prompt_tokens": 94,
+          "total_tokens": 330,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_11",
+        "answer": "{'foo': 'bar'}",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 247,
+          "prompt_tokens": 96,
+          "total_tokens": 343,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_12",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 107,
+          "total_tokens": 1131,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_13",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 102,
+          "total_tokens": 1126,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_14",
+        "answer": "'POO'",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 237,
+          "prompt_tokens": 70,
+          "total_tokens": 307,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_15",
+        "answer": "\"ZN KG D JW LNT\"",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 422,
+          "prompt_tokens": 84,
+          "total_tokens": 506,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_16",
+        "answer": "\"zejrohaj\"",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 218,
+          "prompt_tokens": 79,
+          "total_tokens": 297,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_17",
+        "answer": "9",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 431,
+          "prompt_tokens": 66,
+          "total_tokens": 497,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_18",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 115,
+          "total_tokens": 1139,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_19",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 110,
+          "total_tokens": 1134,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_20",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 82,
+          "total_tokens": 1106,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_21",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 78,
+          "total_tokens": 1102,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_22",
+        "answer": "600",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 393,
+          "prompt_tokens": 106,
+          "total_tokens": 499,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_23",
+        "answer": "'new-medium-perperforming-applicationXQuery.'",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 667,
+          "prompt_tokens": 109,
+          "total_tokens": 776,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_24",
+        "answer": "[45, 3, 61, 39, 27, 47]",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 776,
+          "prompt_tokens": 83,
+          "total_tokens": 859,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_25",
+        "answer": "{'l': 1, 't': 2, 'x:': 3}",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 781,
+          "prompt_tokens": 82,
+          "total_tokens": 863,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_26",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 125,
+          "total_tokens": 1149,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_27",
+        "answer": "False",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 335,
+          "prompt_tokens": 111,
+          "total_tokens": 446,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_28",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 83,
+          "total_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_29",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 82,
+          "total_tokens": 1106,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_30",
+        "answer": "['a', 'b', 'c']",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 358,
+          "prompt_tokens": 99,
+          "total_tokens": 457,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_31",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 95,
+          "total_tokens": 1119,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_32",
+        "answer": "'*ume;*vo'",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 716,
+          "prompt_tokens": 80,
+          "total_tokens": 796,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_33",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 125,
+          "total_tokens": 1149,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_34",
+        "answer": "[2, 7, 7, 6, 8, 4, 2, 5, 21]",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 417,
+          "prompt_tokens": 143,
+          "total_tokens": 560,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_35",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 107,
+          "total_tokens": 1131,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_36",
+        "answer": "\"ha\"",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 635,
+          "prompt_tokens": 67,
+          "total_tokens": 702,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_37",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 76,
+          "total_tokens": 1100,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_38",
+        "answer": "'1oE-errbzz-bmm'",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 287,
+          "prompt_tokens": 69,
+          "total_tokens": 356,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_39",
+        "answer": "0",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 313,
+          "prompt_tokens": 82,
+          "total_tokens": 395,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_40",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 68,
+          "total_tokens": 1092,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_41",
+        "answer": "[92, 21, 58]",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 904,
+          "prompt_tokens": 89,
+          "total_tokens": 993,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_42",
+        "answer": "[]",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 334,
+          "prompt_tokens": 93,
+          "total_tokens": 427,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_43",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 81,
+          "total_tokens": 1105,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_44",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 103,
+          "total_tokens": 1127,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_45",
+        "answer": "2",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 276,
+          "prompt_tokens": 118,
+          "total_tokens": 394,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_46",
+        "answer": "",
+        "pass": false,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 1024,
+          "prompt_tokens": 74,
+          "total_tokens": 1098,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_47",
+        "answer": "False",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 931,
+          "prompt_tokens": 98,
+          "total_tokens": 1029,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_48",
+        "answer": "\"\"\n```",
+        "pass": false,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 193,
+          "prompt_tokens": 101,
+          "total_tokens": 294,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "sample_49",
+        "answer": "'816'",
+        "pass": true,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 246,
+          "prompt_tokens": 80,
+          "total_tokens": 326,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "crux_max_tokens": 1024,
+  "complete": true,
+  "placement": [
+    "0.02.835.307 I load_tensors: offloaded 41/41 layers to GPU",
+    "0.02.835.315 I load_tensors:        CUDA0 model buffer size =  9555.85 MiB",
+    "0.02.835.316 I load_tensors:    CUDA_Host model buffer size =  7362.00 MiB",
+    "2.17.893.108 I llama_kv_cache:      CUDA0 KV buffer size =    16.00 MiB",
+    "2.17.980.811 I llama_kv_cache:      CUDA0 KV buffer size =     4.00 MiB"
+  ]
+}

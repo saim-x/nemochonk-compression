@@ -60,8 +60,8 @@ All perplexity and KL metrics are measured on the same pinned 510-token WikiText
 | Evaluation | `112E-Q2_0` (8.75 GB, v0.1) | **`160E-Q3_K-v3` (15.33 GB)** | **`192E-Q3_K-v3` (17.76 GB)** | `224E-MXFP4-Q8_0` (26.33 GB) |
 |---|---:|---:|---:|---:|
 | **ARC-Challenge (n=250)** | [72/250 (28.8%)](results/arc112.json) | **[201/250 (80.4%)](results/v3/arc250_160_q3k_v3.json)** | **[212/250 (84.8%)](results/v3/arc250_192_q3k_v3.json)** | [225/250 (90.0%)](results/hybrid/extended224hi.json) |
-| **MMLU (n=114, 2/subject)** | [34/114 (29.8%)](results/hybrid/breadth112.json) | **[69/114 (60.5%)](results/v3/breadth_160_q3k_v3.json)** | *(evaluating)* | [82/114 (71.9%)](results/hybrid/breadth224hi.json) |
-| **HellaSwag (n=200)** | [45/200 (22.5%)](results/hybrid/breadth112.json) | **[87/200 (43.5%)](results/v3/breadth_160_q3k_v3.json)** | *(evaluating)* | [126/200 (63.0%)](results/hybrid/breadth224hi.json) |
+| **MMLU (n=114, 2/subject)** | [34/114 (29.8%)](results/hybrid/breadth112.json) | **[69/114 (60.5%)](results/v3/breadth_160_q3k_v3.json)** | **[69/114 (60.5%)](results/v3/breadth_192_q3k_v3.json)** | [82/114 (71.9%)](results/hybrid/breadth224hi.json) |
+| **HellaSwag (n=200)** | [45/200 (22.5%)](results/hybrid/breadth112.json) | **[87/200 (43.5%)](results/v3/breadth_160_q3k_v3.json)** | **[102/200 (51.0%)](results/v3/breadth_192_q3k_v3.json)** | [126/200 (63.0%)](results/hybrid/breadth224hi.json) |
 | **Structured Tool Calling (n=8)** | [0/8 (0%)](results/tools112.json) | **[8/8 (100%)](results/v3/st_160_q3k_v3.json)** | **[8/8 (100%)](results/v3/st_192_q3k_v3.json)** | [8/8 (100%)](results/hybrid/probes224hi.json) |
 | **Short Instructions (n=8 @ 512t)** | [4/8 (50.0%)](results/long112.json) | **[7/8 (87.5%)](results/v3/st_160_q3k_v3.json)** | [6/8 (75.0%)](results/v3/st_192_q3k_v3.json) | [7/8 (87.5%)](results/hybrid/probes224hi.json) |
 | **CRUXEval Code Tracing (n=50 @ 512t)** | [3/50 (6.0%)](results/crux112.json) | **[10/50 (20.0% / 62.5% non-trunc)](results/v3/crux50_160_q3k_v3.json)** | — | [19/50 (38.0% / 73.1% non-trunc)](results/hybrid/probes224hi.json) |

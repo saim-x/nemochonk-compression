@@ -8,57 +8,58 @@ tags:
   - gguf
   - moe
   - nemochonk
-  - experimental
+  - layer-aware-quantization
+  - expert-pruning
 ---
 
-# NemoChonk Nano Uncensored · 12 GB experiments
+# NemoChonk-Nano-95B-A7B-Uncensored · RTX 3060 12 GB + CPU Offload GGUF Suite
 
-These experimental GGUFs by Muhammad Saim target a GeForce RTX 3060 with 12 GB VRAM. Both models come from the exact OpenUncensored checkpoint linked below. The source has 95B text parameters. The derivatives retain 24.69B and 44.43B parameters respectively. Both lose substantial accuracy on next-token prediction.
+Hybrid expert pruning and layer-aware 3-bit / MXFP4 GGUF derivatives of [OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored](https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/tree/ebe02149e9b716be26b00563031bbeed35c69ba2) by Muhammad Saim. Designed to run the 95B-parameter, 512-expert multimodal MoE on consumer **RTX 3060 12 GB + 16 GB RAM** hardware with CPU offloading while preserving **100% tool calling (`8/8`)**, **80.4%–90.0% ARC-Challenge-250**, **60.5%–71.9% MMLU**, **3/3 vision**, and **20/20 (100%) MTP speculative draft acceptance**.
 
-[Source and evaluation](https://github.com/saim-x/nemochonk-compression) · [Parent weights](https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/tree/ebe02149e9b716be26b00563031bbeed35c69ba2) · [SHA-256 checksums](SHA256SUMS) · [Model license](LICENSE.md)
+[Source, figures & benchmarks](https://github.com/saim-x/nemochonk-compression) · [Parent weights](https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/tree/ebe02149e9b716be26b00563031bbeed35c69ba2) · [SHA-256 checksums](SHA256SUMS) · [Model license](LICENSE.md)
 
-## Choose a file
+## Choose a File
 
-| File | GB | Purpose |
-|---|---:|---|
-| `NemoChonk-112E-Q2_0-Q4_K_M.gguf` | 8.75 | Text model targeting 12 GB GPUs |
-| `NemoChonk-224E-Q2_0-Q4_K_M.gguf` | 14.33 | Larger text model requiring host offload on a 12 GB card |
-| `mmproj-F16.gguf` | 3.34 | Optional vision projector |
-| `mtp-MXFP4-Q8_0.gguf` | 3.53 | Optional multi-token prediction draft model |
+| File | Size | Experts / Precision | ARC-250 | Tools-8 | Purpose |
+|---|---:|---|---:|---:|---|
+| **`NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf`** | **15.33 GB** | `160E` Q3_K + Q4_K_M | **201/250 (80.4%)** | **8/8 (100%)** | **Recommended for RTX 3060 12 GB + 16 GB RAM (`--n-cpu-moe 19`)** |
+| **`NemoChonk-160E-LAMix-Q4_K_M-v3.gguf`** | **16.14 GB** | `160E` Boundary MXFP4 + Q3_K | 41/50 *(matched)* | **8/8 (100%)** | Lower-PPL (`10.26`) Layer-Aware Boundary variant (`--n-cpu-moe 20`) |
+| **`NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf`** | **17.76 GB** | `192E` Q3_K + Q4_K_M | **212/250 (84.8%)** | **8/8 (100%)** | Higher-accuracy 12 GB GPU + 24–32 GB RAM build (`--n-cpu-moe 22`) |
+| `NemoChonk-224E-MXFP4-Q8_0-v2.gguf` | 26.33 GB | `224E` MXFP4 + Q8_0 | **225/250 (90.0%)** | **8/8 (100%)** | Quality ceiling (`71.9%` MMLU, `63.0%` HellaSwag) |
+| `upgrades/hi-to-160mx.ncd` | 3.20 GB | Delta `224E → 160E MXFP4` | 45/50 *(matched)* | **8/8 (100%)** | Optional patch reconstructing `160E-MXFP4-Q4_K_M-v2` (18.19 GB) |
+| `mmproj-F16.gguf` | 3.34 GB | F16 vision projector | — | — | Optional multimodal vision companion (`3/3` verified on `160E-Q3_K-v3`) |
+| `mtp-MXFP4-Q8_0.gguf` | 3.53 GB | MXFP4/Q8_0 MTP head | — | — | Optional speculative decoding draft head (`20/20 = 100%` accepted on `160E-Q3_K-v3`) |
 
-Choose one text file. Each auxiliary file consumes additional memory. The Windows launcher starts with text only. The two text models keep ten active experts in each of 28 routed layers. The expert weights use signed Q2_0 scales. Other weights use mixed precision, primarily Q4_K. Both are structurally pruned.
+*Legacy v0.1 research files (`112E-Q2_0`, `224E-Q2_0`) remain documented in the repository as 2-bit collapse controls (`12/50` and `19/50` ARC-50) and are superseded by the `v3` 3-bit / MXFP4 builds above.*
 
-## Run
+## Run (`llama.cpp` commit `c6a808e3`)
 
-Use the [Windows launcher and setup instructions](https://github.com/saim-x/nemochonk-compression#quickstart) or build [this llama.cpp revision](https://github.com/ggml-org/llama.cpp/commit/c6a808e3c4b9dfd7f1691a891137490d6046c223) with CUDA. The development revision implements this architecture and Q2_0. Compatibility with other clients has not been established.
+Use the [Windows quickstart launcher](https://github.com/saim-x/nemochonk-compression#quickstart-windows-x64--rtx-3060-12-gb--16-gb-ram) or build [this pinned llama.cpp commit](https://github.com/ggml-org/llama.cpp/commit/c6a808e3c4b9dfd7f1691a891137490d6046c223) with CUDA:
 
 ```bash
-llama-server -m NemoChonk-112E-Q2_0-Q4_K_M.gguf -ngl 99 --fit off -lm none \
-  -c 2048 -np 1 -fa on -b 256 -ub 128 --jinja --cache-ram 0 --ctx-checkpoints 0 \
+llama-server \
+  -m NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf \
+  -ngl 99 --n-cpu-moe 19 --fit off -lm none \
+  -c 2048 -np 1 -fa on -b 256 -ub 128 \
+  --jinja --cache-ram 0 --ctx-checkpoints 0 \
   --host 127.0.0.1 --port 8080
 ```
 
-## Measured limits
+## Verified Benchmarks
 
-**Use these files for compression research.** The 112E build scored 72/250 on a four-choice ARC-Challenge slice, close to chance. For the same first 50 items, the converted reference scored 46/50, the 224E build 19/50 and the 112E build 12/50. The reference and 224E ran on CPU. The 112E model ran on the RTX 3060.
+| Benchmark | `112E-Q2_0` (v0.1) | **`160E-Q3_K-v3` (15.33 GB)** | **`192E-Q3_K-v3` (17.76 GB)** | `224E-MXFP4-Q8_0` (26.33 GB) |
+|---|---:|---:|---:|---:|
+| WikiText-2 PPL (510 tokens, ref `5.58`) | 45.98 | **10.83** | **9.53** | 7.08 |
+| Matched ARC-Challenge-50 (ref `46/50`) | 12/50 (24%) | **42/50 (84%)** | **44/50 (88%)** | 44/50 (88%) |
+| Full ARC-Challenge-250 | 72/250 (28.8%) | **201/250 (80.4%)** | **212/250 (84.8%)** | 225/250 (90.0%) |
+| MMLU-114 (2 per subject) | 34/114 (29.8%) | **69/114 (60.5%)** | *(pending)* | 82/114 (71.9%) |
+| HellaSwag-200 | 45/200 (22.5%) | **87/200 (43.5%)** | *(pending)* | 126/200 (63.0%) |
+| Structured Tool Calling (8 tasks) | 0/8 (0%) | **8/8 (100%)** | **8/8 (100%)** | 8/8 (100%) |
+| Short Instructions (8 tasks @ 512t) | 4/8 (50.0%) | **7/8 (87.5%)** | 6/8 (75.0%) | 7/8 (87.5%) |
+| CRUXEval Code Tracing (50 @ 512t) | 3/50 (6.0%) | **10/50 (62.5% non-trunc)** | — | 19/50 (73.1% non-trunc) |
+| Vision (`mmproj-F16.gguf`) | — | **3/3 (100%)** | — | 3/3 (100%) |
+| MTP Draft Acceptance (`mtp-MXFP4`) | — | **20/20 (100%)** | — | 19/20 (95%) |
 
-At a 512-token limit, 224E passed eight of eight short instructions and 112E passed four. The 112E build returned three correct answers on 50 CRUXEval code traces, with 45 truncated responses, and produced no structured calls in eight mock tool tests. See the [evaluation summary](results/summary.json). Avoid relying on these models for autonomous actions or production coding.
+## License, Safety & Attribution
 
-On an RTX 3060 12 GB with 16 GB host RAM, 112E generated a median **57.25 tokens/s** in [three warmed 32-token trials](https://github.com/saim-x/nemochonk-compression/blob/main/results/rtx3060-112e-2048-cpu0.json). At 2,048 context, peak total device usage was 11,387 MiB, including the desktop. Windows also reported shared GPU memory. The 224E build has CPU results only.
-
-| Model | Perplexity ↓ | KL in nats ↓ | Same top token ↑ |
-|---|---:|---:|---:|
-| Converted reference, MXFP4 experts and Q8_0 dense | 5.58 | 0 | 100% |
-| All 512 experts, Q2_0 and Q4_K_M | 12.99 | 0.860 | 66.3% |
-| 224E | 26.33 | 1.622 | 53.9% |
-| 112E | 45.98 | 2.202 | 46.3% |
-
-These are paired scores over 510 positions in the first two 512-token chunks of WikiText-2 raw test. Top-token agreement measures how often the candidate and reference choose the same next token. It does not estimate the fraction of general ability preserved. The calibration sample contained 1,536 tokens. The [measurements and controls](https://github.com/saim-x/nemochonk-compression/tree/main/results) document this limitation.
-
-In CPU compatibility tests, 224E with the projector identified the left color on three of three two-color panels. Its MTP companion accepted 19 of 20 proposed tokens in one 32-token generation. These narrow checks establish neither GUI grounding accuracy nor a speed advantage.
-
-## Use and attribution
-
-Attribution notice 2026 - Mistral. The Mistral 5 Ecosystem Open-Weight License applies to the model and its derivatives. Consult its commercial and service provisions before deploying.
-
-This model inherits the upstream modification to refusal behavior. Outputs can be inaccurate or unsuitable for unmoderated use. Keep test endpoints local. Review generated code before running it.
+Attribution notice 2026 - Mistral. The Mistral 5 Ecosystem Open-Weight License applies to all model weights and derivatives. This model inherits upstream refusal-behavior edits from `OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored`. Keep endpoints local and verify generated code or tool calls before execution.

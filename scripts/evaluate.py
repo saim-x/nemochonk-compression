@@ -128,6 +128,10 @@ def run(args):
     flags += ["--cache-ram", "0", "--ctx-checkpoints", "0"]
     if args.cpu_moe:
         flags += ["--n-cpu-moe", str(args.cpu_moe)]
+    if args.cache_type_k:
+        flags += ["--cache-type-k", args.cache_type_k]
+    if args.cache_type_v:
+        flags += ["--cache-type-v", args.cache_type_v]
     if args.reasoning_budget is not None:
         flags += ["--reasoning-budget", str(args.reasoning_budget)]
     if args.moe_cache:
@@ -236,13 +240,16 @@ def run(args):
                 if not args.arc and not args.suite:
                     report["complete"] = True
                     return
-            if (args.crux or args.tools) and not args.suite:
-                from capabilities import run_crux, run_tools
+            if (args.crux or args.tools or args.tools_unseen) and not args.suite:
+                from capabilities import run_crux, run_tools, run_tools_unseen
 
                 if args.crux:
-                    report["crux"] = run_crux(post, args.crux, args.crux_file, args.max_tokens)
+                    cap = args.crux_max_tokens or args.max_tokens
+                    report["crux"] = run_crux(post, args.crux, args.crux_file, cap)
                 if args.tools:
                     report["tools"] = run_tools(post, args.max_tokens)
+                if args.tools_unseen:
+                    report["tools_unseen"] = run_tools_unseen(post, args.max_tokens)
                 report["complete"] = True
                 return
             if args.arc and not args.suite:
@@ -272,36 +279,40 @@ def run(args):
                 else:
                     report["io_snapshots"]["warm"] = counters()
             report["io_snapshots"]["timed"] = counters()
-            for name, prompt, target in vision_cases() if args.mmproj else CASES:
-                r = post(
-                    "/v1/chat/completions",
-                    {
-                        "messages": [{"role": "user", "content": prompt}],
-                        "temperature": 0,
-                        "seed": 3060,
-                        "max_tokens": args.max_tokens,
-                        "chat_template_kwargs": {"reasoning_effort": "low"},
-                    },
-                )
-                choice = r["choices"][0]
-                msg = choice["message"]
-                answer = msg.get("content") or ""
-                passed = choice["finish_reason"] == "stop" and correct(answer, target)
-                report["tasks"].append(
-                    {
+            if not args.skip_short:
+                for name, prompt, target in vision_cases() if args.mmproj else CASES:
+                    r = post(
+                        "/v1/chat/completions",
+                        {
+                            "messages": [{"role": "user", "content": prompt}],
+                            "temperature": 0,
+                            "seed": 3060,
+                            "max_tokens": args.max_tokens,
+                            "chat_template_kwargs": {"reasoning_effort": "low"},
+                        },
+                    )
+                    choice = r["choices"][0]
+                    msg = choice["message"]
+                    answer = msg.get("content") or ""
+                    passed = choice["finish_reason"] == "stop" and correct(answer, target)
+                    row = {
                         "name": name,
                         "answer": answer,
                         "pass": passed,
                         "finish": choice["finish_reason"],
                         "usage": r.get("usage"),
                     }
-                )
-                print(name, passed, flush=True)
-            report["passed"] = sum(x["pass"] for x in report["tasks"])
-            report["io_snapshots"]["short"] = counters()
+                    if not passed and msg.get("reasoning_content"):
+                        rc = msg["reasoning_content"]
+                        row["reasoning_chars"] = len(rc)
+                        row["reasoning_preview"] = rc[:320]
+                    report["tasks"].append(row)
+                    print(name, passed, flush=True)
+                report["passed"] = sum(x["pass"] for x in report["tasks"])
+                report["io_snapshots"]["short"] = counters()
             if args.suite:
                 from arc_eval import run_arc
-                from capabilities import run_crux, run_tools
+                from capabilities import run_crux, run_tools, run_tools_unseen
 
                 def save_progress():
                     args.output.with_suffix(".partial").write_text(json.dumps(report, indent=2))
@@ -314,8 +325,14 @@ def run(args):
                 if args.tools:
                     report["tools"] = run_tools(post, args.max_tokens)
                     save_progress()
+                if args.tools_unseen:
+                    report["tools_unseen"] = run_tools_unseen(post, args.max_tokens)
+                    save_progress()
                 if args.crux:
-                    report["crux"] = run_crux(post, args.crux, args.crux_file, args.max_tokens)
+                    cap = args.crux_max_tokens or args.max_tokens
+                    report["crux"] = run_crux(post, args.crux, args.crux_file, cap)
+                    report["crux_max_tokens"] = cap
+                    save_progress()
             report["complete"] = True
         finally:
             stop.set()
@@ -354,7 +371,12 @@ if __name__ == "__main__":
     p.add_argument("--data-dir", type=Path, help="Local copies of both pinned Parquet files")
     p.add_argument("--crux", type=int, default=0)
     p.add_argument("--crux-file", type=Path)
+    p.add_argument("--crux-max-tokens", type=int)
     p.add_argument("--tools", action="store_true")
+    p.add_argument("--tools-unseen", action="store_true")
+    p.add_argument("--skip-short", action="store_true")
+    p.add_argument("--cache-type-k")
+    p.add_argument("--cache-type-v")
     p.add_argument("--mmproj", type=Path)
     p.add_argument("--draft", type=Path)
     p.add_argument("--cpu-moe", type=int, default=0)

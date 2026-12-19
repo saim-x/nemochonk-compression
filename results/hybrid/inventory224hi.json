@@ -1,0 +1,14 @@
+{
+  "name": "subset.gguf",
+  "bytes": 26331096992,
+  "experts": 224,
+  "tensor_types": {
+    "MXFP4": 56,
+    "F32": 598,
+    "Q8_0": 394
+  },
+  "parameters": 44433357583,
+  "scale_sample": 0,
+  "negative_scales": 0,
+  "chat_template": true
+}

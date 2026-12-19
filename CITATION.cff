@@ -1,11 +1,28 @@
 cff-version: 1.2.0
-message: "Please cite the software revision and weight digest used for experiments."
+message: "If you use these compression scripts, calibration pipeline, or benchmark datasets, please cite this repository."
+title: "nemochonk-compression: Hybrid MoE Pruning and Layer-Aware 3-Bit Compression for NemoChonk-Nano-95B on Consumer GPUs"
 type: software
-version: "0.1.0-rc.1"
-title: "NemoChonk Nano compression for consumer GPUs"
 authors:
   - family-names: Saim
     given-names: Muhammad
-    orcid: "https://orcid.org/0009-0002-0077-6012"
 repository-code: "https://github.com/saim-x/nemochonk-compression"
+url: "https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF"
 license: Apache-2.0
+keywords:
+  - mixture-of-experts
+  - expert-pruning
+  - quantization
+  - gguf
+  - llama-cpp
+  - nemochonk
+  - rtx-3060
+references:
+  - type: generic
+    title: "OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored (revision ebe02149e9b716be26b00563031bbeed35c69ba2)"
+    url: "https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/tree/ebe02149e9b716be26b00563031bbeed35c69ba2"
+  - type: software
+    title: "inkling-prune"
+    authors:
+      - family-names: Saim
+        given-names: Muhammad
+    repository-code: "https://github.com/saim-x/inkling-prune"

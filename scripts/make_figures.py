@@ -431,10 +431,9 @@ def card_4_rtx3060():
         ("112E Q2_0\n8.75 GB · cpu-moe 0", ROOT / "results/rtx3060-112e-2048-cpu0.json", BLUE),
         ("112E Q2_0\n8.75 GB · cpu-moe 8", ROOT / "results/hybrid/112e-cpu8-budget64.json", BLUE),
         ("224E Q2_0\n14.33 GB · cpu-moe 19", ROOT / "results/hybrid/224e-cpu19-timing.json", AMBER),
+        ("160E Q3_K v3\n15.33 GB · cpu-moe 18", ROOT / "results/v3/rtx3060-160e-q3k-v3.json", EMERALD),
+        ("160E Q3_K v3\n15.33 GB · cpu-moe 16", ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16.json", EMERALD),
     ]
-    v3_local = ROOT / "results/v3/rtx3060-160e-q3k-v3.json"
-    if v3_local.exists():
-        runs.append(("160E Q3_K v3\n15.33 GB · RTX 3060", v3_local, EMERALD))
 
     labels, decodes, prompts, vrams, rsss, cols = [], [], [], [], [], []
     for lbl, path, col in runs:

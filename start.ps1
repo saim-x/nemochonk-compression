@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory)][string]$WorkDir,
     [int]$Port = 8080,
     [int]$Context = 2048,
-    [ValidateSet('112E','224E')][string]$Variant = '112E',
+    [ValidateSet('160E-v3','160E-LAMix','192E-v3','112E','224E')][string]$Variant = '160E-v3',
     [ValidateRange(0,40)][int]$CpuMoe = 0,
     [ValidateRange(-1,1048576)][int]$ReasoningBudget = -1,
     [switch]$Upgrade,
@@ -56,8 +56,16 @@ $devices | Out-Host
 if ($LASTEXITCODE -or "$devices" -notmatch 'CUDA0:') { throw 'CUDA0 unavailable' }
 if ($RuntimeOnly) { return }
 if ($Upgrade) { $Variant = '224E' }
-if ($Variant -eq '224E' -and !$PSBoundParameters.ContainsKey('CpuMoe')) { $CpuMoe = 19 }
-$model = "NemoChonk-$Variant-Q2_0-Q4_K_M.gguf"
+$variantMap = @{
+    '160E-v3'    = @{ File = 'NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf';    CpuMoe = 19 }
+    '160E-LAMix' = @{ File = 'NemoChonk-160E-LAMix-Q4_K_M-v3.gguf';   CpuMoe = 20 }
+    '192E-v3'    = @{ File = 'NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf';    CpuMoe = 22 }
+    '112E'       = @{ File = 'NemoChonk-112E-Q2_0-Q4_K_M.gguf';       CpuMoe = 0  }
+    '224E'       = @{ File = 'NemoChonk-224E-Q2_0-Q4_K_M.gguf';       CpuMoe = 19 }
+}
+$selected = $variantMap[$Variant]
+if (!$PSBoundParameters.ContainsKey('CpuMoe')) { $CpuMoe = $selected.CpuMoe }
+$model = $selected.File
 $target = Join-Path $root "models/$model"
 if ($Upgrade -and !(Test-Path -LiteralPath $target)) {
     $source = Join-Path $root 'models/NemoChonk-112E-Q2_0-Q4_K_M.gguf'

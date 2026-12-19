@@ -1,0 +1,716 @@
+{
+  "model": "NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf",
+  "size_bytes": 15325661536,
+  "max_tokens": 512,
+  "flags": [
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-b",
+    "256",
+    "-ub",
+    "128",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "61547",
+    "-ngl",
+    "99",
+    "-lm",
+    "none",
+    "--fit",
+    "off",
+    "-fa",
+    "on",
+    "-lv",
+    "4",
+    "--cache-ram",
+    "0",
+    "--ctx-checkpoints",
+    "0",
+    "--n-cpu-moe",
+    "18"
+  ],
+  "platform": "Windows",
+  "ram_bytes": 16996843520,
+  "ram_available_before": 7259213824,
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "used_mib": 1463,
+    "total_mib": 12288,
+    "driver": "610.47"
+  },
+  "trials": [
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 2916.773,
+      "prompt_per_token_ms": 17.157488235294117,
+      "prompt_per_second": 58.28358943256811,
+      "predicted_n": 32,
+      "predicted_ms": 1093.48,
+      "predicted_per_token_ms": 35.273548387096774,
+      "predicted_per_second": 28.349855507188057
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 2921.213,
+      "prompt_per_token_ms": 17.183605882352943,
+      "prompt_per_second": 58.19500324009238,
+      "predicted_n": 32,
+      "predicted_ms": 1049.862,
+      "predicted_per_token_ms": 33.86651612903226,
+      "predicted_per_second": 29.52769030596402
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 2924.567,
+      "prompt_per_token_ms": 17.203335294117647,
+      "prompt_per_second": 58.128263089886474,
+      "predicted_n": 32,
+      "predicted_ms": 1106.47,
+      "predicted_per_token_ms": 35.69258064516129,
+      "predicted_per_second": 28.017027122289804
+    }
+  ],
+  "tasks": [
+    {
+      "name": "arithmetic",
+      "answer": "378",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 29,
+        "total_tokens": 70,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "capital",
+      "answer": "Tokyo",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 30,
+        "total_tokens": 48,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "translation",
+      "answer": "",
+      "pass": false,
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 33,
+        "total_tokens": 545,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "python",
+      "answer": "5",
+      "pass": false,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 32,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "json",
+      "answer": "{\"ok\":true}",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 33,
+        "total_tokens": 69,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "constraints",
+      "answer": "d",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 27,
+        "total_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "logic",
+      "answer": "yes",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 39,
+        "total_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "extract",
+      "answer": "B7",
+      "pass": true,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 38,
+        "total_tokens": 77,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ],
+  "min_ram_available": 883851264,
+  "peak_rss_bytes": 6670299136,
+  "peak_device_mib": 10943,
+  "load_s": 144.81200000000536,
+  "io_snapshots": {
+    "ready": {
+      "elapsed_s": 144.81200000000536,
+      "server_page_faults": 1634014,
+      "server_read_bytes": 15329352493,
+      "system_disk_read_bytes": 714673330688
+    },
+    "warm": {
+      "elapsed_s": 148.90600000001723,
+      "server_page_faults": 1657911,
+      "server_read_bytes": 15329352493,
+      "system_disk_read_bytes": 714693278208
+    },
+    "timed": {
+      "elapsed_s": 160.96900000001187,
+      "server_page_faults": 1671795,
+      "server_read_bytes": 15329352493,
+      "system_disk_read_bytes": 714701083136
+    },
+    "short": {
+      "elapsed_s": 200.03100000001723,
+      "server_page_faults": 1682837,
+      "server_read_bytes": 15329352493,
+      "system_disk_read_bytes": 714717583872
+    },
+    "arc": {
+      "elapsed_s": 333.4530000000086,
+      "server_page_faults": 1724671,
+      "server_read_bytes": 15329352493,
+      "system_disk_read_bytes": 714900674560
+    },
+    "end": {
+      "elapsed_s": 409.0470000000205,
+      "server_page_faults": 1738002,
+      "server_read_bytes": 15329352493,
+      "system_disk_read_bytes": 714933430784
+    }
+  },
+  "passed": 6,
+  "arc": {
+    "dataset": "allenai/ai2_arc",
+    "revision": "210d026faf9955653af8916fad021475a3f00453",
+    "split": "ARC-Challenge/test",
+    "protocol": "First n canonical ABCD items, zero-shot raw completion, grammar-constrained greedy label",
+    "correct": 42,
+    "n": 50,
+    "rows": [
+      {
+        "id": "Mercury_7175875",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_409171",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_408547",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_407327",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2006_9_44",
+        "expected": "D",
+        "predicted": "C",
+        "pass": false
+      },
+      {
+        "id": "Mercury_7270393",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2014_5_7",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7086660",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7168805",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2003_8_11",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7250058",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7012740",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_LBS10610",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_407400",
+        "expected": "C",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "Mercury_7212993",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_413240",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7186358",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7166425",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "MDSA_2007_8_3",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7094290",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7186568",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_402216",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_404894",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2002_8_11",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_405086",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_408324",
+        "expected": "D",
+        "predicted": "B",
+        "pass": false
+      },
+      {
+        "id": "Mercury_7218820",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_412202",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_409139",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_400687",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7171605",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7210245",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "AKDE&ED_2008_4_25",
+        "expected": "A",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "AKDE&ED_2008_4_19",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_400402",
+        "expected": "A",
+        "predicted": "A",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7234308",
+        "expected": "A",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "ACTAAP_2014_5_8",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_400407",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7116288",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "MCAS_2004_9_15-v1",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "NYSEDREGENTS_2015_4_26",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401620",
+        "expected": "A",
+        "predicted": "B",
+        "pass": false
+      },
+      {
+        "id": "Mercury_400877",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7174213",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      },
+      {
+        "id": "Mercury_7212398",
+        "expected": "B",
+        "predicted": "B",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_401290",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_402120",
+        "expected": "C",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "Mercury_184975",
+        "expected": "C",
+        "predicted": "C",
+        "pass": true
+      },
+      {
+        "id": "Mercury_SC_400578",
+        "expected": "A",
+        "predicted": "D",
+        "pass": false
+      },
+      {
+        "id": "MCAS_2001_8_4",
+        "expected": "D",
+        "predicted": "D",
+        "pass": true
+      }
+    ]
+  },
+  "tools": {
+    "correct": 8,
+    "n": 8,
+    "rows": [
+      {
+        "prompt": "Look up the book Dune.",
+        "calls": [
+          {
+            "name": "lookup_book",
+            "arguments": "{\"title\": \"Dune\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_tokens": 328,
+          "total_tokens": 358,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Is SKU H-21 in stock at store 4?",
+        "calls": [
+          {
+            "name": "stock",
+            "arguments": "{\"sku\": \"H-21\", \"store\": 4}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 333,
+          "total_tokens": 376,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Find trains from Tours to Paris.",
+        "calls": [
+          {
+            "name": "train",
+            "arguments": "{\"origin\": \"Tours\", \"destination\": \"Paris\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 37,
+          "prompt_tokens": 328,
+          "total_tokens": 365,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Convert 21 USD to PKR.",
+        "calls": [
+          {
+            "name": "convert",
+            "arguments": "{\"amount\": 21, \"source\": \"USD\", \"target\": \"PKR\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 57,
+          "prompt_tokens": 329,
+          "total_tokens": 386,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Find the library title The Left Hand of Darkness.",
+        "calls": [
+          {
+            "name": "lookup_book",
+            "arguments": "{\"title\": \"The Left Hand of Darkness\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_tokens": 332,
+          "total_tokens": 380,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "Check store 17 for item 0048-B.",
+        "calls": [
+          {
+            "name": "stock",
+            "arguments": "{\"sku\": \"0048-B\", \"store\": 17}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 41,
+          "prompt_tokens": 332,
+          "total_tokens": 373,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "I need to get to Milan by train, leaving from Rome.",
+        "calls": [
+          {
+            "name": "train",
+            "arguments": "{\"origin\": \"Rome\", \"destination\": \"Milan\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 40,
+          "prompt_tokens": 334,
+          "total_tokens": 374,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "prompt": "How much JPY can I get for 42.50 EUR?",
+        "calls": [
+          {
+            "name": "convert",
+            "arguments": "{\"amount\": 42.5, \"source\": \"EUR\", \"target\": \"JPY\"}"
+          }
+        ],
+        "pass": true,
+        "finish": "tool_calls",
+        "usage": {
+          "completion_tokens": 54,
+          "prompt_tokens": 334,
+          "total_tokens": 388,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "complete": true,
+  "placement": [
+    "0.06.256.143 I load_tensors: offloaded 41/41 layers to GPU",
+    "0.06.256.148 I load_tensors:        CUDA0 model buffer size =  9215.35 MiB",
+    "0.06.256.149 I load_tensors:    CUDA_Host model buffer size =  5382.00 MiB",
+    "2.17.249.271 I llama_kv_cache:      CUDA0 KV buffer size =    16.00 MiB",
+    "2.17.270.653 I llama_kv_cache:      CUDA0 KV buffer size =     4.00 MiB"
+  ]
+}

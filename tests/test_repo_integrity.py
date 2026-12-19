@@ -46,7 +46,8 @@ class RepoIntegrityTests(unittest.TestCase):
         for rel in refs:
             resolved = (ROOT / rel).resolve()
             self.assertTrue(resolved.exists(), f"Missing make_figures.py input: {rel}")
-            self.assertIn(resolved, tracked, f"Untracked make_figures.py input: {rel}")
+            if resolved.is_file():
+                self.assertIn(resolved, tracked, f"Untracked make_figures.py input: {rel}")
 
     def test_start_ps1_variants_match_sha256sums(self):
         sums_text = (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines()

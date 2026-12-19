@@ -247,17 +247,21 @@ def card_1_pareto():
 
 
 def card_2_downstream():
-    """Card 2: Downstream Capability Recovery v0.1 -> v3 RTX 3060 -> 224E Ceiling."""
+    """Card 2: Downstream Capability Recovery v0.1 -> v3 (160E & 192E) -> 224E Ceiling."""
     arc112 = read_json(ROOT / "results/arc112.json")["arc"]
     br112 = read_json(ROOT / "results/hybrid/breadth112.json")["breadth"]
     tools112 = read_json(ROOT / "results/tools112.json")["tools"]
     long112 = read_json(ROOT / "results/long112.json")
+    c112 = read_json(ROOT / "results/crux112.json")["crux"]
 
     arc160 = read_json(ROOT / "results/v3/arc250_160_q3k_v3.json")["arc"]
     br160 = read_json(ROOT / "results/v3/breadth_160_q3k_v3.json")["breadth"]
-    st160 = read_json(ROOT / "results/v3/st_160_q3k_v3.json")
-    vis160 = read_json(ROOT / "results/v3/vision_160_q3k_v3.json")
-    mtp160 = read_json(ROOT / "results/v3/mtp_160_q3k_v3.json")["trials"][0]
+    full160 = read_json(ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16-full.json")
+
+    arc192 = read_json(ROOT / "results/v3/arc250_192_q3k_v3.json")["arc"]
+    br192 = read_json(ROOT / "results/v3/breadth_192_q3k_v3.json")["breadth"]
+    cuda192 = read_json(ROOT / "results/v3/rtx3060-192e-q3k-v3.json")
+    ext192 = read_json(ROOT / "results/v3/rtx3060-192e-q3k-v3-extended.json")
 
     arc224 = read_json(ROOT / "results/hybrid/extended224hi.json")["arc"]
     br224 = read_json(ROOT / "results/hybrid/breadth224hi.json")["breadth"]
@@ -267,83 +271,85 @@ def card_2_downstream():
         "ARC-C\n(n=250)",
         "MMLU\n(n=114)",
         "HellaSwag\n(n=200)",
-        "Tool Calling\n(n=8)",
+        "Tools-8\n(n=8)",
+        "Unseen\nTools-24",
         "Short Inst.\n(n=8 @512t)",
-        "Vision\n(n=3)",
-        "MTP Draft\nAccept.",
+        "CRUXEval-50\n(512t / 1024t*)",
     ]
     v01 = [
         100 * arc112["correct"] / arc112["n"],
         100 * br112["mmlu"]["correct"] / br112["mmlu"]["n"],
         100 * br112["hellaswag"]["correct"] / br112["hellaswag"]["n"],
         100 * tools112["correct"] / tools112["n"],
+        None,
         100 * long112["passed"] / len(long112["tasks"]),
-        0.0,  # Not tested on 112E
-        0.0,  # Not tested on 112E
+        100 * c112["correct"] / c112["n"],
     ]
     v3_160 = [
         100 * arc160["correct"] / arc160["n"],
         100 * br160["mmlu"]["correct"] / br160["mmlu"]["n"],
         100 * br160["hellaswag"]["correct"] / br160["hellaswag"]["n"],
-        100 * st160["tools"]["correct"] / st160["tools"]["n"],
-        100 * st160["passed"] / len(st160["tasks"]),
-        100 * vis160["passed"] / len(vis160["tasks"]),
-        100 * mtp160["draft_n_accepted"] / mtp160["draft_n"],
+        100 * full160["tools"]["correct"] / full160["tools"]["n"],
+        100 * full160["tools_unseen"]["correct"] / full160["tools_unseen"]["n"],
+        100 * full160["passed"] / len(full160["tasks"]),
+        100 * full160["crux"]["correct"] / full160["crux"]["n"],
+    ]
+    v3_192 = [
+        100 * arc192["correct"] / arc192["n"],
+        100 * br192["mmlu"]["correct"] / br192["mmlu"]["n"],
+        100 * br192["hellaswag"]["correct"] / br192["hellaswag"]["n"],
+        100 * cuda192["tools"]["correct"] / cuda192["tools"]["n"],
+        100 * ext192["tools_unseen"]["correct"] / ext192["tools_unseen"]["n"],
+        100 * cuda192["passed"] / len(cuda192["tasks"]),
+        100 * ext192["crux"]["correct"] / ext192["crux"]["n"],
     ]
     v2_224 = [
         100 * arc224["correct"] / arc224["n"],
         100 * br224["mmlu"]["correct"] / br224["mmlu"]["n"],
         100 * br224["hellaswag"]["correct"] / br224["hellaswag"]["n"],
         100 * pr224["tools"]["correct"] / pr224["tools"]["n"],
+        None,
         100 * pr224["passed"] / len(pr224["tasks"]),
-        100.0,  # 3/3 on 224E in results/vision.json
-        95.0,   # 19/20 on 224E in results/draft.json
+        100 * pr224["crux"]["correct"] / pr224["crux"]["n"],
     ]
 
-    # Include CRUXEval-50 dynamically if completed
-    crux160_path = ROOT / "results/v3/crux50_160_q3k_v3.json"
-    if crux160_path.exists():
-        c112 = read_json(ROOT / "results/crux112.json")["crux"]
-        c160 = read_json(crux160_path)["crux"]
-        c224 = pr224["crux"]
-        metrics.insert(5, "CRUXEval\n(n=50 @512t)")
-        v01.insert(5, 100 * c112["correct"] / c112["n"])
-        v3_160.insert(5, 100 * c160["correct"] / c160["n"])
-        v2_224.insert(5, 100 * c224["correct"] / c224["n"])
-
     x = np.arange(len(metrics))
-    w = 0.25
+    w = 0.20
 
-    fig, ax = plt.subplots(figsize=(13.5, 5.8), dpi=200)
-    b1 = ax.bar(x - w, v01, w, label="v0.1 112E-Q2_0 (8.75 GB · Collapsed)", color=ROSE, alpha=0.85)
-    b2 = ax.bar(x, v3_160, w, label="v3 160E-Q3_K (15.33 GB · RTX 3060 + 16 GB RAM)", color=EMERALD)
-    b3 = ax.bar(x + w, v2_224, w, label="v2 224E-MXFP4-Q8_0 (26.33 GB · Quality Ceiling)", color=VIOLET, alpha=0.85)
-
-    for bars, is_v01 in [(b1, True), (b2, False), (b3, False)]:
-        for idx, bar in enumerate(bars):
-            h = bar.get_height()
-            if is_v01 and idx >= len(metrics) - 2 and h == 0:
-                ax.text(bar.get_x() + bar.get_width() / 2, 2.0, "n/a", ha="center", va="bottom", fontsize=7.5, color=MUTED)
-                continue
-            ax.text(
-                bar.get_x() + bar.get_width() / 2,
-                h + 1.4,
-                f"{h:.1f}%" if h < 99.5 and h > 0 else f"{h:.0f}%",
-                ha="center",
-                va="bottom",
-                fontsize=8.2,
-                fontweight="bold" if bars is b2 else "normal",
-                color=EMERALD if bars is b2 else TEXT,
-            )
+    fig, ax = plt.subplots(figsize=(14.4, 6.0), dpi=200)
+    series = [
+        (x - 1.5 * w, v01, "v0.1 112E-Q2_0 (8.75 GB · Collapsed)", ROSE, 0.85, False),
+        (x - 0.5 * w, v3_160, "v3 160E-Q3_K (15.33 GB · RTX 3060 Rec.)", EMERALD, 0.95, True),
+        (x + 0.5 * w, v3_192, "v3 192E-Q3_K (17.76 GB · RTX 3060 High-Acc.)", BLUE, 0.95, True),
+        (x + 1.5 * w, v2_224, "v2 224E-MXFP4-Q8_0 (26.33 GB · Ceiling)", VIOLET, 0.85, False),
+    ]
+    for pos, vals, label, col, alpha, bold in series:
+        heights = [0.0 if v is None else v for v in vals]
+        bars = ax.bar(pos, heights, w, label=label, color=col, alpha=alpha)
+        for bar, v in zip(bars, vals):
+            if v is None:
+                ax.text(bar.get_x() + bar.get_width() / 2, 1.8, "n/a", ha="center", va="bottom", fontsize=7.0, color=MUTED)
+            else:
+                txt = f"{v:.0f}%" if v >= 99.5 or v == 0 else f"{v:.1f}%"
+                ax.text(
+                    bar.get_x() + bar.get_width() / 2,
+                    v + 1.3,
+                    txt,
+                    ha="center",
+                    va="bottom",
+                    fontsize=7.3,
+                    fontweight="bold" if bold else "normal",
+                    color=col if bold else TEXT,
+                )
 
     ax.set_xticks(x)
-    ax.set_xticklabels(metrics, fontsize=9.8)
-    ax.set_ylim(0, 114)
-    ax.set_ylabel("Score / Acceptance (%)", fontsize=10.5)
+    ax.set_xticklabels(metrics, fontsize=9.6)
+    ax.set_ylim(0, 118)
+    ax.set_ylabel("Accuracy (%)", fontsize=10.5)
     ax.grid(axis="y", linestyle="--", linewidth=0.6)
-    ax.legend(loc="upper left", frameon=True, facecolor=PANEL, edgecolor=BORDER, fontsize=9.5)
+    ax.legend(loc="upper left", ncol=2, frameon=True, facecolor=PANEL, edgecolor=BORDER, fontsize=8.8)
     fig.suptitle(
-        "Downstream Capability Recovery: From 2-Bit Collapse to Inkling-Standard 3-Bit Compression",
+        "Downstream Capability Recovery: From 2-Bit Collapse to Release-Standard 3-Bit Compression",
         fontsize=15,
         fontweight="bold",
         color=TEXT,
@@ -351,10 +357,10 @@ def card_2_downstream():
     )
     fig.text(
         0.5,
-        0.915,
-        "160E-Q3_K-v3 (15.33 GB) gains +51.6 pts ARC-250, +30.7 pts MMLU, +100 pts Tools, 3/3 Vision & 20/20 MTP Draft Acceptance",
+        0.912,
+        "160E-v3 (15.33 GB) & 192E-v3 (17.76 GB) recover 80.4–84.8% ARC-250, 91.7–100% unseen Tools-24 & 36–38% CRUXEval (*1024t on v3 CUDA; 512t on 112E/224E)",
         ha="center",
-        fontsize=10.2,
+        fontsize=9.6,
         color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.02, 1, 0.89])
@@ -428,12 +434,13 @@ def card_3_layer_entropy():
 def card_4_rtx3060():
     """Card 4: Measured RTX 3060 12 GB + 16 GB RAM Throughput & Memory Headroom."""
     runs = [
-        ("112E Q2_0\n8.75 GB\ncpu-moe 0", ROOT / "results/rtx3060-112e-2048-cpu0.json", BLUE),
-        ("112E Q2_0\n8.75 GB\ncpu-moe 8", ROOT / "results/hybrid/112e-cpu8-budget64.json", BLUE),
-        ("224E Q2_0\n14.33 GB\ncpu-moe 19", ROOT / "results/hybrid/224e-cpu19-timing.json", AMBER),
-        ("160E Q3_K v3\n15.33 GB\ncpu-moe 18", ROOT / "results/v3/rtx3060-160e-q3k-v3.json", EMERALD),
-        ("160E Q3_K v3\n15.33 GB\ncpu-moe 16", ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16.json", EMERALD),
-        ("192E Q3_K v3\n17.76 GB\ncpu-moe 20", ROOT / "results/v3/rtx3060-192e-q3k-v3.json", EMERALD),
+        ("112E Q2_0\n8.75 GB\ncpu0 · 2K", ROOT / "results/rtx3060-112e-2048-cpu0.json", BLUE),
+        ("112E Q2_0\n8.75 GB\ncpu8 · 2K", ROOT / "results/hybrid/112e-cpu8-budget64.json", BLUE),
+        ("224E Q2_0\n14.33 GB\ncpu19 · 2K", ROOT / "results/hybrid/224e-cpu19-timing.json", AMBER),
+        ("160E Q3_K\n15.33 GB\ncpu16 · 2K", ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16.json", EMERALD),
+        ("160E Q3_K\n15.33 GB\ncpu16 · 16K*", ROOT / "results/v3/rtx3060-160e-ctx16384-q8kv.json", EMERALD),
+        ("192E Q3_K\n17.76 GB\ncpu20 · 2K", ROOT / "results/v3/rtx3060-192e-q3k-v3.json", EMERALD),
+        ("192E Q3_K\n17.76 GB\ncpu22 · 8K*", ROOT / "results/v3/rtx3060-192e-cpu22-ctx8192-q8kv.json", EMERALD),
     ]
 
     labels, decodes, prompts, vrams, rsss, cols = [], [], [], [], [], []
@@ -458,7 +465,7 @@ def card_4_rtx3060():
     ax1.set_xticklabels(labels, fontsize=7.8)
     ax1.set_ylim(0, max(decodes) * 1.18)
     ax1.set_ylabel("Median Decode Throughput (tok/s)", fontsize=10)
-    ax1.set_title("RTX 3060 12 GB + i5-10400 Decode Speed (2,048 ctx)", fontsize=11.5, fontweight="bold", pad=10)
+    ax1.set_title("RTX 3060 12 GB + i5-10400 Decode Speed (*q8_0 KV)", fontsize=11.5, fontweight="bold", pad=10)
     ax1.grid(axis="y", linestyle="--", linewidth=0.6)
 
     w = 0.36

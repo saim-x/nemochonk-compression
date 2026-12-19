@@ -22,8 +22,8 @@ Hybrid expert pruning and layer-aware 3-bit / MXFP4 GGUF derivatives of [OpenUnc
 
 | File | Size | Experts / Precision | ARC-250 | Tools-8 | Purpose |
 |---|---:|---|---:|---:|---|
-| **`NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf`** | **15.33 GB** | `160E` Q3_K + Q4_K_M | **201/250 (80.4%)** | **8/8 (100%)** | **Recommended for RTX 3060 12 GB + 16 GB RAM (`--n-cpu-moe 19`)** |
-| **`NemoChonk-160E-LAMix-Q4_K_M-v3.gguf`** | **16.14 GB** | `160E` Boundary MXFP4 + Q3_K | 41/50 *(matched)* | **8/8 (100%)** | Lower-PPL (`10.26`) Layer-Aware Boundary variant (`--n-cpu-moe 20`) |
+| **`NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf`** | **15.33 GB** | `160E` Q3_K + Q4_K_M | **201/250 (80.4%)** | **8/8 (100%)** | **Recommended for RTX 3060 12 GB + 16 GB RAM (`--n-cpu-moe 16`, `29.7 tok/s`)** |
+| **`NemoChonk-160E-LAMix-Q4_K_M-v3.gguf`** | **16.14 GB** | `160E` Boundary MXFP4 + Q3_K | 41/50 *(matched)* | **8/8 (100%)** | Lower-PPL (`10.26`) Layer-Aware Boundary variant (`--n-cpu-moe 19`) |
 | **`NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf`** | **17.76 GB** | `192E` Q3_K + Q4_K_M | **212/250 (84.8%)** | **8/8 (100%)** | Higher-accuracy 12 GB GPU + 24–32 GB RAM build (`--n-cpu-moe 22`) |
 | `NemoChonk-224E-MXFP4-Q8_0-v2.gguf` | 26.33 GB | `224E` MXFP4 + Q8_0 | **225/250 (90.0%)** | **8/8 (100%)** | Quality ceiling (`71.9%` MMLU, `63.0%` HellaSwag) |
 | `upgrades/hi-to-160mx.ncd` | 3.20 GB | Delta `224E → 160E MXFP4` | 45/50 *(matched)* | **8/8 (100%)** | Optional patch reconstructing `160E-MXFP4-Q4_K_M-v2` (18.19 GB) |
@@ -39,11 +39,19 @@ Use the [Windows quickstart launcher](https://github.com/saim-x/nemochonk-compre
 ```bash
 llama-server \
   -m NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf \
-  -ngl 99 --n-cpu-moe 19 --fit off -lm none \
+  -ngl 99 --n-cpu-moe 16 --fit off -lm none \
   -c 2048 -np 1 -fa on -b 256 -ub 128 \
   --jinja --cache-ram 0 --ctx-checkpoints 0 \
   --host 127.0.0.1 --port 8080
 ```
+
+## Measured Windows RTX 3060 12 GB + 16 GB RAM Telemetry
+
+Measured natively on Windows 11, Intel Core i5-10400, GeForce RTX 3060 12 GB, 16 GB DDR4 RAM (`-c 2048 -np 1 -fa on -lm none --fit off`):
+
+- **`--n-cpu-moe 16` (recommended):** **`29.69 tok/s`** median decode (`61.9 tok/s` prompt), **`11,230 / 12,288 MiB`** peak VRAM (`1,058 MiB` headroom), **`5,949 MiB`** peak server RSS (`1,207 MiB` RAM free, zero paging), **`7/8`** short instructions.
+- **`--n-cpu-moe 18` (extra VRAM headroom):** **`28.35 tok/s`** median decode (`58.2 tok/s` prompt), **`10,943 / 12,288 MiB`** peak VRAM (`1,345 MiB` headroom), **`6,361 MiB`** peak server RSS, native CUDA **`42/50` ARC-50** and **`8/8` (100%) Tool Calling** (exact parity with Colab CPU).
+- **`llama-bench` (`-ncmoe 16`, 3 repeats):** **`157.38 ± 0.98 tok/s`** (`pp512`) and **`29.88 ± 0.34 tok/s`** (`tg128`).
 
 ## Verified Benchmarks
 

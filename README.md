@@ -44,8 +44,8 @@ All perplexity and KL metrics are measured on the same pinned 510-token WikiText
 | `224E-MXFP4-Q8_0-v2` *(ceiling)* | `224E` MXFP4 + Q8_0 | 26.33 GB | 7.08 | 0.000 | **44/50 (88%)** | **7/8** | **8/8 (100%)** | 32–64 GB RAM / 24 GB GPU |
 | `224E-Q3_K-Q4_K_M-v3` | `224E` Q3_K + Q4_K_M | 20.19 GB | 8.46 | 0.120 | 42/50 (84%) | **7/8** | **8/8 (100%)** | 12 GB GPU + 24–32 GB RAM |
 | `160E-MXFP4-Q4_K_M-v2` | `160E` MXFP4 + Q4_K_M | 18.19 GB | 9.00 | 0.198 | **45/50 (90%)** | 5/8 | **8/8 (100%)** | 12 GB GPU + 24–32 GB RAM |
-| **`192E-Q3_K-Q4_K_M-v3`** | `192E` Q3_K + Q4_K_M | **17.76 GB** | **9.53** | **0.213** | **44/50 (88%)** | 6/8 | **8/8 (100%)** | **12 GB GPU + 16–32 GB RAM** |
-| **`160E-LAMix-Q4_K_M-v3`** | `160E` Boundary MXFP4 + Q3_K | **16.14 GB** | **10.26** | **0.268** | 41/50 (82%) | **7/8** | **8/8 (100%)** | **RTX 3060 12 GB + 16 GB RAM** |
+| **`192E-Q3_K-Q4_K_M-v3`** | `192E` Q3_K + Q4_K_M | **17.76 GB** | **9.53** | **0.213** | **44/50 (88%)** | **7/8** *(CUDA)* | **8/8 (100%)** | **RTX 3060 12 GB + 16–32 GB RAM** |
+| `160E-LAMix-Q4_K_M-v3` *(deferred)* | `160E` Boundary MXFP4 + Q3_K | 16.14 GB | 10.26 | 0.268 | 41/50 (82%) | **7/8** | **8/8 (100%)** | Deferred from Hub upload |
 | `160E-Asym-Q4_K_M-v3` | `160E` down=MXFP4, up=Q3_K | 16.76 GB | 10.30 | 0.283 | 41/50 (82%) | **7/8** | **8/8 (100%)** | Ablation control |
 | **`160E-Q3_K-Q4_K_M-v3`** *(recommended)* | `160E` Q3_K + Q4_K_M | **15.33 GB** | **10.83** | **0.304** | **42/50 (84%)** | **7/8** | **8/8 (100%)** | **RTX 3060 12 GB + 16 GB RAM** |
 | `128E-MXFP4-Q4_K_M-v2` | `128E` MXFP4 + Q4_K_M | 15.18 GB | 11.10 | — | 44/50 (88%) | — | — | Ablation control |
@@ -78,15 +78,22 @@ Measured natively on Windows 11, Intel Core i5-10400, GeForce RTX 3060 12 GB, 16
 
 | Local Windows RTX 3060 Profile | File Size | `--n-cpu-moe` | Prompt tok/s | Decode tok/s | Peak VRAM (incl. desktop) | Peak Server RSS | Min Free RAM |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **[`160E-Q3_K-v3` (recommended)](results/v3/rtx3060-160e-q3k-v3-cpu16.json)** | **15.33 GB** | **16** | **61.9 tok/s** | **29.69 tok/s** | **11,230 MiB** *(1,058 MiB free)* | **5,949 MiB** | **1,207 MiB** *(zero paging)* |
-| **[`160E-Q3_K-v3` (extra VRAM headroom)](results/v3/rtx3060-160e-q3k-v3.json)** | **15.33 GB** | **18** | **58.2 tok/s** | **28.35 tok/s** | **10,943 MiB** *(1,345 MiB free)* | **6,361 MiB** | **843 MiB** *(zero paging)* |
-| [`224E-Q2_0` (legacy hybrid)](results/hybrid/224e-cpu19-timing.json) | 14.33 GB | 19 | 77.6 tok/s | 30.32 tok/s | 9,790 MiB *(2,498 MiB free)* | 6,324 MiB | 2,058 MiB *(zero paging)* |
+| **[`160E-Q3_K-v3` (recommended)](results/v3/rtx3060-160e-q3k-v3-cpu16.json)** | **15.33 GB** | **16** | **61.9 tok/s** | **29.69 tok/s** | **11,230 MiB** *(1,058 MiB free)* | **5,949 MiB** | **1,207 MiB** *(zero server re-reads)* |
+| **[`160E-Q3_K-v3` (extra VRAM headroom)](results/v3/rtx3060-160e-q3k-v3.json)** | **15.33 GB** | **18** | **58.2 tok/s** | **28.35 tok/s** | **10,943 MiB** *(1,345 MiB free)* | **6,361 MiB** | **843 MiB** *(zero server re-reads)* |
+| **[`192E-Q3_K-v3` (higher accuracy)](results/v3/rtx3060-192e-q3k-v3.json)** | **17.76 GB** | **20** | **48.1 tok/s** | **25.50 tok/s** | **11,847 MiB** *(441 MiB free)* | **8,343 MiB** | **457 MiB** *(zero server re-reads)* |
+| [`224E-Q2_0` (legacy hybrid)](results/hybrid/224e-cpu19-timing.json) | 14.33 GB | 19 | 77.6 tok/s | 30.32 tok/s | 9,790 MiB *(2,498 MiB free)* | 6,324 MiB | 2,058 MiB *(zero server re-reads)* |
 | [`112E-Q2_0` (legacy light offload)](results/hybrid/112e-cpu8-budget64.json) | 8.75 GB | 8 | 241.3 tok/s | 45.0 tok/s | 9,868 MiB | 2,187 MiB | ~4,000 MiB |
 | [`112E-Q2_0` (legacy full GPU)](results/rtx3060-112e-2048-cpu0.json) | 8.75 GB | 0 | 426.6 tok/s | 57.25 tok/s | 11,387 MiB | 2,029 MiB | — |
 
-- **Native CUDA accuracy parity on RTX 3060 (`160E-Q3_K-v3`):** Matched **ARC-50 `42/50` (`84.0%`)**, **Structured Tool Calling `8/8` (`100.0%`)**, and **Short Instructions `7/8`** (`--n-cpu-moe 16`) — exact parity with Colab CPU.
-- **Synthetic `llama-bench` (`-ncmoe 16`, 3 repeats, [bench160q3v3.json](results/v3/bench160q3v3.json)):** **`157.38 ± 0.98 tok/s`** (`pp512`) and **`29.88 ± 0.34 tok/s`** (`tg128`).
-- **Exact buffer placement (`--n-cpu-moe 16`):** `41/41` layers offloaded (`CUDA0 = 9,627.85 MiB`, `CUDA_Host = 4,969.50 MiB`, `KV = 20.00 MiB`).
+- **Native CUDA accuracy parity on RTX 3060:**
+  - `160E-Q3_K-v3` (`--n-cpu-moe 16/18`): **ARC-50 `42/50` (`84.0%`)**, **Tool Calling `8/8` (`100%`)**, **Short Instructions `7/8`** — exact parity with Colab CPU.
+  - `192E-Q3_K-v3` (`--n-cpu-moe 20`): **ARC-50 `43/50` (`86.0%`)**, **Tool Calling `8/8` (`100%`)**, **Short Instructions `7/8`** — native RTX 3060 parity with Colab's `212/250 (84.8%)` ARC-250.
+- **Synthetic `llama-bench` (3 repeats, `-fa 1 -t 6 -lm none`):**
+  - `160E-Q3_K-v3` (`-ncmoe 16`, [bench160q3v3.json](results/v3/bench160q3v3.json)): **`157.38 ± 0.98 tok/s`** (`pp512`), **`29.88 ± 0.34 tok/s`** (`tg128`).
+  - `192E-Q3_K-v3` (`-ncmoe 20`, [bench192q3v3.json](results/v3/bench192q3v3.json)): **`104.34 ± 7.87 tok/s`** (`pp512`), **`23.41 ± 2.79 tok/s`** (`tg128`).
+- **Exact buffer placement:**
+  - `160E-Q3_K-v3` (`--n-cpu-moe 16`): `41/41` GPU layers (`CUDA0 = 9,627.85 MiB`, `CUDA_Host = 4,969.50 MiB`, `KV = 20.00 MiB`).
+  - `192E-Q3_K-v3` (`--n-cpu-moe 20`): `41/41` GPU layers (`CUDA0 = 9,555.85 MiB`, `CUDA_Host = 7,362.00 MiB`, `KV = 20.00 MiB`; `1,596 MiB` desktop VRAM used before launch, `17,762,631,734` bytes read once at startup with `0` post-load server file re-reads). Note: on a 16 GB RAM PC, close heavy desktop apps before launching `192E-v3` (requires ~8.3 GiB host RSS; `160E-v3` leaves `1.2 GiB+` comfortable free RAM).
 
 ---
 
@@ -102,10 +109,8 @@ python -m pip install requests huggingface-hub
 # Recommended RTX 3060 12 GB + 16 GB RAM build (15.33 GB, --n-cpu-moe 16, 29.7 tok/s)
 ./start.ps1 -WorkDir E:\nemochonk-3060 -Variant 160E-v3
 
-# Optional: Layer-Aware Boundary MXFP4 build (16.14 GB, --n-cpu-moe 19)
-./start.ps1 -WorkDir E:\nemochonk-3060 -Variant 160E-LAMix
-
-# Optional: 192E higher-accuracy build (17.76 GB, 24–32 GB RAM recommended)
+# Higher-accuracy 192E build (17.76 GB, --n-cpu-moe 20, 25.5 tok/s, 84.8% ARC-250)
+# Automatically downloads only the 2.51 GB byte-exact upgrade patch on top of 160E-v3!
 ./start.ps1 -WorkDir E:\nemochonk-3060 -Variant 192E-v3
 ```
 

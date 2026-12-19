@@ -1,0 +1,126 @@
+{
+  "model": "NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf",
+  "size_bytes": 17758885728,
+  "max_tokens": 96,
+  "flags": [
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "-b",
+    "256",
+    "-ub",
+    "128",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-warmup",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "52108",
+    "-ngl",
+    "99",
+    "-lm",
+    "none",
+    "--fit",
+    "off",
+    "-fa",
+    "on",
+    "-lv",
+    "4",
+    "--cache-ram",
+    "0",
+    "--ctx-checkpoints",
+    "0",
+    "--n-cpu-moe",
+    "22",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0"
+  ],
+  "platform": "Windows",
+  "ram_bytes": 16996843520,
+  "ram_available_before": 9924259840,
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "used_mib": 1349,
+    "total_mib": 12288,
+    "driver": "610.47"
+  },
+  "trials": [
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 3793.39,
+      "prompt_per_token_ms": 22.31405882352941,
+      "prompt_per_second": 44.8147962640277,
+      "predicted_n": 32,
+      "predicted_ms": 1304.994,
+      "predicted_per_token_ms": 42.09658064516129,
+      "predicted_per_second": 23.754898489954744
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 3807.441,
+      "prompt_per_token_ms": 22.39671176470588,
+      "prompt_per_second": 44.64941150762415,
+      "predicted_n": 32,
+      "predicted_ms": 1420.947,
+      "predicted_per_token_ms": 45.836999999999996,
+      "predicted_per_second": 21.81643650326156
+    },
+    {
+      "cache_n": 0,
+      "prompt_n": 170,
+      "prompt_ms": 3822.755,
+      "prompt_per_token_ms": 22.486794117647058,
+      "prompt_per_second": 44.470545457399176,
+      "predicted_n": 32,
+      "predicted_ms": 1350.919,
+      "predicted_per_token_ms": 43.57803225806452,
+      "predicted_per_second": 22.947341772526702
+    }
+  ],
+  "tasks": [],
+  "min_ram_available": 666918912,
+  "peak_rss_bytes": 9192009728,
+  "peak_device_mib": 10975,
+  "load_s": 146.17200000000048,
+  "io_snapshots": {
+    "ready": {
+      "elapsed_s": 146.17200000000048,
+      "server_page_faults": 2269388,
+      "server_read_bytes": 17762634717,
+      "system_disk_read_bytes": 230118863360
+    },
+    "warm": {
+      "elapsed_s": 151.3130000000001,
+      "server_page_faults": 2293794,
+      "server_read_bytes": 17762634717,
+      "system_disk_read_bytes": 230140410368
+    },
+    "timed": {
+      "elapsed_s": 166.82799999999952,
+      "server_page_faults": 2308556,
+      "server_read_bytes": 17762634717,
+      "system_disk_read_bytes": 230222055424
+    },
+    "end": {
+      "elapsed_s": 166.84400000000096,
+      "server_page_faults": 2308556,
+      "server_read_bytes": 17762634717,
+      "system_disk_read_bytes": 230222055424
+    }
+  },
+  "complete": true,
+  "placement": [
+    "0.01.693.609 I load_tensors: offloaded 41/41 layers to GPU",
+    "0.01.693.612 I load_tensors:        CUDA0 model buffer size =  9060.85 MiB",
+    "0.01.693.613 I load_tensors:    CUDA_Host model buffer size =  7857.00 MiB",
+    "2.14.129.208 I llama_kv_cache:      CUDA0 KV buffer size =    34.01 MiB",
+    "2.14.190.182 I llama_kv_cache:      CUDA0 KV buffer size =     8.50 MiB"
+  ]
+}

@@ -304,13 +304,16 @@ def build_card_1_pareto() -> tuple[int, str]:
         elems.append(
             f'<text x="{ml}" y="20" font-family="Instrument Sans, DM Sans, sans-serif" font-size="14.5" font-weight="700" fill="{INK}">{html.escape(title)}</text>'
         )
-        # Warm sand RTX 3060 zone (14.5 to 18.2 GB)
+        # Warm sand 12 GB GPU + 16 GB RAM operating zone (14.5 to 18.2 GB)
         zx1, zx2 = sx(14.5), sx(18.2)
         elems.append(
             f'<rect x="{zx1:.1f}" y="{mt}" width="{zx2 - zx1:.1f}" height="{ph}" fill="{SAND_BAND}" fill-opacity="0.72" />'
         )
         elems.append(
-            f'<text x="{(zx1 + zx2) / 2:.1f}" y="{mt + 13}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7c6f5b">RTX 3060 Zone</text>'
+            f'<text x="{(zx1 + zx2) / 2:.1f}" y="{mt + 12}" text-anchor="middle" font-size="8.8" font-weight="600" fill="#7c6f5b">12 GB GPU +</text>'
+        )
+        elems.append(
+            f'<text x="{(zx1 + zx2) / 2:.1f}" y="{mt + 22}" text-anchor="middle" font-size="8.8" font-weight="600" fill="#7c6f5b">16 GB RAM</text>'
         )
 
         # Horizontal hairlines only
@@ -396,21 +399,21 @@ def build_card_1_pareto() -> tuple[int, str]:
         return f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="display:block">{"".join(elems)}</svg>'
 
     ppl_callouts = [
-        ("112E Q2_0", 20.5, 44.8, "start", "112E Q2_0 (v0.1)"),
-        ("224E IQ2_S", 23.8, 32.5, "start", "224E IQ2_S"),
-        ("224E Q2_0", 23.8, 25.0, "start", "224E Q2_0 (v0.1)"),
-        ("160E Q3_K", 26.8, 17.5, "start", "160E-Q3_K-v3"),
-        ("192E Q3_K", 31.8, 12.2, "start", "192E-Q3_K-v3"),
-        ("224E MXFP4", 35.5, 7.6, "start", "224E-MXFP4 Ceiling"),
+        ("112E Q2_0", 20.5, 44.8, "start", "112E · Q2_0"),
+        ("224E IQ2_S", 23.8, 32.5, "start", "224E · IQ2_S"),
+        ("224E Q2_0", 23.8, 25.0, "start", "224E · Q2_0"),
+        ("160E Q3_K", 26.8, 17.5, "start", "160E · Q3_K"),
+        ("192E Q3_K", 31.8, 12.2, "start", "192E · Q3_K"),
+        ("224E MXFP4", 35.5, 7.6, "start", "224E · MXFP4 Ceiling"),
         ("95B Ref", 47.0, 2.2, "end", "95B Ref (512E)"),
     ]
     arc_callouts = [
-        ("112E Q2_0", 21.0, 20.5, "start", "112E Q2_0 (v0.1)"),
-        ("224E Q2_0", 22.5, 36.0, "start", "224E Q2_0 (v0.1)"),
-        ("224E IQ2_S", 23.0, 47.0, "start", "224E IQ2_S"),
-        ("160E Q3_K", 23.0, 74.0, "start", "160E-Q3_K-v3"),
-        ("192E Q3_K", 25.8, 95.5, "start", "192E-Q3_K-v3"),
-        ("224E MXFP4", 34.5, 84.5, "start", "224E-MXFP4 Ceiling"),
+        ("112E Q2_0", 21.0, 20.5, "start", "112E · Q2_0"),
+        ("224E Q2_0", 22.5, 36.0, "start", "224E · Q2_0"),
+        ("224E IQ2_S", 23.0, 47.0, "start", "224E · IQ2_S"),
+        ("160E Q3_K", 23.0, 74.0, "start", "160E · Q3_K"),
+        ("192E Q3_K", 25.8, 95.5, "start", "192E · Q3_K"),
+        ("224E MXFP4", 34.5, 84.5, "start", "224E · MXFP4 Ceiling"),
         ("95B Ref", 49.0, 96.0, "end", "95B Ref (512E)"),
     ]
 
@@ -441,8 +444,8 @@ def build_card_1_pareto() -> tuple[int, str]:
         <div class="subtitle">Moving routed experts from 2-bit Q2_0/IQ2_S to 3-bit Q3_K recovers near-ceiling science reasoning inside a 15–18 GB footprint.</div>
       </div>
       <div class="legend">
-        <span class="leg-item"><span class="leg-dot" style="background:{EMERALD}"></span>160E-Q3_K-v3 (Rec.)</span>
-        <span class="leg-item"><span class="leg-dot" style="background:{CERULEAN}"></span>192E-Q3_K-v3</span>
+        <span class="leg-item"><span class="leg-dot" style="background:{EMERALD}"></span>160E · Q3_K (Rec.)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:{CERULEAN}"></span>192E · Q3_K</span>
         <span class="leg-item"><span class="leg-dot" style="background:{CHARCOAL}"></span>Reference / Ceiling</span>
         <span class="leg-item"><span class="leg-dot" style="background:{CRIMSON}"></span>2-bit cliff</span>
         <span class="leg-item"><span class="leg-dot" style="background:{SLATE_LIGHT}"></span>Ablations</span>
@@ -453,7 +456,7 @@ def build_card_1_pareto() -> tuple[int, str]:
       {p2}
     </div>
     <div class="ftr">
-      <div class="ftr-note">Perplexity measured on the pinned 510-token WikiText-2 raw test slice (53.38 GB 95B reference = 5.58). Matched ARC-50 scores Colab CPU/T4 greedy A–D grammar evaluations on identical items; unlabeled grey dots show v2/v3 ablations (128E MXFP4, 160E LAMix, 160E MXFP4, 224E Q3_K).</div>
+      <div class="ftr-note">Perplexity measured on the pinned 510-token WikiText-2 raw test slice (53.38 GB 95B reference = 5.58). Matched ARC-50 scores greedy A–D grammar evaluations on identical items; unlabeled grey dots show mixed-precision and expert-count ablations (128E MXFP4, 160E Boundary MXFP4, 160E MXFP4, 224E Q3_K).</div>
       <div class="wordmark">saim-x<span>/</span>nemochonk-compression</div>
     </div>
     """
@@ -512,7 +515,7 @@ def build_card_2_scorecard() -> tuple[int, str]:
                 ),
                 (
                     "Matched ARC-50",
-                    "Native Windows RTX 3060 CUDA (ref 92%)",
+                    "Reference testbed CUDA (RTX 3060 12 GB · ref 92%)",
                     pct(arc112_50, 50),
                     pct(rtx160_full["arc"]["correct"], rtx160_full["arc"]["n"]),
                     pct(rtx192_2k["arc"]["correct"], rtx192_2k["arc"]["n"]),
@@ -549,7 +552,7 @@ def build_card_2_scorecard() -> tuple[int, str]:
                 ),
                 (
                     "Unseen Tools-24",
-                    "24 brand-new schemas · Native RTX 3060 CUDA",
+                    "24 brand-new schemas · Reference testbed CUDA",
                     "—",
                     pct(rtx160_full["tools_unseen"]["correct"], rtx160_full["tools_unseen"]["n"]),
                     pct(rtx192_ext["tools_unseen"]["correct"], rtx192_ext["tools_unseen"]["n"]),
@@ -557,7 +560,7 @@ def build_card_2_scorecard() -> tuple[int, str]:
                 ),
                 (
                     "Short Instructions",
-                    "8 strict tasks @ 512t (Native CUDA / T4)",
+                    "8 strict tasks @ 512t (CUDA / T4)",
                     pct(long112["passed"], len(long112["tasks"])),
                     pct(rtx160_full["passed"], len(rtx160_full["tasks"])),
                     pct(rtx192_2k["passed"], len(rtx192_2k["tasks"])),
@@ -573,7 +576,7 @@ def build_card_2_scorecard() -> tuple[int, str]:
                 ),
                 (
                     "CRUXEval @ 1024t",
-                    "50 items · Native RTX 3060 CUDA",
+                    "50 items · Reference testbed CUDA",
                     "—",
                     pct(rtx160_full["crux"]["correct"], rtx160_full["crux"]["n"]),
                     pct(rtx192_ext["crux"]["correct"], rtx192_ext["crux"]["n"]),
@@ -582,11 +585,11 @@ def build_card_2_scorecard() -> tuple[int, str]:
             ],
         ),
         (
-            "RTX 3060 12 GB + 16 GB RAM Serving",
+            "12 GB GPU + 16 GB RAM Serving",
             [
                 (
                     "Median Decode Speed",
-                    "tok/s · 2K ctx / long-context q8_0 KV (16K · 8K)",
+                    "tok/s · 2K / long-ctx q8_0 KV (RTX 3060 + i5-10400)",
                     f"{spd112:.1f}",
                     f"{spd160_2k:.1f} / {spd160_16k:.1f}",
                     f"{spd192_2k:.1f} / {spd192_8k:.1f}",
@@ -790,8 +793,8 @@ def build_card_2_scorecard() -> tuple[int, str]:
     body = f"""
     <div class="hdr">
       <div class="hdr-left">
-        <h1>Downstream Recovery Across Reasoning, Tools, Code &amp; RTX 3060 Serving</h1>
-        <div class="subtitle">Side-by-side scorecard from collapsed v0.1 Q2_0 to v3 3-bit RTX 3060 builds and the 26.33 GB MXFP4 ceiling.</div>
+        <h1>NemoChonk-Nano-95B Compression Scorecard</h1>
+        <div class="subtitle">Comparing 2-bit full-VRAM pruning against 3-bit CPU-offloaded builds and the 26.3 GB MXFP4 ceiling.</div>
       </div>
     </div>
     <div class="scorecard-wrap">
@@ -807,20 +810,20 @@ def build_card_2_scorecard() -> tuple[int, str]:
           <tr>
             <th class="col-metric">Benchmark</th>
             <th>
-              <div class="th-name">112E-Q2_0</div>
-              <div class="th-sub">8.75 GB · v0.1</div>
+              <div class="th-name">112E · Q2_0</div>
+              <div class="th-sub">8.75 GB · 2-bit baseline</div>
               <span class="badge-collapsed">Collapsed</span>
             </th>
             <th class="col-mint">
-              <div class="th-name">160E-Q3_K-v3</div>
+              <div class="th-name">160E · Q3_K</div>
               <div class="th-sub">15.33 GB · Recommended</div>
             </th>
             <th class="col-ice">
-              <div class="th-name">192E-Q3_K-v3</div>
+              <div class="th-name">192E · Q3_K</div>
               <div class="th-sub">17.76 GB · High-Acc</div>
             </th>
             <th>
-              <div class="th-name">224E-MXFP4</div>
+              <div class="th-name">224E · MXFP4</div>
               <div class="th-sub">26.33 GB · Ceiling</div>
             </th>
           </tr>
@@ -831,7 +834,7 @@ def build_card_2_scorecard() -> tuple[int, str]:
       </table>
     </div>
     <div class="ftr">
-      <div class="ftr-note">All scores read directly from checked-in JSON artifacts. Separate rows distinguish CRUXEval @ 512t vs. @ 1024t (*192E @ 512t shows the ≤512-token subset from the native CUDA 1024t run). 192E Short-8 is 7/8 on native RTX 3060 CUDA (6/8 on Colab CPU). Vision &amp; MTP smoke checks are excluded from the 224E-MXFP4 column because legacy vision.json/draft.json ran on v0.1 224E-Q2_0.</div>
+      <div class="ftr-note">All scores read directly from checked-in JSON artifacts. Separate rows distinguish CRUXEval @ 512t vs. @ 1024t (*192E @ 512t shows the ≤512-token subset from the CUDA 1024t run). 192E Short-8 is 7/8 on CUDA (6/8 on CPU). Vision and MTP companion smoke checks are documented separately in docs/methods.md.</div>
       <div class="wordmark">saim-x<span>/</span>nemochonk-compression</div>
     </div>
     """
@@ -945,7 +948,7 @@ def build_card_3_entropy() -> tuple[int, str]:
     <div class="hdr">
       <div class="hdr-left">
         <h1>Layer-Aware MoE Sparsity: Why Boundary MXFP4 Beats All-Down MXFP4</h1>
-        <div class="subtitle">160E-LAMix-Boundary (16.14 GB, PPL {ppl_lamix:.2f}) beats 160E-Asym-Down (16.76 GB, PPL {ppl_asym:.2f}) while saving 620 MB.</div>
+        <div class="subtitle">Keeping 8 high-entropy boundary layers in MXFP4 (16.14 GB, PPL {ppl_lamix:.2f}) beats all-down MXFP4 (16.76 GB, PPL {ppl_asym:.2f}) while saving 620 MB.</div>
       </div>
       <div class="legend">
         <span class="leg-item">{halftone_swatch_svg(AMBER)}Boundary MXFP4 (8 layers)</span>
@@ -955,7 +958,7 @@ def build_card_3_entropy() -> tuple[int, str]:
     </div>
     {svg}
     <div class="ftr">
-      <div class="ftr-note">Calibration route coverage across all 28 routed MoE blocks (76,800 assignments per layer from selection-160-hybrid.json and selection-224-hybrid.json). LAMix is documented as a verified ablation and currently deferred from Hub upload.</div>
+      <div class="ftr-note">Calibration route coverage across all 28 routed MoE blocks (76,800 assignments per layer). Boundary MXFP4 vs. all-down MXFP4 is documented as a verified mixed-precision ablation.</div>
       <div class="wordmark">saim-x<span>/</span>nemochonk-compression</div>
     </div>
     """
@@ -968,10 +971,10 @@ def build_card_4_rtx3060() -> tuple[int, str]:
         ("112E Q2_0", "cpu0 · 2K", ROOT / "results/rtx3060-112e-2048-cpu0.json", SLATE, None),
         ("112E Q2_0", "cpu8 · 2K", ROOT / "results/hybrid/112e-cpu8-budget64.json", SLATE, None),
         ("224E Q2_0", "cpu19 · 2K", ROOT / "results/hybrid/224e-cpu19-timing.json", SLATE_LIGHT, None),
-        ("160E-v3", "cpu16 · 2K", ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16.json", EMERALD, "Rec. 2K"),
-        ("160E-v3", "cpu16 · 16K", ROOT / "results/v3/rtx3060-160e-ctx16384-q8kv.json", EMERALD, "16K q8KV"),
-        ("192E-v3", "cpu20 · 2K", ROOT / "results/v3/rtx3060-192e-q3k-v3.json", CERULEAN, "High-Acc"),
-        ("192E-v3", "cpu22 · 8K", ROOT / "results/v3/rtx3060-192e-cpu22-ctx8192-q8kv.json", CERULEAN, "8K q8KV"),
+        ("160E Q3_K", "cpu16 · 2K", ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16.json", EMERALD, "Rec. 2K"),
+        ("160E Q3_K", "cpu16 · 16K", ROOT / "results/v3/rtx3060-160e-ctx16384-q8kv.json", EMERALD, "16K q8KV"),
+        ("192E Q3_K", "cpu20 · 2K", ROOT / "results/v3/rtx3060-192e-q3k-v3.json", CERULEAN, "High-Acc"),
+        ("192E Q3_K", "cpu22 · 8K", ROOT / "results/v3/rtx3060-192e-cpu22-ctx8192-q8kv.json", CERULEAN, "8K q8KV"),
     ]
     rows = []
     for title, sub, path, col, badge in runs:
@@ -1115,14 +1118,14 @@ def build_card_4_rtx3060() -> tuple[int, str]:
     body = f"""
     <div class="hdr">
       <div class="hdr-left">
-        <h1>Native Windows RTX 3060 12 GB + 16 GB RAM CPU-Offload Telemetry</h1>
-        <div class="subtitle">Zero post-load server file re-reads across 2K–16K contexts on Core i5-10400 + RTX 3060 12 GB (-fa on -lm none).</div>
+        <h1>Consumer 12 GB GPU + 16 GB RAM Serving Telemetry</h1>
+        <div class="subtitle">Measured on reference testbed (RTX 3060 12 GB + Core i5-10400 + 16 GB RAM, zero post-load file re-reads).</div>
       </div>
       <div class="legend">
         <span class="leg-item"><span class="leg-dot" style="border-radius:2px;background:{CHARCOAL}"></span>Peak VRAM (incl. desktop)</span>
-        <span class="leg-item">{halftone_swatch_svg(EMERALD)}160E-v3 Speed / RSS</span>
-        <span class="leg-item">{halftone_swatch_svg(CERULEAN)}192E-v3 Speed / RSS</span>
-        <span class="leg-item">{halftone_swatch_svg(SLATE)}Legacy v0.1 Q2_0</span>
+        <span class="leg-item">{halftone_swatch_svg(EMERALD)}160E · Q3_K Speed / RSS</span>
+        <span class="leg-item">{halftone_swatch_svg(CERULEAN)}192E · Q3_K Speed / RSS</span>
+        <span class="leg-item">{halftone_swatch_svg(SLATE)}2-bit baselines (Q2_0)</span>
       </div>
     </div>
     <div style="display:flex; gap:32px; align-items:flex-start;">

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Linux quickstart for NemoChonk-Nano-95B on RTX 3060 12 GB + 16 GB RAM (CPU MoE offloading).
+# Linux quickstart for NemoChonk-Nano-95B on consumer 12 GB+ GPUs with 16 GB+ RAM (CPU MoE offloading).
 # Requires llama-server built from pinned commit c6a808e3c4b9dfd7f1691a891137490d6046c223 with CUDA.
 set -euo pipefail
 

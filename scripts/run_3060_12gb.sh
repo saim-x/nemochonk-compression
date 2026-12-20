@@ -13,7 +13,7 @@ THREADS="${THREADS:-$(( $(nproc) / 2 ))}"
 
 if [[ -z "$CPU_MOE" ]]; then
   case "$(basename "$MODEL")" in
-    *192E*) CPU_MOE=20 ;;
+    *192E*) (( CONTEXT > 2048 )) && CPU_MOE=22 || CPU_MOE=20 ;;
     *224E*) CPU_MOE=26 ;;
     *)      CPU_MOE=16 ;;
   esac

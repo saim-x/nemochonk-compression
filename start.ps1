@@ -75,7 +75,10 @@ $variantMap = @{
     '224E-MXFP4' = @{ File = 'NemoChonk-224E-MXFP4-Q8_0-v2.gguf';   CpuMoe = 26 }
 }
 $selected = $variantMap[$Variant]
-if (!$PSBoundParameters.ContainsKey('CpuMoe')) { $CpuMoe = $selected.CpuMoe }
+if (!$PSBoundParameters.ContainsKey('CpuMoe')) {
+    $CpuMoe = $selected.CpuMoe
+    if ($Variant -eq '192E-v3' -and $Context -gt 2048) { $CpuMoe = 22 }
+}
 if ($Context -gt 2048 -and !$CacheTypeK -and !$CacheTypeV) {
     $CacheTypeK = 'q8_0'
     $CacheTypeV = 'q8_0'

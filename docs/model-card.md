@@ -18,6 +18,8 @@ Compressed GGUF derivatives of [OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored
 
 [Code, figures & benchmarks](https://github.com/saim-x/nemochonk-compression) · [Parent weights](https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/tree/ebe02149e9b716be26b00563031bbeed35c69ba2) · [SHA-256 checksums](https://github.com/saim-x/nemochonk-compression/blob/main/SHA256SUMS) · [Model license](https://github.com/saim-x/nemochonk-compression/blob/main/MODEL_LICENSE.md)
 
+![NemoChonk-Nano-95B Compression Scorecard](figures/card_2_downstream_recovery.png)
+
 ## Choose a File
 
 | Tier / Artifact | File | Size | ARC-250 | `Tools-8` / Unseen `Tools-24` | Recommended Hardware |
@@ -46,6 +48,8 @@ llama-server \
 
 ## Reference Consumer Testbed Telemetry (12 GB VRAM / 16 GB RAM Floor)
 
+![Consumer 12 GB GPU + 16 GB RAM Serving Telemetry](figures/card_4_rtx3060_memory_speed.png)
+
 Measured on Windows 11, Intel Core i5-10400, GeForce RTX 3060 12 GB, 16 GB DDR4 RAM (`-np 1 -fa on -lm none --fit off --cache-ram 0 --ctx-checkpoints 0`; zero post-load server file re-reads; GPUs with more VRAM or hosts with more RAM can reduce `--n-cpu-moe` for higher speed):
 
 - **`160E · Q3_K` (`--n-cpu-moe 16`, recommended):**
@@ -73,6 +77,8 @@ Measured on Windows 11, Intel Core i5-10400, GeForce RTX 3060 12 GB, 16 GB DDR4 
 | CRUXEval-50 @ 1024t (Reference CUDA) | — | **19/50 (38.0% / 65.5% non-trunc)** | **18/50 (36.0% / 62.1% non-trunc)** | — |
 
 ## Why 3-Bit `Q3_K` + CPU Offloading Instead of 2-Bit Full-VRAM?
+
+![Breaking the 2-Bit Collapse Cliff](figures/card_1_pareto_frontier.png)
 
 NemoChonk-Nano-95B stores `90.19B` routed expert weights across `28 × 512` experts (`>10.5 GiB` even at `1.0` bpw). Controlled ablations showed that 2-bit expert builds (`112E · Q2_0`, `224E · Q2_0`, `224E · IQ2_S`) collapse near random chance on science reasoning (`24%–44%` ARC-50) and fail structured tool calling (`0/8`). Quantizing dense layers to `Q4_K_M` (`+0.024` nats KLD for `2.1 GB` saved) and moving routed experts to **3-bit `Q3_K`** with selective CPU MoE offloading recovers `80.4%–84.8%` ARC-250 and `91.7%–100%` unseen-schema tool calling while sustaining `23–30 tok/s` on a consumer 12 GB GPU + 16 GB RAM host.
 

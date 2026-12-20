@@ -1,10 +1,9 @@
-# Windows x64. Requires Python 3.11+ with requests and huggingface_hub, and an NVIDIA driver.
-# GitHub CLI (gh) is only needed while the repository is private.
+# Windows x64. Requires Python 3.11+ with requests and huggingface_hub, and an NVIDIA CUDA 12.4+ driver.
 param(
     [Parameter(Mandatory)][string]$WorkDir,
     [int]$Port = 8080,
     [int]$Context = 2048,
-    [ValidateSet('160E-v3','192E-v3','224E-MXFP4')][string]$Variant = '160E-v3',
+    [ValidateSet('160E','192E','224E','160E-v3','192E-v3','224E-MXFP4')][string]$Variant = '160E',
     [ValidateRange(0,40)][int]$CpuMoe = 0,
     [ValidateRange(0,128)][int]$Threads = 0,
     [ValidateSet('','f16','q8_0','q4_0')][string]$CacheTypeK = '',
@@ -68,16 +67,18 @@ $devices = & $server --list-devices 2>&1
 $devices | Out-Host
 if ($LASTEXITCODE -or "$devices" -notmatch 'CUDA0:') { throw 'CUDA0 unavailable' }
 if ($RuntimeOnly) { return }
-if ($Upgrade) { $Variant = '192E-v3' }
+if ($Upgrade) { $Variant = '192E' }
+$aliases = @{ '160E-v3' = '160E'; '192E-v3' = '192E'; '224E-MXFP4' = '224E' }
+if ($aliases.ContainsKey($Variant)) { $Variant = $aliases[$Variant] }
 $variantMap = @{
-    '160E-v3'    = @{ File = 'NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf';  CpuMoe = 16 }
-    '192E-v3'    = @{ File = 'NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf';  CpuMoe = 20 }
-    '224E-MXFP4' = @{ File = 'NemoChonk-224E-MXFP4-Q8_0-v2.gguf';   CpuMoe = 26 }
+    '160E' = @{ File = 'NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf'; CpuMoe = 16 }
+    '192E' = @{ File = 'NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf'; CpuMoe = 20 }
+    '224E' = @{ File = 'NemoChonk-224E-MXFP4-Q8_0-v2.gguf';  CpuMoe = 26 }
 }
 $selected = $variantMap[$Variant]
 if (!$PSBoundParameters.ContainsKey('CpuMoe')) {
     $CpuMoe = $selected.CpuMoe
-    if ($Variant -eq '192E-v3' -and $Context -gt 2048) { $CpuMoe = 22 }
+    if ($Variant -eq '192E' -and $Context -gt 2048) { $CpuMoe = 22 }
 }
 if ($Context -gt 2048 -and !$CacheTypeK -and !$CacheTypeV) {
     $CacheTypeK = 'q8_0'
@@ -85,11 +86,11 @@ if ($Context -gt 2048 -and !$CacheTypeK -and !$CacheTypeV) {
 }
 $model = $selected.File
 $target = Join-Path $root "models/$model"
-if ($Variant -eq '192E-v3' -and !(Test-Path -LiteralPath $target)) {
+if ($Variant -eq '192E' -and !(Test-Path -LiteralPath $target)) {
     $source = Join-Path $root 'models/NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf'
     if (!(Test-Path -LiteralPath $source)) {
         & python "$PSScriptRoot/scripts/fetch.py" 'NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf' "$root/models" --manifest "$PSScriptRoot/SHA256SUMS"
-        if ($LASTEXITCODE) { throw 'Base 160E-v3 download failed' }
+        if ($LASTEXITCODE) { throw 'Base 160E download failed' }
     }
     & python "$PSScriptRoot/scripts/fetch.py" 'upgrades/160-to-192-v3.ncd' "$root/models/upgrades" --manifest "$PSScriptRoot/SHA256SUMS"
     if ($LASTEXITCODE) { throw 'Upgrade patch download failed' }

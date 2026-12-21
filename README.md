@@ -1,5 +1,7 @@
 # NemoChonk compression
 
+![NemoChonk compression](docs/figures/nemochonk-banner.gif)
+
 Run a pruned version of [NemoChonk Nano](https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/tree/ebe02149e9b716be26b00563031bbeed35c69ba2) locally with a 12 GB NVIDIA GPU and CPU offloading. The 95.19B-parameter text model has 512 routed experts per layer. This project selects a smaller set for each layer, quantizes the expert weights, and keeps ten experts active per token.
 
 **Start with 160E.** It stores 33.15B parameters in 15.33 GB. On the reference 12 GB desktop it generated 26.7–29.7 tokens/s in two short-prompt runs with the default settings. Both models put pressure on a 16 GB system. The 160E full suite left as little as 123 MiB of available host RAM.

@@ -11,7 +11,7 @@ Run a pruned version of [NemoChonk Nano](https://huggingface.co/OpenUncensored/N
 
 [Model weights](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF) · [Checksums](SHA256SUMS) · [Methods](docs/methods.md) · [Reproduce](docs/reproduce.md) · [Model Card](docs/model-card.md) · [Security](SECURITY.md) · [Citation](CITATION.cff) · [Benchmark summary](results/v3/summary_v3.json) · [Raw results](results)
 
-**Author:** **Muhammad Saim** ([`@saimcodes`](https://huggingface.co/saimcodes) · [`github.com/saim-x`](https://github.com/saim-x)), National University of Computer and Emerging Sciences (FAST NUCES) · [ORCID](https://orcid.org/0009-0002-0077-6012) · [X](https://x.com/saimcodes) · [Substack](https://substack.com/@saimcodes) · `k230708@nu.edu.pk`
+**Author:** **Muhammad Saim** ([`@saimcodes`](https://huggingface.co/saimcodes) · [`github.com/saim-x`](https://github.com/saim-x)), National University of Computer and Emerging Sciences (FAST NUCES) · [ORCID](https://orcid.org/0009-0002-0077-6012) · [X](https://x.com/saimcodes) · [LinkedIn](https://www.linkedin.com/in/contactsaim/) · `k230708@nu.edu.pk`
 
 ---
 

@@ -27,7 +27,7 @@ tags:
 
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--0077--6012-A6CE39.svg)](https://orcid.org/0009-0002-0077-6012) [![Code: GitHub](https://img.shields.io/badge/Code-saim--x%2Fnemochonk--compression-24292e.svg)](https://github.com/saim-x/nemochonk-compression) [![Code License: Apache-2.0](https://img.shields.io/badge/Code_License-Apache_2.0-blue.svg)](https://github.com/saim-x/nemochonk-compression/blob/main/LICENSE)
 
-**Author:** **Muhammad Saim** ([`@saimcodes`](https://huggingface.co/saimcodes) · [`github.com/saim-x`](https://github.com/saim-x)), National University of Computer and Emerging Sciences (FAST NUCES) · ORCID [`0009-0002-0077-6012`](https://orcid.org/0009-0002-0077-6012) · [X (`@saimcodes`)](https://x.com/saimcodes) · [Substack](https://substack.com/@saimcodes) · `k230708@nu.edu.pk`
+**Author:** **Muhammad Saim** ([`@saimcodes`](https://huggingface.co/saimcodes) · [`github.com/saim-x`](https://github.com/saim-x)), National University of Computer and Emerging Sciences (FAST NUCES) · ORCID [`0009-0002-0077-6012`](https://orcid.org/0009-0002-0077-6012) · [X (`@saimcodes`)](https://x.com/saimcodes) · [LinkedIn](https://www.linkedin.com/in/contactsaim/) · `k230708@nu.edu.pk`
 
 These models derive from [OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored](https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/tree/ebe02149e9b716be26b00563031bbeed35c69ba2). The parent has 95.19B text parameters and 512 routed experts per layer. Muhammad Saim selected smaller expert sets using calibration data and quantized the routed weights for CPU and GPU inference.
 

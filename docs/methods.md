@@ -104,6 +104,14 @@ Because `160E · Q3_K` and `192E · Q3_K` share the same dense tensors and all 1
 
 ## 4. Evaluation Protocols and Explicit Limitations
 
+### Separating the original results from follow-up tests
+
+The [additional evaluations](reproduce.md#additional-evaluations) use distinct protocols. For the follow-up ARC sample, [arc_eval.py](../scripts/arc_eval.py) removes the first 250 eligible A–D test items. It orders the remainder by the SHA-256 of `nemochonk/arc-followup/` followed by the item ID and selects the first 250. The frozen ordered ID digest is `b3302ee40496d48fbf01b2e1e6cc81f8bfec575ec66638575d45b03dfac4c085` with one LF between IDs and no terminal LF. No ID or case-folded, whitespace-normalized question matches the original sample or the 1,119 ARC training rows. This check cannot detect paraphrases or pretraining overlap.
+
+[context_probe.py](../scripts/context_probe.py) tests exact retrieval with 95% of the token budget occupied. Its output is separate from the original short-prompt timing results. No follow-up ARC or retrieval scores are included in the reported benchmarks.
+
+### Original runs
+
 We examined these small samples repeatedly during model selection. A new, untouched sample would be needed to estimate generalization. The [summary](../results/v3/summary_v3.json) reports paired changes on matched CPU items. Across ARC, MMLU and HellaSwag respectively, 192E corrected 18, 9 and 26 answers that 160E missed and lost 7, 9 and 11 previously correct answers. An equal overall MMLU score hides 18 changes in correctness.
 
 - **Greedy Single-Token `A–D` Grammar Slices (`ARC`, `MMLU-114`, `HellaSwag-200`):**

@@ -25,6 +25,21 @@ For an independent check of the answer keys, run `python scripts/check_predictio
 
 Use `python scripts/release_summary.py --write` only to refresh the summary after reviewing changes to the underlying records. To render the four cards, install `python -m pip install '.[figures]'`, run `python -m playwright install chromium` and then `python scripts/make_figures.py`. Font availability and browser versions can affect rendering.
 
+## Check available memory
+
+Run [headroom.py](../scripts/headroom.py) before downloading a model. It uses `psutil` for host memory and `nvidia-smi` for single-GPU memory. It needs no credentials or model files.
+
+```bash
+python scripts/headroom.py 160E
+python scripts/headroom.py 160E --cpu-moe 18
+python scripts/headroom.py 192E --context 8192
+python scripts/headroom.py 224E
+```
+
+The script counts routed layers below the offload cutoff and splits the recorded model buffers between host and device. It adds 1,792 MiB of host allowance with a minimum total of 4,608 MiB, 1,024 MiB of GPU allowance and an f16 estimate for KV capacity above 2,048 tokens. These are planning estimates for one server. Other processes, runtime builds and system memory limits can change the outcome. Increasing the offload cutoff trades VRAM for host RAM.
+
+The standalone check exits with 0 when both estimates fit, 1 for a measured shortfall and 2 for incomplete telemetry or invalid arguments. With multiple visible GPUs or remapped device numbers it leaves VRAM unknown. The launchers show the same figures as an advisory and continue with the requested settings. The Windows benchmark harness waits for available memory by default when using direct CUDA loading.
+
 ## Install the models on Linux
 
 Continue in the same shell. Install CMake, Ninja, a C++ compiler, and the CUDA toolkit for GPU serving. Build the server from the [pinned source](../configs/source.json). The Linux launcher verifies the model file. Supply your own trusted server binary.
@@ -161,4 +176,32 @@ python scripts/evaluate.py $server $m192 "$out\192-8192.json" --cpu-moe 22 --con
 
 These context checks time 170 input tokens and 32 generated tokens after warm-up. They do not measure a filled prompt, retrieval accuracy, or sustained throughput under a long conversation.
 
-To rebuild the Windows runtime in an x64 Visual Studio Developer PowerShell with CMake and Ninja, run `./scripts/build_windows.ps1 -WorkDir .\nc-build`, then `python scripts/package_runtime.py ./nc-build nemochonk-win-x64-avx2.zip`. The launcher pins the distributed binary hashes. A local compiler can produce different binaries.
+## Additional evaluations
+
+These checks have no published NemoChonk scores. Keep their files separate from the original benchmarks. The PowerShell examples reuse the paths in the Windows section.
+
+### Frozen ARC follow-up
+
+Run `python scripts/arc_eval.py` to verify the pinned train and test splits without a GPU. For offline verification use `--data-dir` with `arc.parquet` and `arc-train.parquet`. The follow-up excludes the original 250 items and takes 250 new ones in a fixed hash order. Run each model with the same backend and worker count.
+
+```powershell
+python scripts/evaluate.py $server $m160 "$out\160-arc-followup.json" --cpu-moe 16 --arc 250 --arc-followup
+python scripts/evaluate.py $server $m192 "$out\192-arc-followup.json" --cpu-moe 20 --arc 250 --arc-followup
+```
+
+For an interrupted standalone ARC run, repeat the command with `--resume-arc`. The checkpoint records a fingerprint of the local model and server file metadata, flags and protocol. The randomly assigned port can change. Older checkpoints without that information require a fresh run. Verify the model separately against the release manifest.
+
+### Retrieval with 95% of the context filled
+
+```powershell
+foreach ($ctx in 4096,8192,16384) {
+    python scripts/evaluate.py $server $m160 "$out\160-retrieval-$ctx.json" --cpu-moe 16 --context $ctx --cache-type-k q8_0 --cache-type-v q8_0 --context-probe
+}
+python scripts/evaluate.py $server $m192 "$out\192-retrieval-8192.json" --cpu-moe 22 --context 8192 --cache-type-k q8_0 --cache-type-v q8_0 --context-probe
+```
+
+Each run sends three different tokenized shipping registers. The requested record starts near 10%, 50% or 90% of the input. The server must process the full prompt without cache reuse or truncation. A correct answer contains the exact six-digit code and ends at a newline or end-of-sequence within 16 tokens. The JSON includes input digests, actual record offsets, counts, server timings, elapsed time and responses. These are single-request diagnostics. Three lookups do not establish sustained chat performance.
+
+## Rebuild the Windows runtime
+
+In an x64 Visual Studio Developer PowerShell with CMake and Ninja, run `./scripts/build_windows.ps1 -WorkDir .\nc-build`, then `python scripts/package_runtime.py ./nc-build nemochonk-win-x64-avx2.zip`. The launcher pins the distributed binary hashes. A local compiler can produce different binaries.

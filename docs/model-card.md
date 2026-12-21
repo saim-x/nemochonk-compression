@@ -26,7 +26,7 @@ These models derive from [OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored](http
 
 ## Prepared Artifacts
 
-> **Private staging access:** While the companion GitHub and Hugging Face repositories remain private, run both `gh auth login` and `hf auth login` before cloning or downloading artifacts.
+For restricted downloads, sign in with `gh auth login` and `hf auth login` using accounts with read access.
 
 | Tier / Artifact | File | Stored Params | Size | ARC-250 | Mock `Tools-8` / Unseen `Tools-24` | Hardware & Memory Notes |
 |---|---|---:|---:|---:|---:|---|
@@ -39,6 +39,8 @@ These models derive from [OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored](http
 | Calibration Matrix | `calibration/imatrix_224_v3.gguf` | — | 0.25 GB | — | — | Multi-domain importance matrix used for Stage-2 pruning and quantization |
 
 ## Quickstart (`llama.cpp` commit `c6a808e3`)
+
+Before downloading any weights, run `python scripts/headroom.py 160E` from the companion GitHub checkout. The [memory check](https://github.com/saim-x/nemochonk-compression/blob/main/docs/reproduce.md#check-available-memory) uses `psutil` and `nvidia-smi` to compare available RAM and VRAM with the estimated requirements. Both launchers give an advisory at startup.
 
 Use the [Windows quickstart](https://github.com/saim-x/nemochonk-compression#quickstart-consumer-12-gb-gpu) or the [Linux installation and patch guide](https://github.com/saim-x/nemochonk-compression/blob/main/docs/reproduce.md#install-the-models-on-linux). Both launchers verify the model. To launch manually, verify the model against [SHA256SUMS](https://github.com/saim-x/nemochonk-compression/blob/main/SHA256SUMS) and use a trusted CUDA build from [the pinned llama.cpp revision](https://github.com/ggml-org/llama.cpp/commit/c6a808e3c4b9dfd7f1691a891137490d6046c223).
 
@@ -88,6 +90,8 @@ Measured on Windows 11, Intel Core i5-10400, GeForce RTX 3060 12 GB, 16 GB DDR4 
 | CRUXEval-50 @ 1024t cap (Reference CUDA) | — | **19/50 (38.0% / 65.5% non-trunc)** | **18/50 (36.0% / 62.1% non-trunc)** | — |
 
 ## Limits of the evidence
+
+The repository includes a [separate ARC sample and a retrieval test with 95% of the context filled](https://github.com/saim-x/nemochonk-compression/blob/main/docs/reproduce.md#additional-evaluations). Neither contributes to the scores or timings above.
 
 ARC, MMLU and HellaSwag used fixed samples and a grammar that forces a single A–D response. We inspected these samples during development. The unpruned reference was tested on ARC-50 and a short perplexity screen. These results cannot establish an overall percentage of model quality retained.
 

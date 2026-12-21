@@ -28,7 +28,9 @@ The optional vision projector and draft head have only passed small CPU compatib
 
 ## Quickstart (Consumer 12 GB+ GPU)
 
-Private downloads require access to both GitHub and Hugging Face. Use an account with read access to each. Stop the server before starting a different configuration.
+While access is restricted, sign in to GitHub and Hugging Face with an account that can read each repository. Stop the server before starting a different configuration.
+
+**Check available memory before downloading.** From the project directory, run `python scripts/headroom.py 160E` or `python scripts/headroom.py 192E --context 8192`. This requires Python, `psutil` and NVIDIA's `nvidia-smi`, without any weights. Both launchers also print an estimate before loading a supported model. A low-memory warning is advisory. Close other applications and recheck before running a long workload. See [how the estimate works](docs/reproduce.md#check-available-memory).
 
 ### Windows x64
 
@@ -38,7 +40,8 @@ Requires Windows x64, Git, GitHub CLI for private access, PowerShell 7, Python 3
 gh auth login
 gh repo clone saim-x/nemochonk-compression
 Set-Location nemochonk-compression
-python -m pip install requests huggingface-hub
+python -m pip install requests huggingface-hub psutil
+python scripts/headroom.py 160E
 hf auth login
 
 # Recommended 12 GB+ GPU tier (15.33 GB, --n-cpu-moe 16)
@@ -56,7 +59,8 @@ hf auth login
 Follow the [Linux setup guide](docs/reproduce.md#install-the-models-on-linux) to build the pinned CUDA server and set `LLAMA_SERVER`. With that server installed, run these commands from the project root. The same guide covers the [192E upgrade](docs/reproduce.md#install-the-models-on-linux).
 
 ```bash
-python -m pip install requests huggingface-hub
+python -m pip install requests huggingface-hub psutil
+python scripts/headroom.py 160E --context 8192
 hf auth login
 python scripts/fetch.py NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf ./models --manifest SHA256SUMS
 CONTEXT=8192 bash scripts/serve_12gb.sh ./models/NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf
@@ -172,7 +176,8 @@ The upstream `NemoChonk-Nano-95B` text architecture stores **90.19 billion route
 
 1. Pinned source checkpoint and `llama.cpp` revision (`c6a808e3c4b9dfd7f1691a891137490d6046c223`): [configs/source.json](configs/source.json).
 2. Rebuild instructions from `224E · MXFP4 + imatrix_224_v3.gguf` or the pinned source shards: [docs/reproduce.md](docs/reproduce.md).
-3. Run the automated unit and repository-integrity test suite (`python -m unittest discover -s tests -v`) and regenerate all 4 figures (`python scripts/make_figures.py`).
+3. [Audit the saved results](docs/reproduce.md#audit-the-results-without-a-gpu), run the tests and regenerate the four figures.
+4. [Run the separate ARC and near-full context checks](docs/reproduce.md#additional-evaluations). The tables above contain only the original runs.
 
 - **Code license:** [Apache 2.0](LICENSE) for all compression scripts, launchers, and evaluation tooling.
 - **Model license:** [Mistral 5 Ecosystem Open-Weight License](MODEL_LICENSE.md) for all model weights and derivatives. **Attribution notice 2026 - Mistral.**

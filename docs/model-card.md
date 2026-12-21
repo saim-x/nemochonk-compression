@@ -118,7 +118,7 @@ The upstream `95.19B` text architecture stores `90.19B` routed expert weights ac
 
 ## Related MoE Compression Releases
 
-- **[`saimcodes/Inkling-2-Mini-LA-REAP-64E-GGUF`](https://huggingface.co/saimcodes/Inkling-2-Mini-LA-REAP-64E-GGUF)** — Loop-Aware Compression (`LA-REAP` & `LA-Quant`) for Inkling 2 Mini on 12 GB GPUs ([Code](https://github.com/saim-x/inkling-prune) · [Zenodo DOI: `10.5281/zenodo.25058774`](https://doi.org/10.5281/zenodo.25058774)).
+- **[`saimcodes/Inkling-2-Mini-LA-Quant-GGUF`](https://huggingface.co/saimcodes/Inkling-2-Mini-LA-Quant-GGUF)** — Loop-Aware Quantization (`LA-Quant`) for Inkling 2 Mini on 12 GB GPUs ([Code](https://github.com/saim-x/inkling-prune) · [Zenodo DOI: `10.5281/zenodo.25058774`](https://doi.org/10.5281/zenodo.25058774)).
 - **[`saimcodes/Qwen4-35B-A3B-S8-Turbo-GGUF`](https://huggingface.co/saimcodes/Qwen4-35B-A3B-S8-Turbo-GGUF)** — Running Alibaba's 56.4B Qwen4-35B-A3B MoE offline on a stock 2017 Samsung Galaxy S8 ([Code](https://github.com/saim-x/qwen4-35b-a3b-s8) · [Write-Up](https://saim-x.github.io/qwen4-35b-a3b-s8/blog/)).
 
 ## Citation

@@ -185,7 +185,7 @@ The upstream `NemoChonk-Nano-95B` text architecture stores **90.19 billion route
 
 ### Related MoE Compression Research
 
-- **[`inkling-prune`](https://github.com/saim-x/inkling-prune)** — Loop-Aware Compression (`LA-REAP` & `LA-Quant`) for Inkling 2 Mini on 12 GB GPUs ([Zenodo DOI: `10.5281/zenodo.25058774`](https://doi.org/10.5281/zenodo.25058774) · [HF GGUFs](https://huggingface.co/saimcodes/Inkling-2-Mini-LA-REAP-64E-GGUF)).
+- **[`inkling-prune`](https://github.com/saim-x/inkling-prune)** — Loop-Aware Compression (`LA-Quant` & `LA-REAP`) for Inkling 2 Mini on 12 GB GPUs ([Zenodo DOI: `10.5281/zenodo.25058774`](https://doi.org/10.5281/zenodo.25058774) · [HF `LA-Quant` GGUF](https://huggingface.co/saimcodes/Inkling-2-Mini-LA-Quant-GGUF)).
 - **[`qwen4-35b-a3b-s8`](https://github.com/saim-x/qwen4-35b-a3b-s8)** — Running Alibaba's 56.4B Qwen4-35B-A3B MoE offline on a stock 2017 Samsung Galaxy S8 ([Write-Up](https://saim-x.github.io/qwen4-35b-a3b-s8/blog/) · [HF GGUFs](https://huggingface.co/saimcodes/Qwen4-35B-A3B-S8-Turbo-GGUF)).
 
 ### Citation

@@ -2,9 +2,11 @@
 
 import argparse
 import base64
+import hashlib
 import json
 import platform
 import re
+import shutil
 import socket
 import struct
 import subprocess
@@ -90,6 +92,26 @@ def gpu():
     return {"name": name, "used_mib": int(used), "total_mib": int(total), "driver": driver}
 
 
+def checkpoint_identity(model, server, flags, followup):
+    """Detect accidental reuse across local builds or evaluation settings."""
+    from arc_eval import DIGEST, FOLLOWUP_PROTOCOL, PROTOCOL
+
+    def file_key(path):
+        stat = path.stat()
+        return str(path.resolve()), stat.st_size, stat.st_mtime_ns, stat.st_ino
+
+    stable = flags.copy()
+    stable[stable.index("--port") + 1] = "<ephemeral>"
+    signature = [
+        file_key(model),
+        file_key(Path(shutil.which(str(server)) or server)),
+        stable,
+        DIGEST,
+        FOLLOWUP_PROTOCOL if followup else PROTOCOL,
+    ]
+    return hashlib.sha256(json.dumps(signature).encode()).hexdigest()
+
+
 def run(args):
     if (
         not args.suite
@@ -103,10 +125,21 @@ def run(args):
         raise ValueError("--crux-max-tokens requires --crux and a positive cap")
     if args.repeats < 0 or args.max_tokens < 1:
         raise ValueError("Expected non-negative repeats and a positive token limit")
-    if not args.cpu and platform.system() == "Windows" and args.load_mode in (None, "none"):
-        from headroom import wait_for_memory
-
-        wait_for_memory(args.model, args.cpu_moe, gpu, args.wait_memory)
+    if args.arc_followup and args.arc != 250:
+        raise ValueError("--arc-followup requires --arc 250")
+    if args.context_probe and (
+        args.context < 2048
+        or args.suite
+        or args.arc
+        or args.breadth
+        or args.crux
+        or args.tools
+        or args.tools_unseen
+        or args.mmproj
+        or args.draft
+        or args.arc_workers != 1
+    ):
+        raise ValueError("--context-probe requires a standalone text run with --context >= 2048")
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -159,6 +192,17 @@ def run(args):
             "--spec-draft-n-max",
             "2",
         ]
+    if args.arc and not args.suite:
+        from arc_eval import read_checkpoint
+
+        checkpoint = args.output.with_suffix(".partial")
+        identity = checkpoint_identity(args.model, args.server, flags, args.arc_followup)
+        if args.resume_arc:
+            read_checkpoint(checkpoint, identity)
+    if not args.cpu and platform.system() == "Windows" and args.load_mode in (None, "none"):
+        from headroom import wait_for_memory
+
+        wait_for_memory(args.model, args.cpu_moe, gpu, args.wait_memory, args.context)
     report = {
         "model": args.model.name,
         "size_bytes": args.model.stat().st_size,
@@ -218,9 +262,12 @@ def run(args):
             # Stateless, seeded local inference. Retry only a broken transport.
             for attempt in range(4):
                 try:
-                    r = requests.post(
-                        url + endpoint, json=payload, timeout=600 if args.arc else 300
+                    timeout = (
+                        max(600, args.context // 4)
+                        if args.context_probe
+                        else (600 if args.arc else 300)
                     )
+                    r = requests.post(url + endpoint, json=payload, timeout=timeout)
                     r.raise_for_status()
                     return r.json()
                 except requests.ConnectionError:
@@ -244,6 +291,13 @@ def run(args):
             report["load_s"] = time.monotonic() - start
             report["io_snapshots"] = {"ready": counters()}
             print("Ready", round(report["load_s"], 2), flush=True)
+            if args.context_probe:
+                from context_probe import run_probe
+
+                report.pop("max_tokens")
+                report["context_probe"] = run_probe(post, args.context)
+                report["complete"] = True
+                return
             if args.breadth:
                 from breadth import evaluate_breadth
 
@@ -269,9 +323,15 @@ def run(args):
             if args.arc and not args.suite:
                 from arc_eval import run_arc
 
-                checkpoint = args.output.with_suffix(".partial")
                 report["arc"] = run_arc(
-                    post, args.arc, args.arc_file, args.arc_workers, checkpoint, args.resume_arc
+                    post,
+                    args.arc,
+                    args.arc_file,
+                    args.arc_workers,
+                    checkpoint,
+                    args.resume_arc,
+                    followup=args.arc_followup,
+                    identity=identity,
                 )
                 report["complete"] = True
                 return
@@ -333,7 +393,9 @@ def run(args):
 
                 save_progress()
                 if args.arc:
-                    report["arc"] = run_arc(post, args.arc, args.arc_file, args.arc_workers)
+                    report["arc"] = run_arc(
+                        post, args.arc, args.arc_file, args.arc_workers, followup=args.arc_followup
+                    )
                     report["io_snapshots"]["arc"] = counters()
                     save_progress()
                 if args.tools:
@@ -376,6 +438,11 @@ if __name__ == "__main__":
     p.add_argument("--cpu", action="store_true")
     p.add_argument("--arc", type=int, default=0)
     p.add_argument(
+        "--arc-followup",
+        action="store_true",
+        help="With --arc 250, use the frozen follow-up sample",
+    )
+    p.add_argument(
         "--resume-arc", action="store_true", help="Use only with the same model and ARC protocol"
     )
     p.add_argument("--arc-workers", type=int, choices=range(1, 9), default=1)
@@ -409,6 +476,11 @@ if __name__ == "__main__":
     )
     p.add_argument("--threads", type=int, default=6)
     p.add_argument("--context", type=int, default=2048)
+    p.add_argument(
+        "--context-probe",
+        action="store_true",
+        help="Test retrieval with 95%% of the context filled",
+    )
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--max-tokens", type=int, default=96)
     run(p.parse_args())

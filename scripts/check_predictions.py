@@ -14,7 +14,11 @@ from release_summary import RESULTS, grade, require
 
 
 def load_answers(folder):
-    answers = {"arc": list(arc_eval.cases(250, folder / "arc.parquet" if folder else None))}
+    arc_rows = arc_eval.load_rows(folder / "arc.parquet" if folder else None)
+    answers = {
+        "arc": list(arc_eval.sample_cases(arc_rows, 250)),
+        "arc_followup": list(arc_eval.sample_cases(arc_rows, 250, followup=True)),
+    }
     for name in breadth.SOURCES:
         answers[name] = list(breadth.samples(name, breadth.load(name, folder)))
     if folder:
@@ -29,6 +33,8 @@ def load_answers(folder):
 
 
 def replay(answers):
+    answers = answers.copy()
+    followup = answers.pop("arc_followup")
     totals = Counter()
     for file in sorted(RESULTS.rglob("*.json")):
         run = json.loads(file.read_text(encoding="utf8"))
@@ -40,6 +46,20 @@ def replay(answers):
             if task not in group:
                 continue
             data = group[task]
+            label = task
+            if task == "arc":
+                require(
+                    data["revision"] == arc_eval.REVISION and data["split"] == "ARC-Challenge/test",
+                    file,
+                )
+                if data["protocol"] == arc_eval.FOLLOWUP_PROTOCOL:
+                    require(
+                        data["n"] == 250 and data["ordered_ids_sha256"] == arc_eval.FOLLOWUP_IDS,
+                        file,
+                    )
+                    label, truth = "arc_followup", followup
+                else:
+                    require(data["protocol"] == arc_eval.PROTOCOL, file)
             grade(group, task, len(data["rows"]))
             for row, (key, _, answer) in zip(data["rows"], truth[: data["n"]], strict=True):
                 require(row["id"] == key, (file, task, key))
@@ -50,7 +70,7 @@ def replay(answers):
                     require(row["pass"] is passed, (file, task, key))
                 else:
                     require(row["expected"] == answer, (file, task, key))
-            totals[task] += data["n"]
+            totals[label] += data["n"]
         for task, n in (("tools", 8), ("tools_unseen", 24)):
             if task in run:
                 grade(run, task, n)

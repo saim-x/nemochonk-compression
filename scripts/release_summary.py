@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from statistics import median
 
+from arc_eval import PROTOCOL, REVISION
 from capabilities import CASES, UNSEEN_CASES, matches_call
 from compare import read_metrics
 from evaluate import CASES as SHORT
@@ -107,6 +108,7 @@ def build():
             "size_bytes"
         ]
         a = run("extended224hi" if high else f"arc250_{n}_q3k_v3")
+        require(a["arc"]["protocol"] == PROTOCOL and a["arc"]["revision"] == REVISION, model)
         b = run("breadth224hi" if high else f"breadth_{n}_q3k_v3")["breadth"]
         arc[n], breadth[n] = a["arc"], b
         v = variants[tier] = {

@@ -13,11 +13,10 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 import requests
+from arc_eval import TRAIN_DIGEST as ARC_TRAIN
 from arc_eval import URL, cases
 from calibration import corpus
 from heldout import DIGESTS
-
-ARC_TRAIN = "e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb"
 
 EXTRA_TRACES = [
     (

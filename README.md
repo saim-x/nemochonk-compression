@@ -152,10 +152,10 @@ The upstream `NemoChonk-Nano-95B` text architecture stores **90.19 billion route
 | Model / Ablation | Experts / Precision | Stored Params | File Size | Perplexity ↓ | KLD vs 224E ↓ | Matched ARC-50 ↑ | Short-8 ↑ | Tools-8 ↑ | Role |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | 95.19B Text Reference | `512E` MXFP4 + Q8_0 | 95.19B | 53.38 GB | 5.58 | — | **46/50 (92%)** *(CPU)* | — | — | Converted text reference |
-| **`224E · MXFP4`** | `224E` MXFP4 + Q8_0 | **44.43B** | **26.33 GB** | **7.08–7.09** | 0.000 | **44/50 (88%)** *(T4)* | **7/8** *(T4)* | **8/8** *(T4)* | **Prepared Ceiling** |
+| **`224E · MXFP4`** | `224E` MXFP4 + Q8_0 | **44.43B** | **26.33 GB** | **7.08–7.09** | 0.000 | **44/50 (88%)** *(T4)* | **7/8** *(T4)* | **8/8** *(T4)* | **Prepared Comparison** |
 | `224E · Q3_K` | `224E` Q3_K + Q4_K_M | 44.43B | 20.19 GB | 8.46 | 0.120 | 42/50 (84%) *(CPU)* | 7/8 *(CPU)* | 8/8 *(CPU)* | Ablation control |
 | `160E · MXFP4` | `160E` MXFP4 + Q4_K_M | 33.15B | 18.19 GB | 9.00 | 0.198 | 45/50 *(v3 log)* / 44/50 *(hybrid)* | 5/8 *(CPU)* | 8/8 *(CPU)* | Optional patch (`hi-to-160mx.ncd`) |
-| **`192E · Q3_K`** | `192E` Q3_K + Q4_K_M | **38.79B** | **17.76 GB** | **9.53** | **0.213** | **43/50** *(prefix CPU & CUDA)* / **44/50** *(ded. CPU)* | 6/8 *(CPU)* / **7/8** *(CUDA)* | **8/8** | **Prepared High-Acc (`160-to-192-v3.ncd`)** |
+| **`192E · Q3_K`** | `192E` Q3_K + Q4_K_M | **38.79B** | **17.76 GB** | **9.53** | **0.213** | **43/50** *(prefix CPU & CUDA)* / **44/50** *(ded. CPU)* | 6/8 *(CPU)* / **7/8** *(CUDA)* | **8/8** | **Prepared Larger Q3_K (`160-to-192-v3.ncd`)** |
 | `160E · Boundary MXFP4` | `160E` Boundary MXFP4 + Q3_K | 33.15B | 16.14 GB | 10.26 | 0.268 | 41/50 (82%) *(CPU)* | 7/8 *(CPU)* | 8/8 *(CPU)* | Layer-aware ablation |
 | `160E · Asym Down` | `160E` down=MXFP4, up=Q3_K | 33.15B | 16.76 GB | 10.30 | 0.283 | 41/50 (82%) *(CPU)* | 7/8 *(CPU)* | 8/8 *(CPU)* | Ablation control |
 | **`160E · Q3_K`** | `160E` Q3_K + Q4_K_M | **33.15B** | **15.33 GB** | **10.83** | **0.304** | **42/50 (84%)** *(prefix CPU & CUDA)* | **7/8** *(CUDA `cpu16`)* | **8/8** | **Prepared Recommended** |

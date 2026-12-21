@@ -12,6 +12,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 
 def tracked_files() -> set[Path]:
+    if not (ROOT / ".git").exists():
+        # A source archive has no Git index. Check its own files, even inside another checkout.
+        return {p.resolve() for p in ROOT.rglob("*") if p.is_file()}
     out = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True)
     return {(ROOT / line.strip()).resolve() for line in out.splitlines() if line.strip()}
 

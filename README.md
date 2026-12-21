@@ -7,8 +7,11 @@ Run a pruned version of [NemoChonk Nano](https://huggingface.co/OpenUncensored/N
 [![License: Apache-2.0](https://img.shields.io/badge/Code_License-Apache_2.0-blue.svg)](LICENSE)
 [![Model License](https://img.shields.io/badge/Model_License-Mistral_5_Ecosystem-10b981.svg)](MODEL_LICENSE.md)
 [![HF GGUF Suite](https://img.shields.io/badge/HF_Weights-saimcodes%2FNemoChonk--GGUF-f59e0b.svg)](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--0077--6012-A6CE39.svg)](https://orcid.org/0009-0002-0077-6012)
 
 [Model weights](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF) · [Checksums](SHA256SUMS) · [Methods](docs/methods.md) · [Reproduce](docs/reproduce.md) · [Model Card](docs/model-card.md) · [Security](SECURITY.md) · [Citation](CITATION.cff) · [Benchmark summary](results/v3/summary_v3.json) · [Raw results](results)
+
+**Author:** **Muhammad Saim** ([`@saimcodes`](https://huggingface.co/saimcodes) · [`github.com/saim-x`](https://github.com/saim-x)), National University of Computer and Emerging Sciences (FAST NUCES) · [ORCID](https://orcid.org/0009-0002-0077-6012) · [X](https://x.com/saimcodes) · [Substack](https://substack.com/@saimcodes) · `k230708@nu.edu.pk`
 
 ---
 
@@ -28,21 +31,19 @@ The optional vision projector and draft head have only passed small CPU compatib
 
 ## Quickstart (Consumer 12 GB+ GPU)
 
-While access is restricted, sign in to GitHub and Hugging Face with an account that can read each repository. Stop the server before starting a different configuration.
+Stop the server before starting a different configuration. *(No login is required for public downloads; if accessing a private mirror, sign in first with `gh auth login` and `hf auth login`.)*
 
 **Check available memory before downloading.** From the project directory, run `python scripts/headroom.py 160E` or `python scripts/headroom.py 192E --context 8192`. This requires Python, `psutil` and NVIDIA's `nvidia-smi`, without any weights. Both launchers also print an estimate before loading a supported model. A low-memory warning is advisory. Close other applications and recheck before running a long workload. See [how the estimate works](docs/reproduce.md#check-available-memory).
 
 ### Windows x64
 
-Requires Windows x64, Git, GitHub CLI for private access, PowerShell 7, Python 3.11+, an AVX2 CPU, and an NVIDIA driver compatible with CUDA 12.4+. Disk space needed: **~18 GB free** for `160E`, or **~38 GB free** during `192E` delta reconstruction (`15.33 GB` base + `2.51 GB` patch + `17.76 GB` reconstructed file + working margin).
+Requires Windows x64, Git, PowerShell 7, Python 3.11+, an AVX2 CPU, and an NVIDIA driver compatible with CUDA 12.4+. Disk space needed: **~18 GB free** for `160E`, or **~38 GB free** during `192E` delta reconstruction (`15.33 GB` base + `2.51 GB` patch + `17.76 GB` reconstructed file + working margin).
 
 ```powershell
-gh auth login
-gh repo clone saim-x/nemochonk-compression
+git clone https://github.com/saim-x/nemochonk-compression.git
 Set-Location nemochonk-compression
 python -m pip install requests huggingface-hub psutil
 python scripts/headroom.py 160E
-hf auth login
 
 # Recommended 12 GB+ GPU tier (15.33 GB, --n-cpu-moe 16)
 ./start.ps1 -WorkDir .\nemochonk -Variant 160E
@@ -61,7 +62,6 @@ Follow the [Linux setup guide](docs/reproduce.md#install-the-models-on-linux) to
 ```bash
 python -m pip install requests huggingface-hub psutil
 python scripts/headroom.py 160E --context 8192
-hf auth login
 python scripts/fetch.py NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf ./models --manifest SHA256SUMS
 CONTEXT=8192 bash scripts/serve_12gb.sh ./models/NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf
 ```
@@ -179,6 +179,24 @@ The upstream `NemoChonk-Nano-95B` text architecture stores **90.19 billion route
 3. [Audit the saved results](docs/reproduce.md#audit-the-results-without-a-gpu), run the tests and regenerate the four figures.
 4. [Run the separate ARC and near-full context checks](docs/reproduce.md#additional-evaluations). The tables above contain only the original runs.
 
-- **Code license:** [Apache 2.0](LICENSE) for all compression scripts, launchers, and evaluation tooling.
+- **Code license:** [Apache 2.0](LICENSE) for all compression scripts, launchers, and evaluation tooling — Copyright 2026 **Muhammad Saim** (`@saimcodes`).
 - **Model license:** [Mistral 5 Ecosystem Open-Weight License](MODEL_LICENSE.md) for all model weights and derivatives. **Attribution notice 2026 - Mistral.**
 - **Security & Citation:** See [SECURITY.md](SECURITY.md) and [CITATION.cff](CITATION.cff). Derived weights inherit upstream refusal-behavior edits from `OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored`; keep endpoints bound locally and review generated code or tool calls before execution.
+
+### Related MoE Compression Research
+
+- **[`inkling-prune`](https://github.com/saim-x/inkling-prune)** — Loop-Aware Compression (`LA-REAP` & `LA-Quant`) for Inkling 2 Mini on 12 GB GPUs ([Zenodo DOI: `10.5281/zenodo.25058774`](https://doi.org/10.5281/zenodo.25058774) · [HF GGUFs](https://huggingface.co/saimcodes/Inkling-2-Mini-LA-REAP-64E-GGUF)).
+- **[`qwen4-35b-a3b-s8`](https://github.com/saim-x/qwen4-35b-a3b-s8)** — Running Alibaba's 56.4B Qwen4-35B-A3B MoE offline on a stock 2017 Samsung Galaxy S8 ([Write-Up](https://saim-x.github.io/qwen4-35b-a3b-s8/blog/) · [HF GGUFs](https://huggingface.co/saimcodes/Qwen4-35B-A3B-S8-Turbo-GGUF)).
+
+### Citation
+
+```bibtex
+@software{saim2026nemochonk,
+  title   = {nemochonk-compression: Expert Pruning and 3-Bit Compression for NemoChonk-Nano-95B on Consumer GPUs},
+  author  = {Saim, Muhammad},
+  year    = {2026},
+  month   = dec,
+  url     = {https://github.com/saim-x/nemochonk-compression},
+  note    = {National University of Computer and Emerging Sciences (FAST NUCES). ORCID: 0009-0002-0077-6012. Models: https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF}
+}
+```

@@ -68,14 +68,14 @@ html, body {
 h1 {
   font-family: 'Instrument Sans', 'DM Sans', sans-serif;
   font-weight: 700;
-  font-size: 40px;
+  font-size: 38.5px;
   line-height: 1.09;
   letter-spacing: -0.032em;
   color: #111315;
   margin-bottom: 8px;
 }
 .subtitle {
-  font-size: 18px;
+  font-size: 17.5px;
   line-height: 1.38;
   color: #595e66;
   font-weight: 400;
@@ -118,7 +118,7 @@ h1 {
   gap: 24px;
 }
 .ftr-note {
-  font-size: 13.4px;
+  font-size: 13.2px;
   line-height: 1.45;
   color: #6b7078;
   max-width: 970px;
@@ -240,19 +240,85 @@ def wrap_page(width: int, body_html: str, extra_css: str = "") -> str:
 
 
 def build_card_1_pareto() -> tuple[int, str]:
-    """Card 1: Bold editorial scatter/Pareto frontier on warm alabaster paper."""
+    """Card 1: Screening Perplexity & Matched ARC-50 vs. GGUF Size (no arbitrary dominated connector)."""
     points = [
-        ("112E Q2_0", 8.75, parse_ppl(ROOT / "results/kld112.txt"), read_json(ROOT / "results/arc112.json")["arc"]["rows"][:50], "cliff"),
-        ("224E Q2_0", 14.33, parse_ppl(ROOT / "results/kld224.txt"), read_json(ROOT / "results/arc224.json")["arc"]["rows"][:50], "cliff"),
-        ("224E IQ2_S", 15.88, parse_ppl(ROOT / "results/hybrid/kld224iq.txt"), read_json(ROOT / "results/hybrid/arc224iq.json")["arc"]["rows"][:50], "cliff"),
-        ("128E MXFP4", 15.18, parse_ppl(ROOT / "results/hybrid/kld128mx.txt"), read_json(ROOT / "results/hybrid/arc128mx.json")["arc"]["rows"][:50], "ablation"),
-        ("160E Q3_K", 15.33, parse_ppl(ROOT / "results/v3/kld_160_q3k_v3.txt"), read_json(ROOT / "results/v3/arc50_160_q3k_v3.json")["arc"]["rows"][:50], "hero160"),
-        ("160E LAMix", 16.14, parse_ppl(ROOT / "results/v3/kld_160_lamix_true_v3.txt"), read_json(ROOT / "results/v3/arc50_160_lamix_true_v3.json")["arc"]["rows"][:50], "ablation"),
-        ("192E Q3_K", 17.76, parse_ppl(ROOT / "results/v3/kld_192_q3k_v3.txt"), read_json(ROOT / "results/v3/arc50_192_q3k_v3.json")["arc"]["rows"][:50], "hero192"),
-        ("160E MXFP4", 18.19, parse_ppl(ROOT / "results/v3/kld_160_mxfp4_v2.txt"), read_json(ROOT / "results/v3/arc50_160_mxfp4_v2.json")["arc"]["rows"][:50], "ablation"),
-        ("224E Q3_K", 20.19, parse_ppl(ROOT / "results/v3/kld_224_q3k_v3.txt"), read_json(ROOT / "results/v3/arc50_224_q3k_v3.json")["arc"]["rows"][:50], "ablation"),
-        ("224E MXFP4", 26.33, parse_ppl(ROOT / "results/hybrid/kld224hi.txt"), read_json(ROOT / "results/hybrid/arc224hi.json")["arc"]["rows"][:50], "ref"),
-        ("95B Ref", 53.38, 5.58, read_json(ROOT / "results/arcbase.json")["arc"]["rows"][:50], "ref"),
+        (
+            "112E Q2_0",
+            8.75,
+            parse_ppl(ROOT / "results/kld112.txt"),
+            read_json(ROOT / "results/arc112.json")["arc"]["rows"][:50],
+            "cliff",
+        ),
+        (
+            "224E Q2_0",
+            14.33,
+            parse_ppl(ROOT / "results/kld224.txt"),
+            read_json(ROOT / "results/arc224.json")["arc"]["rows"][:50],
+            "cliff",
+        ),
+        (
+            "224E IQ2_S",
+            15.88,
+            parse_ppl(ROOT / "results/hybrid/kld224iq.txt"),
+            read_json(ROOT / "results/hybrid/arc224iq.json")["arc"]["rows"][:50],
+            "cliff",
+        ),
+        (
+            "128E MXFP4",
+            15.18,
+            parse_ppl(ROOT / "results/hybrid/kld128mx.txt"),
+            read_json(ROOT / "results/hybrid/arc128mx.json")["arc"]["rows"][:50],
+            "ablation",
+        ),
+        (
+            "160E Q3_K",
+            15.33,
+            parse_ppl(ROOT / "results/v3/kld_160_q3k_v3.txt"),
+            read_json(ROOT / "results/v3/arc250_160_q3k_v3.json")["arc"]["rows"][:50],
+            "hero160",
+        ),
+        (
+            "160E Boundary",
+            16.14,
+            parse_ppl(ROOT / "results/v3/kld_160_lamix_true_v3.txt"),
+            read_json(ROOT / "results/v3/arc50_160_lamix_true_v3.json")["arc"]["rows"][:50],
+            "ablation",
+        ),
+        (
+            "192E Q3_K",
+            17.76,
+            parse_ppl(ROOT / "results/v3/kld_192_q3k_v3.txt"),
+            read_json(ROOT / "results/v3/arc250_192_q3k_v3.json")["arc"]["rows"][:50],
+            "hero192",
+        ),
+        (
+            "160E MXFP4",
+            18.19,
+            parse_ppl(ROOT / "results/v3/kld_160_mxfp4_v2.txt"),
+            read_json(ROOT / "results/v3/arc50_160_mxfp4_v2.json")["arc"]["rows"][:50],
+            "ablation",
+        ),
+        (
+            "224E Q3_K",
+            20.19,
+            parse_ppl(ROOT / "results/v3/kld_224_q3k_v3.txt"),
+            read_json(ROOT / "results/v3/arc50_224_q3k_v3.json")["arc"]["rows"][:50],
+            "ablation",
+        ),
+        (
+            "224E MXFP4",
+            26.33,
+            parse_ppl(ROOT / "results/hybrid/kld224hi.txt"),
+            read_json(ROOT / "results/hybrid/extended224hi.json")["arc"]["rows"][:50],
+            "ref",
+        ),
+        (
+            "95B Ref",
+            53.38,
+            5.58,
+            read_json(ROOT / "results/arcbase.json")["arc"]["rows"][:50],
+            "ref",
+        ),
     ]
     parsed = [
         {
@@ -301,24 +367,24 @@ def build_card_1_pareto() -> tuple[int, str]:
             f'<text x="{ml}" y="22" font-family="Instrument Sans, DM Sans, sans-serif" font-size="19.5" font-weight="700" fill="{INK}">{html.escape(title)}</text>'
         )
 
-        # Warm sand 12 GB GPU + 16 GB RAM operating zone (14.5 to 18.2 GB)
+        # Warm sand 15–18 GB CPU-offload band
         zx1, zx2 = sx(14.5), sx(18.2)
         zmid = (zx1 + zx2) / 2.0
         elems.append(
             f'<rect x="{zx1:.1f}" y="{mt}" width="{zx2 - zx1:.1f}" height="{ph}" fill="{SAND_BAND}" fill-opacity="0.78" />'
         )
-        # Clean 13px bold label right above the sand band (never crowds plot interior)
         elems.append(
-            f'<text x="{zmid:.1f}" y="{mt - 10}" text-anchor="middle" font-size="13" font-weight="700" fill="#736552">12 GB GPU + 16 GB RAM</text>'
+            f'<text x="{zmid:.1f}" y="{mt - 10}" text-anchor="middle" font-size="13" font-weight="700" fill="#736552">15–18 GB Offload Band</text>'
         )
         elems.append(
             f'<line x1="{zmid:.1f}" y1="{mt - 5}" x2="{zmid:.1f}" y2="{mt + 3}" stroke="#9a8b74" stroke-width="1.3" />'
         )
 
-        # Horizontal hairlines only
         for yt in y_ticks:
             yy = sy(yt)
-            elems.append(f'<line x1="{ml}" y1="{yy:.1f}" x2="{W - mr}" y2="{yy:.1f}" stroke="{HAIRLINE}" stroke-width="1.1" />')
+            elems.append(
+                f'<line x1="{ml}" y1="{yy:.1f}" x2="{W - mr}" y2="{yy:.1f}" stroke="{HAIRLINE}" stroke-width="1.1" />'
+            )
             elems.append(
                 f'<text x="{ml - 10}" y="{yy + 4.5:.1f}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13.5" fill="{SUBTLE}">{y_fmt(yt)}</text>'
             )
@@ -333,7 +399,9 @@ def build_card_1_pareto() -> tuple[int, str]:
             )
 
         y_base = mt + ph
-        elems.append(f'<line x1="{ml}" y1="{y_base}" x2="{W - mr}" y2="{y_base}" stroke="{AXIS}" stroke-width="1.5" />')
+        elems.append(
+            f'<line x1="{ml}" y1="{y_base}" x2="{W - mr}" y2="{y_base}" stroke="{AXIS}" stroke-width="1.5" />'
+        )
         for xt in (10, 20, 30, 40, 50):
             xx = sx(xt)
             elems.append(
@@ -343,14 +411,7 @@ def build_card_1_pareto() -> tuple[int, str]:
             f'<text x="{ml + pw / 2:.1f}" y="{H - 8}" text-anchor="middle" font-size="15" font-weight="600" fill="{MUTED}">GGUF Model Size (Decimal GB)</text>'
         )
 
-        # Subtle Pareto connector
-        frontier = [by_name[k] for k in ("160E Q3_K", "192E Q3_K", "224E Q3_K", "224E MXFP4", "95B Ref")]
-        fpts = " ".join(f"{sx(p['gb']):.1f},{sy(p[y_key]):.1f}" for p in frontier)
-        elems.append(
-            f'<polyline points="{fpts}" fill="none" stroke="#b5ada0" stroke-width="1.6" stroke-dasharray="5,4" />'
-        )
-
-        # Vertical drop stems for hero models
+        # Vertical drop stems for primary points (no arbitrary polyline across dominated points)
         for key in ("160E Q3_K", "192E Q3_K", "224E MXFP4"):
             p = by_name[key]
             px, py = sx(p["gb"]), sy(p[y_key])
@@ -358,19 +419,29 @@ def build_card_1_pareto() -> tuple[int, str]:
                 f'<line x1="{px:.1f}" y1="{py + 9:.1f}" x2="{px:.1f}" y2="{y_base}" stroke="{col_map[p["kind"]]}" stroke-width="1.5" stroke-opacity="0.28" />'
             )
 
-        order = sorted(parsed, key=lambda p: {"ablation": 0, "cliff": 1, "ref": 2, "hero192": 3, "hero160": 4}[p["kind"]])
+        order = sorted(
+            parsed,
+            key=lambda p: {"ablation": 0, "cliff": 1, "ref": 2, "hero192": 3, "hero160": 4}[
+                p["kind"]
+            ],
+        )
         for p in order:
             px, py = sx(p["gb"]), sy(p[y_key])
             c = col_map[p["kind"]]
             r = rad_map[p["kind"]]
             if p["kind"] in ("hero160", "hero192"):
-                elems.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r + 4.0:.1f}" fill="{c}" fill-opacity="0.18" />')
-                elems.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" fill="{SURFACE}" stroke="{c}" stroke-width="3.2" />')
+                elems.append(
+                    f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r + 4.0:.1f}" fill="{c}" fill-opacity="0.18" />'
+                )
+                elems.append(
+                    f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" fill="{SURFACE}" stroke="{c}" stroke-width="3.2" />'
+                )
                 elems.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.2" fill="{c}" />')
             else:
-                elems.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" fill="{c}" stroke="{PAPER}" stroke-width="1.8" />')
+                elems.append(
+                    f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" fill="{c}" stroke="{PAPER}" stroke-width="1.8" />'
+                )
 
-        # Bold callout labels + clean leader stems
         for name, lx_gb, ly_val, anchor, label_override in callouts:
             p = by_name[name]
             px, py = sx(p["gb"]), sy(p[y_key])
@@ -392,7 +463,10 @@ def build_card_1_pareto() -> tuple[int, str]:
                 f'{html.escape(title_txt)} <tspan font-family="JetBrains Mono, monospace" font-weight="700" fill="{v_col}">{val_str}</tspan></text>'
             )
 
-        return f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="display:block">{"".join(elems)}</svg>'
+        return (
+            f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="display:block">'
+            f"{''.join(elems)}</svg>"
+        )
 
     ppl_callouts = [
         ("112E Q2_0", 20.5, 45.8, "start", "112E · Q2_0"),
@@ -437,13 +511,13 @@ def build_card_1_pareto() -> tuple[int, str]:
     <div class="hdr">
       <div class="hdr-left">
         <h1>Breaking the 2-Bit Collapse Cliff on NemoChonk-Nano-95B</h1>
-        <div class="subtitle">Moving routed experts from 2-bit Q2_0/IQ2_S to 3-bit Q3_K recovers near-ceiling reasoning inside a 15–18 GB footprint.</div>
+        <div class="subtitle">Moving pruned experts from 2-bit Q2_0/IQ2_S to 3-bit Q3_K recovers screening perplexity and matched ARC-50 in 15–18 GB.</div>
       </div>
       <div class="legend">
-        <span class="leg-item"><span class="leg-dot" style="background:{EMERALD}"></span>160E · Q3_K (Rec.)</span>
-        <span class="leg-item"><span class="leg-dot" style="background:{CERULEAN}"></span>192E · Q3_K</span>
-        <span class="leg-item"><span class="leg-dot" style="background:{CHARCOAL}"></span>Reference / Ceiling</span>
-        <span class="leg-item"><span class="leg-dot" style="background:{CRIMSON}"></span>2-bit cliff</span>
+        <span class="leg-item"><span class="leg-dot" style="background:{EMERALD}"></span>160E · Q3_K (33.2B)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:{CERULEAN}"></span>192E · Q3_K (38.8B)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:{CHARCOAL}"></span>224E (44.4B) / 95.2B Ref</span>
+        <span class="leg-item"><span class="leg-dot" style="background:{CRIMSON}"></span>2-bit baselines</span>
         <span class="leg-item"><span class="leg-dot" style="background:{SLATE_LIGHT}"></span>Ablations</span>
       </div>
     </div>
@@ -452,7 +526,7 @@ def build_card_1_pareto() -> tuple[int, str]:
       {p2}
     </div>
     <div class="ftr">
-      <div class="ftr-note">Perplexity measured on the pinned 510-token WikiText-2 raw test slice (53.38 GB 95B reference = 5.58). Matched ARC-50 scores greedy A–D grammar evaluations on identical items; unlabeled grey dots show mixed-precision and expert-count ablations.</div>
+      <div class="ftr-note">Perplexity uses the pinned 510-token WikiText-2 raw test slice (95.19B text ref = 5.58). ARC-50 plots matched first-50 prefixes of ARC-250 for 160E (42/50), 192E (43/50; separate CPU ARC-50 = 44/50), and 224E MXFP4 (44/50), plus greedy A–D grammar runs for ablations (128E MXFP4, 160E Boundary, 160E MXFP4, 224E Q3_K).</div>
       <div class="wordmark">saim-x<span>/</span>nemochonk-compression</div>
     </div>
     """
@@ -460,7 +534,7 @@ def build_card_1_pareto() -> tuple[int, str]:
 
 
 def build_card_2_scorecard() -> tuple[int, str]:
-    """Card 2: Bold editorial benchmark scorecard table (EcoHuman Ref 2 / SWE-2.1 Ref 4 scale)."""
+    """Card 2: Bold editorial benchmark scorecard table with honest parameters and RAM disclosures."""
     arc112 = read_json(ROOT / "results/arc112.json")["arc"]
     br112 = read_json(ROOT / "results/hybrid/breadth112.json")["breadth"]
     tools112 = read_json(ROOT / "results/tools112.json")["tools"]
@@ -473,37 +547,48 @@ def build_card_2_scorecard() -> tuple[int, str]:
     c160_512 = read_json(ROOT / "results/v3/crux50_160_q3k_v3.json")["crux"]
     rtx160_full = read_json(ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16-full.json")
     rtx160_2k = read_json(ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16.json")
-    rtx160_16k = read_json(ROOT / "results/v3/rtx3060-160e-ctx16384-q8kv.json")
 
     arc192 = read_json(ROOT / "results/v3/arc250_192_q3k_v3.json")["arc"]
     br192 = read_json(ROOT / "results/v3/breadth_192_q3k_v3.json")["breadth"]
     rtx192_2k = read_json(ROOT / "results/v3/rtx3060-192e-q3k-v3.json")
     rtx192_ext = read_json(ROOT / "results/v3/rtx3060-192e-q3k-v3-extended.json")
-    rtx192_8k = read_json(ROOT / "results/v3/rtx3060-192e-cpu22-ctx8192-q8kv.json")
 
     arc224 = read_json(ROOT / "results/hybrid/extended224hi.json")["arc"]
     br224 = read_json(ROOT / "results/hybrid/breadth224hi.json")["breadth"]
     pr224 = read_json(ROOT / "results/hybrid/probes224hi.json")
+
+    inv112 = read_json(ROOT / "results/inventory112.json")["parameters"] / 1e9
+    inv160 = read_json(ROOT / "results/v3/bench160q3v3.json")[0]["model_n_params"] / 1e9
+    inv192 = read_json(ROOT / "results/v3/bench192q3v3.json")[0]["model_n_params"] / 1e9
+    inv224 = read_json(ROOT / "results/hybrid/inventory224hi.json")["parameters"] / 1e9
 
     def pct(num: int, den: int) -> str:
         v = 100.0 * num / den
         return f"{v:.0f}%" if v >= 99.95 or v == 0 else f"{v:.1f}%"
 
     arc112_50 = sum(r["pass"] for r in arc112["rows"][:50])
-    c192_le512 = sum(1 for r in rtx192_ext["crux"]["rows"] if r["pass"] and r["usage"]["completion_tokens"] <= 512)
     spd112 = median(t["predicted_per_second"] for t in rtx112["trials"])
-    spd160_2k = median(t["predicted_per_second"] for t in rtx160_2k["trials"])
-    spd160_16k = median(t["predicted_per_second"] for t in rtx160_16k["trials"])
+    spd160_lo = median(t["predicted_per_second"] for t in rtx160_full["trials"])
+    spd160_hi = median(t["predicted_per_second"] for t in rtx160_2k["trials"])
     spd192_2k = median(t["predicted_per_second"] for t in rtx192_2k["trials"])
-    spd192_8k = median(t["predicted_per_second"] for t in rtx192_8k["trials"])
+
+    vram160_lo = rtx160_2k["peak_device_mib"] / 1024.0
+    vram160_hi = rtx160_full["peak_device_mib"] / 1024.0
+    ram160_lo = rtx160_full["min_ram_available"] / 1048576.0
+    ram160_hi = rtx160_2k["min_ram_available"] / 1048576.0
+
+    vram192_lo = rtx192_2k["peak_device_mib"] / 1024.0
+    vram192_hi = rtx192_ext["peak_device_mib"] / 1024.0
+    ram192_lo = rtx192_ext["min_ram_available"] / 1048576.0
+    ram192_hi = rtx192_2k["min_ram_available"] / 1048576.0
 
     sections = [
         (
-            "Reasoning & Knowledge",
+            "Reasoning & Knowledge (Diagnostic Slices)",
             [
                 (
-                    "ARC-Challenge",
-                    "250 items · zero-shot (CPU / T4 / CUDA)",
+                    "ARC-Challenge (250)",
+                    "First 250 A–D items · greedy grammar (CPU / T4 / CUDA)",
                     pct(arc112["correct"], arc112["n"]),
                     pct(arc160["correct"], arc160["n"]),
                     pct(arc192["correct"], arc192["n"]),
@@ -511,8 +596,8 @@ def build_card_2_scorecard() -> tuple[int, str]:
                     False,
                 ),
                 (
-                    "Matched ARC-50",
-                    "Reference testbed CUDA (RTX 3060 12 GB · ref 92%)",
+                    "Matched ARC-50 (CUDA)",
+                    "First 50 A–D items · RTX 3060 CUDA (95B CPU ref: 92%)",
                     pct(arc112_50, 50),
                     pct(rtx160_full["arc"]["correct"], rtx160_full["arc"]["n"]),
                     pct(rtx192_2k["arc"]["correct"], rtx192_2k["arc"]["n"]),
@@ -520,8 +605,8 @@ def build_card_2_scorecard() -> tuple[int, str]:
                     False,
                 ),
                 (
-                    "MMLU",
-                    "114 items · 2 questions per subject",
+                    "MMLU (114)",
+                    "2 items per subject across 57 subjects · greedy grammar",
                     pct(br112["mmlu"]["correct"], br112["mmlu"]["n"]),
                     pct(br160["mmlu"]["correct"], br160["mmlu"]["n"]),
                     pct(br192["mmlu"]["correct"], br192["mmlu"]["n"]),
@@ -529,8 +614,8 @@ def build_card_2_scorecard() -> tuple[int, str]:
                     False,
                 ),
                 (
-                    "HellaSwag",
-                    "200 items · zero-shot",
+                    "HellaSwag (200)",
+                    "200 validation items (SHA-256 ID sample) · greedy A–D",
                     pct(br112["hellaswag"]["correct"], br112["hellaswag"]["n"]),
                     pct(br160["hellaswag"]["correct"], br160["hellaswag"]["n"]),
                     pct(br192["hellaswag"]["correct"], br192["hellaswag"]["n"]),
@@ -540,11 +625,11 @@ def build_card_2_scorecard() -> tuple[int, str]:
             ],
         ),
         (
-            "Tools, Instructions & Code Tracing",
+            "Mock Tool Calling, Short Prompts & Code Tracing",
             [
                 (
-                    "Structured Tools-8",
-                    "8 prompts · strict JSON schema & types",
+                    "Mock Tools-8",
+                    "8 prompts · strict JSON schema & type match",
                     pct(tools112["correct"], tools112["n"]),
                     pct(rtx160_full["tools"]["correct"], rtx160_full["tools"]["n"]),
                     pct(rtx192_2k["tools"]["correct"], rtx192_2k["tools"]["n"]),
@@ -552,17 +637,23 @@ def build_card_2_scorecard() -> tuple[int, str]:
                     False,
                 ),
                 (
-                    "Unseen Tools-24",
-                    "24 brand-new schemas · Reference testbed CUDA",
+                    "Unseen Mock Tools-24",
+                    "24 synthetic unseen-schema prompts · RTX 3060 CUDA",
                     "—",
-                    pct(rtx160_full["tools_unseen"]["correct"], rtx160_full["tools_unseen"]["n"]),
-                    pct(rtx192_ext["tools_unseen"]["correct"], rtx192_ext["tools_unseen"]["n"]),
+                    pct(
+                        rtx160_full["tools_unseen"]["correct"],
+                        rtx160_full["tools_unseen"]["n"],
+                    ),
+                    pct(
+                        rtx192_ext["tools_unseen"]["correct"],
+                        rtx192_ext["tools_unseen"]["n"],
+                    ),
                     "—",
                     False,
                 ),
                 (
-                    "Short Instructions",
-                    "8 strict tasks @ 512t (CUDA / T4)",
+                    "Short Prompts (8)",
+                    "512-token cap incl. thinking · CUDA / T4",
                     pct(long112["passed"], len(long112["tasks"])),
                     pct(rtx160_full["passed"], len(rtx160_full["tasks"])),
                     pct(rtx192_2k["passed"], len(rtx192_2k["tasks"])),
@@ -570,17 +661,17 @@ def build_card_2_scorecard() -> tuple[int, str]:
                     False,
                 ),
                 (
-                    "CRUXEval @ 512t",
-                    "50 items · 512-token cap (includes thinking)",
+                    "CRUXEval-50 @ 512t",
+                    "50 items · separate 512-token-cap runs only",
                     pct(c112["correct"], c112["n"]),
                     pct(c160_512["correct"], c160_512["n"]),
-                    f"{pct(c192_le512, 50)}*",
+                    "—",
                     pct(pr224["crux"]["correct"], pr224["crux"]["n"]),
                     False,
                 ),
                 (
-                    "CRUXEval @ 1024t",
-                    "50 items · Reference testbed CUDA",
+                    "CRUXEval-50 @ 1024t",
+                    "50 items · RTX 3060 CUDA (21/50 truncated on both)",
                     "—",
                     pct(rtx160_full["crux"]["correct"], rtx160_full["crux"]["n"]),
                     pct(rtx192_ext["crux"]["correct"], rtx192_ext["crux"]["n"]),
@@ -590,23 +681,32 @@ def build_card_2_scorecard() -> tuple[int, str]:
             ],
         ),
         (
-            "12 GB GPU + 16 GB RAM Serving",
+            "Reference Testbed: RTX 3060 12 GB + 16 GB RAM (2K ctx)",
             [
                 (
-                    "Median Decode Speed",
-                    "tok/s · 2K / long-ctx q8_0 KV (RTX 3060 + i5-10400)",
+                    "Short-Prompt Decode",
+                    "tok/s · 170-tok prompt / 32-tok decode (same settings)",
                     f"{spd112:.1f}",
-                    f"{spd160_2k:.1f} / {spd160_16k:.1f}",
-                    f"{spd192_2k:.1f} / {spd192_8k:.1f}",
-                    "32 GB+ RAM",
+                    f"{spd160_lo:.1f}–{spd160_hi:.1f}",
+                    f"{spd192_2k:.1f}",
+                    "—",
                     True,
                 ),
                 (
-                    "Peak VRAM / Host RSS",
-                    "GiB · 2K ctx incl. desktop · 0 B server re-reads",
-                    f"{rtx112['peak_device_mib'] / 1024:.1f} / {rtx112['peak_rss_bytes'] / 2**30:.1f}",
-                    f"{rtx160_2k['peak_device_mib'] / 1024:.1f} / {rtx160_2k['peak_rss_bytes'] / 2**30:.1f}",
-                    f"{rtx192_2k['peak_device_mib'] / 1024:.1f} / {rtx192_2k['peak_rss_bytes'] / 2**30:.1f}",
+                    "Peak VRAM (incl. desktop)",
+                    "GiB across short timing & full evaluation runs",
+                    f"{rtx112['peak_device_mib'] / 1024:.1f}",
+                    f"{vram160_lo:.1f}–{vram160_hi:.1f}",
+                    f"{vram192_lo:.1f}–{vram192_hi:.1f}",
+                    "—",
+                    True,
+                ),
+                (
+                    "Min Free Host RAM",
+                    "MiB on 16 GB desktop (short vs. long eval extremes)",
+                    "—",
+                    f"{ram160_lo:.0f}–{ram160_hi:,.0f}",
+                    f"{ram192_lo:.2f}–{ram192_hi:.0f}",
                     "—",
                     True,
                 ),
@@ -619,7 +719,7 @@ def build_card_2_scorecard() -> tuple[int, str]:
       background: {SURFACE};
       border: 1px solid {HAIRLINE};
       border-radius: 16px;
-      padding: 20px 24px 18px 24px;
+      padding: 18px 24px 16px 24px;
     }}
     table.sc {{
       width: 100%;
@@ -627,11 +727,11 @@ def build_card_2_scorecard() -> tuple[int, str]:
       border-spacing: 10px 0;
       table-layout: fixed;
     }}
-    col.c-metric {{ width: 34%; }}
-    col.c-val {{ width: 16.5%; }}
+    col.c-metric {{ width: 35%; }}
+    col.c-val {{ width: 16.25%; }}
     .sc thead th {{
       text-align: center;
-      padding: 15px 8px 16px 8px;
+      padding: 14px 8px 15px 8px;
       vertical-align: middle;
       border-bottom: 1.5px solid #d5cfc4;
     }}
@@ -646,13 +746,13 @@ def build_card_2_scorecard() -> tuple[int, str]:
     }}
     .th-name {{
       font-family: 'Instrument Sans', 'DM Sans', sans-serif;
-      font-size: 19.5px;
+      font-size: 19px;
       font-weight: 700;
       color: {INK};
       line-height: 1.15;
     }}
     .th-sub {{
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       color: {MUTED};
       margin-top: 4px;
@@ -676,34 +776,32 @@ def build_card_2_scorecard() -> tuple[int, str]:
     }}
     .sc thead th.col-ice .th-name {{ color: {CERULEAN_DARK}; }}
     .sc tbody td {{
-      padding: 13px 8px;
+      padding: 11.5px 8px;
       border-bottom: 1px solid #efece6;
       text-align: center;
       vertical-align: middle;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 500;
       color: #555961;
     }}
-    .sc tbody td.compact {{
-      font-size: 17.5px;
-    }}
+    .sc tbody td.compact {{ font-size: 16.5px; }}
     .sc tbody td.m-cell {{
       text-align: left;
       padding-left: 6px;
       font-family: 'DM Sans', sans-serif;
     }}
     .m-title {{
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       color: {INK};
       line-height: 1.18;
     }}
     .m-sub {{
-      font-size: 13.2px;
+      font-size: 13px;
       font-weight: 400;
       color: {MUTED};
-      margin-top: 3px;
+      margin-top: 2px;
     }}
     .sc tbody td.col-mint {{
       background: {EMERALD_SOFT};
@@ -711,24 +809,24 @@ def build_card_2_scorecard() -> tuple[int, str]:
       border-right: 2px solid {EMERALD_BORDER};
       border-bottom: 1px solid #cdeedd;
       color: {INK};
-      font-size: 20.5px;
+      font-size: 20px;
       font-weight: 700;
     }}
-    .sc tbody td.col-mint.compact {{ font-size: 18px; }}
+    .sc tbody td.col-mint.compact {{ font-size: 17.2px; }}
     .sc tbody td.col-ice {{
       background: {CERULEAN_SOFT};
       border-left: 2px solid {CERULEAN_BORDER};
       border-right: 2px solid {CERULEAN_BORDER};
       border-bottom: 1px solid #cbe5f4;
       color: {INK};
-      font-size: 20.5px;
+      font-size: 20px;
       font-weight: 700;
     }}
-    .sc tbody td.col-ice.compact {{ font-size: 18px; }}
+    .sc tbody td.col-ice.compact {{ font-size: 17.2px; }}
     .sc tbody tr.sec-hdr td {{
-      padding: 18px 6px 8px 6px;
+      padding: 16px 6px 7px 6px;
       font-family: 'Instrument Sans', 'DM Sans', sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -748,9 +846,7 @@ def build_card_2_scorecard() -> tuple[int, str]:
       border-right: 2px solid {CERULEAN_BORDER};
       border-bottom: 1.2px solid #bde0f2;
     }}
-    .sc tbody tr.last-row td {{
-      border-bottom: none;
-    }}
+    .sc tbody tr.last-row td {{ border-bottom: none; }}
     .sc tbody tr.last-row td.col-mint {{
       border-bottom: 2px solid {EMERALD_BORDER};
       border-radius: 0 0 12px 12px;
@@ -761,14 +857,14 @@ def build_card_2_scorecard() -> tuple[int, str]:
     }}
     .badge-collapsed {{
       display: inline-block;
-      font-size: 11.8px;
+      font-size: 11.5px;
       font-weight: 700;
       color: {CRIMSON};
       background: #fef2f2;
       border: 1px solid #fecaca;
       border-radius: 5px;
       padding: 2px 7px;
-      margin-top: 5px;
+      margin-top: 4px;
     }}
     .muted-dash {{ color: #b5b8be; font-weight: 400; }}
     """
@@ -776,15 +872,15 @@ def build_card_2_scorecard() -> tuple[int, str]:
     rows_html: list[str] = []
     flat_total = sum(len(r) for _, r in sections)
     seen = 0
-    for _, items in sections:
+    for sec_name, items in sections:
         rows_html.append(
             '<tr class="sec-hdr">'
-            f'<td>{html.escape(_)}</td>'
-            '<td></td>'
+            f"<td>{html.escape(sec_name)}</td>"
+            "<td></td>"
             '<td class="col-mint"></td>'
             '<td class="col-ice"></td>'
-            '<td></td>'
-            '</tr>'
+            "<td></td>"
+            "</tr>"
         )
         for title, sub, v112, v160, v192, v224, is_compact in items:
             seen += 1
@@ -795,20 +891,20 @@ def build_card_2_scorecard() -> tuple[int, str]:
                 return '<span class="muted-dash">—</span>' if val == "—" else html.escape(val)
 
             rows_html.append(
-                f'<tr{tr_cls}>'
+                f"<tr{tr_cls}>"
                 f'<td class="m-cell"><div class="m-title">{html.escape(title)}</div><div class="m-sub">{html.escape(sub)}</div></td>'
                 f'<td class="{c_cls.strip()}">{fmt_cell(v112)}</td>'
                 f'<td class="col-mint{c_cls}">{fmt_cell(v160)}</td>'
                 f'<td class="col-ice{c_cls}">{fmt_cell(v192)}</td>'
                 f'<td class="{c_cls.strip()}">{fmt_cell(v224)}</td>'
-                f'</tr>'
+                f"</tr>"
             )
 
     body = f"""
     <div class="hdr">
       <div class="hdr-left">
-        <h1>NemoChonk-Nano-95B Compression Scorecard</h1>
-        <div class="subtitle">Comparing 2-bit full-VRAM pruning against 3-bit CPU-offloaded builds and the 26.3 GB MXFP4 ceiling.</div>
+        <h1>NemoChonk-Nano-95B Pruned-Model Scorecard</h1>
+        <div class="subtitle">Stored parameter counts and diagnostic benchmark slices from 2-bit full-VRAM pruning to 3-bit CPU offloading and 224E MXFP4.</div>
       </div>
     </div>
     <div class="scorecard-wrap">
@@ -822,23 +918,23 @@ def build_card_2_scorecard() -> tuple[int, str]:
         </colgroup>
         <thead>
           <tr>
-            <th class="col-metric">Benchmark</th>
+            <th class="col-metric">Evaluation</th>
             <th>
               <div class="th-name">112E · Q2_0</div>
-              <div class="th-sub">8.75 GB · 2-bit</div>
+              <div class="th-sub">8.75 GB · {inv112:.1f}B</div>
               <span class="badge-collapsed">Collapsed</span>
             </th>
             <th class="col-mint">
               <div class="th-name">160E · Q3_K</div>
-              <div class="th-sub">15.33 GB · Rec.</div>
+              <div class="th-sub">15.33 GB · {inv160:.1f}B</div>
             </th>
             <th class="col-ice">
               <div class="th-name">192E · Q3_K</div>
-              <div class="th-sub">17.76 GB · High-Acc</div>
+              <div class="th-sub">17.76 GB · {inv192:.1f}B</div>
             </th>
             <th>
               <div class="th-name">224E · MXFP4</div>
-              <div class="th-sub">26.33 GB · Ceiling</div>
+              <div class="th-sub">26.33 GB · {inv224:.1f}B</div>
             </th>
           </tr>
         </thead>
@@ -848,7 +944,7 @@ def build_card_2_scorecard() -> tuple[int, str]:
       </table>
     </div>
     <div class="ftr">
-      <div class="ftr-note">All scores read directly from checked-in JSON artifacts. Separate rows distinguish CRUXEval @ 512t vs. @ 1024t (*192E @ 512t shows the ≤512-token subset from the CUDA 1024t run). 192E Short-8 is 7/8 on CUDA (6/8 on CPU). Vision and MTP companion smoke checks are documented in docs/methods.md.</div>
+      <div class="ftr-note">All values read directly from checked-in JSON logs. 192E CRUXEval was run at 1024t only (no separate 512t run). 192E Short-8 is 7/8 on CUDA (6/8 on CPU); 160E Short-8 is 7/8 at cpu-moe 16 (6/8 at cpu-moe 18). 224E MXFP4 was evaluated on Colab T4 + CPU offloading (no standalone memory minimum established).</div>
       <div class="wordmark">saim-x<span>/</span>nemochonk-compression</div>
     </div>
     """
@@ -856,22 +952,28 @@ def build_card_2_scorecard() -> tuple[int, str]:
 
 
 def build_card_3_entropy() -> tuple[int, str]:
-    """Card 3: Bold halftone editorial per-layer routing coverage across all 28 MoE layers."""
-    sel160 = read_json(ROOT / "results/hybrid/selection-160-hybrid.json")["layers"]
-    sel224 = read_json(ROOT / "results/hybrid/selection-224-hybrid.json")["layers"]
+    """Card 3: Stage-2 (224E -> 160E / 192E) per-layer calibration route coverage (81,920 assignments/layer)."""
+    sel160 = read_json(ROOT / "results/v3/selection-160-v3.json")["layers"]
+    sel192 = read_json(ROOT / "results/v3/selection-192-v3.json")["layers"]
     ppl_lamix = parse_ppl(ROOT / "results/v3/kld_160_lamix_true_v3.txt")
     ppl_asym = parse_ppl(ROOT / "results/v3/kld_160_asym_v3.txt")
 
     keys = sorted(sel160.keys(), key=lambda k: int(k.split(".")[1]))
     layer_ids = [int(k.split(".")[1]) for k in keys]
     cov160 = [100.0 * sel160[k]["coverage"] for k in keys]
-    cov224 = [100.0 * sel224[k]["coverage"] for k in keys]
-    boundary = {3, 4, 5, 7, 8, 9, 36, 37}
+    cov192 = [100.0 * sel192[k]["coverage"] for k in keys]
+    entry_ids = {3, 4, 5, 7, 8, 9}
+    out_ids = {36, 37}
+    boundary = entry_ids | out_ids
+
+    entry_vals = [v for lid, v in zip(layer_ids, cov160) if lid in entry_ids]
+    mid_vals = [v for lid, v in zip(layer_ids, cov160) if lid not in boundary]
+    out_vals = [v for lid, v in zip(layer_ids, cov160) if lid in out_ids]
 
     W, H = 1284, 495
     ml, mr, mt, mb = 64, 16, 20, 56
     pw, ph = W - ml - mr, H - mt - mb
-    y_min, y_max = 40.0, 117.0
+    y_min, y_max = 75.0, 108.0
     n = len(layer_ids)
     slot = pw / n
     bar_w = slot * 0.68
@@ -883,9 +985,11 @@ def build_card_3_entropy() -> tuple[int, str]:
         return mt + (1.0 - (val - y_min) / (y_max - y_min)) * ph
 
     elems: list[str] = []
-    for yt in (40, 55, 70, 85, 100):
+    for yt in (75, 80, 85, 90, 95, 100):
         yy = sy(yt)
-        elems.append(f'<line x1="{ml}" y1="{yy:.1f}" x2="{W - mr}" y2="{yy:.1f}" stroke="{HAIRLINE}" stroke-width="1.1" />')
+        elems.append(
+            f'<line x1="{ml}" y1="{yy:.1f}" x2="{W - mr}" y2="{yy:.1f}" stroke="{HAIRLINE}" stroke-width="1.1" />'
+        )
         elems.append(
             f'<text x="{ml - 10}" y="{yy + 4.5:.1f}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="14" fill="{SUBTLE}">{yt}%</text>'
         )
@@ -893,78 +997,99 @@ def build_card_3_entropy() -> tuple[int, str]:
     y_top100 = sy(100.0)
     bx1 = ml
     bx2 = ml + 6 * slot
-    elems.append(f'<rect x="{bx1:.1f}" y="{y_top100:.1f}" width="{bx2 - bx1:.1f}" height="{sy(40.0) - y_top100:.1f}" fill="#fef3c7" fill-opacity="0.36" />')
+    elems.append(
+        f'<rect x="{bx1:.1f}" y="{y_top100:.1f}" width="{bx2 - bx1:.1f}" height="{sy(y_min) - y_top100:.1f}" fill="#fef3c7" fill-opacity="0.36" />'
+    )
     bx3 = ml + (n - 2) * slot
-    elems.append(f'<rect x="{bx3:.1f}" y="{y_top100:.1f}" width="{2 * slot:.1f}" height="{sy(40.0) - y_top100:.1f}" fill="#fef3c7" fill-opacity="0.36" />')
+    elems.append(
+        f'<rect x="{bx3:.1f}" y="{y_top100:.1f}" width="{2 * slot:.1f}" height="{sy(y_min) - y_top100:.1f}" fill="#fef3c7" fill-opacity="0.36" />'
+    )
 
     y_base = mt + ph
     for i, (lid, val) in enumerate(zip(layer_ids, cov160)):
         cx = sx(i)
         top = sy(val)
         col = AMBER if lid in boundary else SLATE
-        elems.append(halftone_bar_svg(cx - bar_w / 2.0, top, bar_w, y_base - top, col, cell=4.1, gap=0.8, top_cap=True))
+        elems.append(
+            halftone_bar_svg(cx - bar_w / 2.0, top, bar_w, y_base - top, col, cell=4.1, gap=0.8)
+        )
         elems.append(
             f'<text x="{cx:.1f}" y="{y_base + 22}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="{"700" if lid in boundary else "500"}" fill="{AMBER if lid in boundary else SUBTLE}">L{lid}</text>'
         )
 
-    elems.append(f'<line x1="{ml}" y1="{y_base}" x2="{W - mr}" y2="{y_base}" stroke="{INK}" stroke-width="1.8" />')
+    elems.append(
+        f'<line x1="{ml}" y1="{y_base}" x2="{W - mr}" y2="{y_base}" stroke="{INK}" stroke-width="1.8" />'
+    )
     elems.append(
         f'<text x="{ml + pw / 2:.1f}" y="{H - 8}" text-anchor="middle" font-size="15" font-weight="600" fill="{MUTED}">Routed MoE Transformer Block Index (28 Routed Layers)</text>'
     )
 
-    line_pts = " ".join(f"{sx(i):.1f},{sy(v):.1f}" for i, v in enumerate(cov224))
-    elems.append(f'<polyline points="{line_pts}" fill="none" stroke="{EMERALD}" stroke-width="3.0" stroke-linejoin="round" />')
-    for i, v in enumerate(cov224):
-        cx, cy = sx(i), sy(v)
-        elems.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5.3" fill="{SURFACE}" stroke="{EMERALD}" stroke-width="2.5" />')
-
-    # Three bold callouts cleanly in open headroom above the 100% hairline
-    ax_x, ax_y = sx(2), sy(cov160[2]) - 6
-    tx1, ty1 = sx(0.0) - 8, sy(112.5)
-    elems.append(f'<line x1="{ax_x:.1f}" y1="{ax_y:.1f}" x2="{ax_x:.1f}" y2="{ty1 + 26:.1f}" stroke="{AMBER}" stroke-width="1.5" stroke-opacity="0.88" />')
+    line_pts = " ".join(f"{sx(i):.1f},{sy(v):.1f}" for i, v in enumerate(cov192))
     elems.append(
-        f'<text x="{tx1:.1f}" y="{ty1:.1f}" font-size="15.5" font-weight="700" fill="{AMBER}">High-entropy lexical entry (L3–L9)</text>'
+        f'<polyline points="{line_pts}" fill="none" stroke="{CERULEAN}" stroke-width="3.0" stroke-linejoin="round" />'
+    )
+    for i, v in enumerate(cov192):
+        cx, cy = sx(i), sy(v)
+        elems.append(
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5.2" fill="{SURFACE}" stroke="{CERULEAN}" stroke-width="2.5" />'
+        )
+
+    # Three bold callouts cleanly above the 100% hairline
+    ax_x, ax_y = sx(1), sy(cov160[1]) - 6
+    tx1, ty1 = sx(0.0) - 8, sy(106.0)
+    elems.append(
+        f'<line x1="{ax_x:.1f}" y1="{ax_y:.1f}" x2="{ax_x:.1f}" y2="{ty1 + 26:.1f}" stroke="{AMBER}" stroke-width="1.5" stroke-opacity="0.88" />'
     )
     elems.append(
-        f'<text x="{tx1:.1f}" y="{ty1 + 19:.1f}" font-size="13.5" fill="{MUTED}">52.6%–64.5% @ 160E · protected in MXFP4</text>'
+        f'<text x="{tx1:.1f}" y="{ty1:.1f}" font-size="15.5" font-weight="700" fill="{AMBER}">Lower-coverage entry blocks (L3–L9)</text>'
+    )
+    elems.append(
+        f'<text x="{tx1:.1f}" y="{ty1 + 19:.1f}" font-size="13.5" fill="{MUTED}">{min(entry_vals):.1f}%–{max(entry_vals):.1f}% route share @ 160E</text>'
     )
 
     mx_x, mx_y = sx(15), sy(cov160[15]) - 6
-    tx2, ty2 = sx(15.2), sy(112.5)
-    elems.append(f'<line x1="{mx_x:.1f}" y1="{mx_y:.1f}" x2="{mx_x:.1f}" y2="{ty2 + 26:.1f}" stroke="{SLATE}" stroke-width="1.4" stroke-opacity="0.8" />')
+    tx2, ty2 = sx(15.2), sy(106.0)
     elems.append(
-        f'<text x="{tx2:.1f}" y="{ty2:.1f}" text-anchor="middle" font-size="15.5" font-weight="700" fill="{INK}">Spiky semantic core (L10–L34)</text>'
+        f'<line x1="{mx_x:.1f}" y1="{mx_y:.1f}" x2="{mx_x:.1f}" y2="{ty2 + 26:.1f}" stroke="{SLATE}" stroke-width="1.4" stroke-opacity="0.8" />'
     )
     elems.append(
-        f'<text x="{tx2:.1f}" y="{ty2 + 19:.1f}" text-anchor="middle" font-size="13.5" fill="{MUTED}">79%–90% @ 160E · safe for 3-bit Q3_K</text>'
+        f'<text x="{tx2:.1f}" y="{ty2:.1f}" text-anchor="middle" font-size="15.5" font-weight="700" fill="{INK}">Higher-coverage core blocks (L10–L34)</text>'
+    )
+    elems.append(
+        f'<text x="{tx2:.1f}" y="{ty2 + 19:.1f}" text-anchor="middle" font-size="13.5" fill="{MUTED}">{min(mid_vals):.1f}%–{max(mid_vals):.1f}% route share @ 160E</text>'
     )
 
     fx_x, fx_y = sx(26), sy(cov160[26]) - 6
-    tx3, ty3 = sx(27.5) + 8, sy(112.5)
-    elems.append(f'<line x1="{fx_x:.1f}" y1="{fx_y:.1f}" x2="{fx_x:.1f}" y2="{ty3 + 26:.1f}" stroke="{AMBER}" stroke-width="1.5" stroke-opacity="0.88" />')
+    tx3, ty3 = sx(27.5) + 8, sy(106.0)
     elems.append(
-        f'<text x="{tx3:.1f}" y="{ty3:.1f}" text-anchor="end" font-size="15.5" font-weight="700" fill="{AMBER}">Output boundary (L36–L37)</text>'
+        f'<line x1="{fx_x:.1f}" y1="{fx_y:.1f}" x2="{fx_x:.1f}" y2="{ty3 + 26:.1f}" stroke="{AMBER}" stroke-width="1.5" stroke-opacity="0.88" />'
     )
     elems.append(
-        f'<text x="{tx3:.1f}" y="{ty3 + 19:.1f}" text-anchor="end" font-size="13.5" fill="{MUTED}">Protected in lossless MXFP4</text>'
+        f'<text x="{tx3:.1f}" y="{ty3:.1f}" text-anchor="end" font-size="15.5" font-weight="700" fill="{AMBER}">Output blocks (L36–L37)</text>'
+    )
+    elems.append(
+        f'<text x="{tx3:.1f}" y="{ty3 + 19:.1f}" text-anchor="end" font-size="13.5" fill="{MUTED}">{min(out_vals):.1f}%–{max(out_vals):.1f}% · source MXFP4 ablation</text>'
     )
 
-    svg = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="display:block">{"".join(elems)}</svg>'
+    svg = (
+        f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="display:block">'
+        f"{''.join(elems)}</svg>"
+    )
     body = f"""
     <div class="hdr">
       <div class="hdr-left">
-        <h1>Layer-Aware MoE Sparsity: Boundary vs. All-Down MXFP4</h1>
-        <div class="subtitle">Keeping 8 high-entropy boundary layers in MXFP4 (16.14 GB, PPL {ppl_lamix:.2f}) beats all-down MXFP4 (16.76 GB, PPL {ppl_asym:.2f}) while saving 620 MB.</div>
+        <h1>Per-Layer Calibration Route Coverage (Stage 2: 224E → 160E / 192E)</h1>
+        <div class="subtitle">Keeping the 8 boundary blocks in source MXFP4 (16.14 GB, PPL {ppl_lamix:.2f}) edges out all-down MXFP4 (16.76 GB, PPL {ppl_asym:.2f}) at 620 MB less weight.</div>
       </div>
       <div class="legend">
-        <span class="leg-item">{halftone_swatch_svg(AMBER)}Boundary MXFP4 (8 layers)</span>
-        <span class="leg-item">{halftone_swatch_svg(SLATE)}Middle Q3_K (20 layers)</span>
-        <span class="leg-item"><span class="leg-line" style="background:{EMERALD}"></span>224E coverage</span>
+        <span class="leg-item">{halftone_swatch_svg(AMBER)}160E boundary blocks (8 layers)</span>
+        <span class="leg-item">{halftone_swatch_svg(SLATE)}160E core blocks (20 layers)</span>
+        <span class="leg-item"><span class="leg-line" style="background:{CERULEAN}"></span>192E route share (mean 95.4%)</span>
       </div>
     </div>
     {svg}
     <div class="ftr">
-      <div class="ftr-note">Calibration route coverage across all 28 routed MoE blocks (76,800 assignments per layer). Boundary MXFP4 vs. all-down MXFP4 is documented as a verified mixed-precision ablation.</div>
+      <div class="ftr-note">Stage-2 calibration route share from selection-160-v3.json (mean 88.9%) and selection-192-v3.json (mean 95.4%) across 16 × 512 tokens (81,920 assignments/layer on the 224E model). Stage-1 512E → 224E used 15 × 512 tokens (76,800/layer, mean 85.5%). Route share measures calibration routing, not entropy or accuracy.</div>
       <div class="wordmark">saim-x<span>/</span>nemochonk-compression</div>
     </div>
     """
@@ -972,15 +1097,57 @@ def build_card_3_entropy() -> tuple[int, str]:
 
 
 def build_card_4_rtx3060() -> tuple[int, str]:
-    """Card 4: Bold EcoHuman Ref 1-style halftone RTX 3060 telemetry + GiB memory footprint."""
+    """Card 4: Short-prompt timing (170p/32g) & memory telemetry incl. same-settings variance & RAM extremes."""
     runs = [
         ("112E Q2_0", "cpu0 · 2K", ROOT / "results/rtx3060-112e-2048-cpu0.json", SLATE, None, 0),
-        ("112E Q2_0", "cpu8 · 2K", ROOT / "results/hybrid/112e-cpu8-budget64.json", SLATE, None, 0),
-        ("224E Q2_0", "cpu19 · 2K", ROOT / "results/hybrid/224e-cpu19-timing.json", SLATE_LIGHT, None, 0),
-        ("160E Q3_K", "cpu16 · 2K", ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16.json", EMERALD, "Rec. 2K", 0),
-        ("160E Q3_K", "cpu16 · 16K", ROOT / "results/v3/rtx3060-160e-ctx16384-q8kv.json", EMERALD, "16K q8KV", 50),
-        ("192E Q3_K", "cpu20 · 2K", ROOT / "results/v3/rtx3060-192e-q3k-v3.json", CERULEAN, "High-Acc", 0),
-        ("192E Q3_K", "cpu22 · 8K", ROOT / "results/v3/rtx3060-192e-cpu22-ctx8192-q8kv.json", CERULEAN, "8K q8KV", 50),
+        (
+            "224E Q2_0",
+            "cpu19 · 2K",
+            ROOT / "results/hybrid/224e-cpu19-timing.json",
+            SLATE_LIGHT,
+            None,
+            0,
+        ),
+        (
+            "160E Q3_K",
+            "cpu16 · 2K",
+            ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16.json",
+            EMERALD,
+            "2K Short",
+            0,
+        ),
+        (
+            "160E Q3_K",
+            "cpu16 · 2K*",
+            ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16-full.json",
+            EMERALD,
+            "2K Full*",
+            52,
+        ),
+        (
+            "160E Q3_K",
+            "cpu16 · 16K",
+            ROOT / "results/v3/rtx3060-160e-ctx16384-q8kv.json",
+            EMERALD,
+            "16K Alloc",
+            0,
+        ),
+        (
+            "192E Q3_K",
+            "cpu20 · 2K",
+            ROOT / "results/v3/rtx3060-192e-q3k-v3.json",
+            CERULEAN,
+            "2K Run",
+            52,
+        ),
+        (
+            "192E Q3_K",
+            "cpu22 · 8K",
+            ROOT / "results/v3/rtx3060-192e-cpu22-ctx8192-q8kv.json",
+            CERULEAN,
+            "8K Alloc",
+            0,
+        ),
     ]
     rows = []
     for title, sub, path, col, badge, lift in runs:
@@ -1000,7 +1167,6 @@ def build_card_4_rtx3060() -> tuple[int, str]:
 
     n = len(rows)
 
-    # Panel 1: Decode Speed (EcoHuman Ref 1 presence!)
     W1, H1 = 626, 488
     ml1, mr1, mt1, mb1 = 48, 12, 54, 62
     pw1, ph1 = W1 - ml1 - mr1, H1 - mt1 - mb1
@@ -1013,11 +1179,13 @@ def build_card_4_rtx3060() -> tuple[int, str]:
         return mt1 + (1.0 - v / y_max1) * ph1
 
     e1: list[str] = [
-        f'<text x="{ml1}" y="22" font-family="Instrument Sans, DM Sans, sans-serif" font-size="19.5" font-weight="700" fill="{INK}">Median Decode Throughput (tok/s)</text>'
+        f'<text x="{ml1}" y="22" font-family="Instrument Sans, DM Sans, sans-serif" font-size="19.5" font-weight="700" fill="{INK}">Short-Prompt Decode (170p/32g, tok/s)</text>'
     ]
     for yt in (15, 30, 45, 60):
         yy = sy1(yt)
-        e1.append(f'<line x1="{ml1}" y1="{yy:.1f}" x2="{W1 - mr1}" y2="{yy:.1f}" stroke="{HAIRLINE}" stroke-width="1.1" />')
+        e1.append(
+            f'<line x1="{ml1}" y1="{yy:.1f}" x2="{W1 - mr1}" y2="{yy:.1f}" stroke="{HAIRLINE}" stroke-width="1.1" />'
+        )
         e1.append(
             f'<text x="{ml1 - 10}" y="{yy + 4.5:.1f}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13.5" fill="{SUBTLE}">{yt}</text>'
         )
@@ -1025,7 +1193,9 @@ def build_card_4_rtx3060() -> tuple[int, str]:
     for i, r in enumerate(rows):
         cx = ml1 + (i + 0.5) * slot1
         top = sy1(r["decode"])
-        e1.append(halftone_bar_svg(cx - bw1 / 2.0, top, bw1, y_base1 - top, r["col"], cell=4.1, gap=0.75, top_cap=True))
+        e1.append(
+            halftone_bar_svg(cx - bw1 / 2.0, top, bw1, y_base1 - top, r["col"], cell=4.1, gap=0.75)
+        )
         e1.append(
             f'<text x="{cx:.1f}" y="{top - 10:.1f}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18.5" font-weight="700" fill="{r["col"]}">{r["decode"]:.1f}</text>'
         )
@@ -1041,7 +1211,7 @@ def build_card_4_rtx3060() -> tuple[int, str]:
                 f'<rect x="{cx - bx_w / 2:.1f}" y="{bx_y:.1f}" width="{bx_w}" height="{bx_h}" fill="{SURFACE}" stroke="{INK}" stroke-width="1.6" />'
             )
             e1.append(
-                f'<text x="{cx:.1f}" y="{bx_y + 18.2:.1f}" text-anchor="middle" font-family="Instrument Sans, DM Sans, sans-serif" font-size="13.5" font-weight="700" fill="{INK}">{html.escape(r["badge"])}</text>'
+                f'<text x="{cx:.1f}" y="{bx_y + 18.2:.1f}" text-anchor="middle" font-family="Instrument Sans, DM Sans, sans-serif" font-size="13.2" font-weight="700" fill="{INK}">{html.escape(r["badge"])}</text>'
             )
         is_v3 = r["col"] in (EMERALD, CERULEAN)
         e1.append(
@@ -1051,10 +1221,14 @@ def build_card_4_rtx3060() -> tuple[int, str]:
             f'<text x="{cx:.1f}" y="{y_base1 + 39}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.2" fill="{SUBTLE}">{html.escape(r["sub"])}</text>'
         )
 
-    e1.append(f'<line x1="{ml1}" y1="{y_base1}" x2="{W1 - mr1}" y2="{y_base1}" stroke="{INK}" stroke-width="1.8" />')
-    svg1 = f'<svg width="{W1}" height="{H1}" viewBox="0 0 {W1} {H1}" style="display:block">{"".join(e1)}</svg>'
+    e1.append(
+        f'<line x1="{ml1}" y1="{y_base1}" x2="{W1 - mr1}" y2="{y_base1}" stroke="{INK}" stroke-width="1.8" />'
+    )
+    svg1 = (
+        f'<svg width="{W1}" height="{H1}" viewBox="0 0 {W1} {H1}" style="display:block">'
+        f"{''.join(e1)}</svg>"
+    )
 
-    # Panel 2: Peak VRAM & Host RSS in clean GiB (huge bold 13.5px labels, zero collisions!)
     W2, H2 = 632, 488
     ml2, mr2, mt2, mb2 = 48, 12, 54, 62
     pw2, ph2 = W2 - ml2 - mr2, H2 - mt2 - mb2
@@ -1072,7 +1246,9 @@ def build_card_4_rtx3060() -> tuple[int, str]:
     ]
     for yt in (3, 6, 9, 12):
         yy = sy2(yt)
-        e2.append(f'<line x1="{ml2}" y1="{yy:.1f}" x2="{W2 - mr2}" y2="{yy:.1f}" stroke="{HAIRLINE}" stroke-width="1.1" />')
+        e2.append(
+            f'<line x1="{ml2}" y1="{yy:.1f}" x2="{W2 - mr2}" y2="{yy:.1f}" stroke="{HAIRLINE}" stroke-width="1.1" />'
+        )
         e2.append(
             f'<text x="{ml2 - 10}" y="{yy + 4.5:.1f}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13.5" fill="{SUBTLE}">{yt}</text>'
         )
@@ -1095,7 +1271,7 @@ def build_card_4_rtx3060() -> tuple[int, str]:
         e2.append(
             f'<rect x="{vx:.1f}" y="{v_top:.1f}" width="{bw2:.1f}" height="{y_base2 - v_top:.1f}" fill="{CHARCOAL}" rx="2" />'
         )
-        e2.append(halftone_bar_svg(rx, r_top, bw2, y_base2 - r_top, r["col"], cell=3.8, gap=0.7, top_cap=True))
+        e2.append(halftone_bar_svg(rx, r_top, bw2, y_base2 - r_top, r["col"], cell=3.8, gap=0.7))
 
         v_lbl = f"{r['vram_gib']:.1f}"
         if r["vram_gib"] > 10.9:
@@ -1119,14 +1295,27 @@ def build_card_4_rtx3060() -> tuple[int, str]:
             f'<text x="{cx:.1f}" y="{y_base2 + 39}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.2" fill="{SUBTLE}">{html.escape(r["sub"])}</text>'
         )
 
-    e2.append(f'<line x1="{ml2}" y1="{y_base2}" x2="{W2 - mr2}" y2="{y_base2}" stroke="{INK}" stroke-width="1.8" />')
-    svg2 = f'<svg width="{W2}" height="{H2}" viewBox="0 0 {W2} {H2}" style="display:block">{"".join(e2)}</svg>'
+    e2.append(
+        f'<line x1="{ml2}" y1="{y_base2}" x2="{W2 - mr2}" y2="{y_base2}" stroke="{INK}" stroke-width="1.8" />'
+    )
+    svg2 = (
+        f'<svg width="{W2}" height="{H2}" viewBox="0 0 {W2} {H2}" style="display:block">'
+        f"{''.join(e2)}</svg>"
+    )
+
+    rtx160_short = read_json(ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16.json")
+    rtx160_full = read_json(ROOT / "results/v3/rtx3060-160e-q3k-v3-cpu16-full.json")
+    rtx192_ext = read_json(ROOT / "results/v3/rtx3060-192e-q3k-v3-extended.json")
+    spd160_short = median(t["predicted_per_second"] for t in rtx160_short["trials"])
+    spd160_full = median(t["predicted_per_second"] for t in rtx160_full["trials"])
+    ram160_full_mib = rtx160_full["min_ram_available"] / 1048576.0
+    ram192_ext_mib = rtx192_ext["min_ram_available"] / 1048576.0
 
     body = f"""
     <div class="hdr">
       <div class="hdr-left">
-        <h1>Consumer 12 GB GPU + 16 GB RAM Serving Telemetry</h1>
-        <div class="subtitle">Measured on reference testbed (RTX 3060 12 GB + Core i5-10400 + 16 GB RAM, zero post-load file re-reads).</div>
+        <h1>Reference Testbed Telemetry (RTX 3060 12 GB + 16 GB RAM)</h1>
+        <div class="subtitle">Short-prompt timing (170 prompt / 32 decode tokens); 8K &amp; 16K runs test allocated q8_0 KV headroom only, not long-context speed or quality.</div>
       </div>
       <div class="legend">
         <span class="leg-item"><span class="leg-dot" style="border-radius:3px;background:{CHARCOAL}"></span>Peak VRAM (incl. desktop)</span>
@@ -1140,7 +1329,7 @@ def build_card_4_rtx3060() -> tuple[int, str]:
       {svg2}
     </div>
     <div class="ftr">
-      <div class="ftr-note">Median of 3 warmed server trials (170 prompt tokens, 32 generated tokens; --cache-ram 0 --ctx-checkpoints 0). Long-context 8K and 16K runs use --cache-type-k q8_0 --cache-type-v q8_0 (42.5 MiB and 85.0 MiB KV buffers).</div>
+      <div class="ftr-note">*160E cpu16 2K full suite ran {spd160_full:.2f} tok/s (vs. {spd160_short:.2f} short run) with {ram160_full_mib:.2f} MiB min free RAM &amp; {rtx160_full["peak_device_mib"]:,} MiB VRAM peak. 192E extended eval (no timing trials) hit {ram192_ext_mib:.2f} MiB min free RAM &amp; {rtx192_ext["peak_device_mib"]:,} MiB VRAM peak. 8K/16K q8_0 KV buffers are 42.5 / 85.0 MiB.</div>
       <div class="wordmark">saim-x<span>/</span>nemochonk-compression</div>
     </div>
     """
@@ -1168,7 +1357,9 @@ def render_all():
         browser = launch_browser(p)
         try:
             for filename, (width, doc_html) in cards:
-                page = browser.new_page(viewport={"width": width, "height": 1100}, device_scale_factor=2)
+                page = browser.new_page(
+                    viewport={"width": width, "height": 1150}, device_scale_factor=2
+                )
                 page.set_content(doc_html, wait_until="networkidle")
                 page.evaluate("document.fonts.ready")
                 page.wait_for_timeout(150)

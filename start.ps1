@@ -1,4 +1,4 @@
-# Windows x64. Requires Python 3.11+ with requests and huggingface_hub, and an NVIDIA CUDA 12.4+ driver.
+# Windows x64. Requires Python 3.11+ with requests, huggingface_hub, and psutil, and an NVIDIA CUDA 12.4+ driver.
 param(
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$WorkDir,
     [ValidateRange(1,65535)][int]$Port = 8080,

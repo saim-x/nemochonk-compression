@@ -1,58 +1,72 @@
-# `nemochonk-compression`
+# NemoChonk compression
 
-**Compressing and serving the 95B-parameter, 512-expert multimodal MoE (`OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored`) on consumer 12 GB+ GPUs with 16 GB+ system RAM — combining energy-weighted expert pruning, 3-bit `Q3_K` expert quantization, and selective CPU MoE offloading.**
+Run a pruned version of [NemoChonk Nano](https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/tree/ebe02149e9b716be26b00563031bbeed35c69ba2) locally with a 12 GB NVIDIA GPU and CPU offloading. The 95.19B-parameter text model has 512 routed experts per layer. This project selects a smaller set for each layer, quantizes the expert weights, and keeps ten experts active per token.
+
+**Start with 160E.** It stores 33.15B parameters in 15.33 GB. On the reference 12 GB desktop it generated 26.7–29.7 tokens/s in two short-prompt runs with the default settings. Both models put pressure on a 16 GB system. The 160E full suite left as little as 123 MiB of available host RAM.
 
 [![License: Apache-2.0](https://img.shields.io/badge/Code_License-Apache_2.0-blue.svg)](LICENSE)
 [![Model License](https://img.shields.io/badge/Model_License-Mistral_5_Ecosystem-10b981.svg)](MODEL_LICENSE.md)
 [![HF GGUF Suite](https://img.shields.io/badge/HF_Weights-saimcodes%2FNemoChonk--GGUF-f59e0b.svg)](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF)
 
-[Model weights](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF) · [Checksums](SHA256SUMS) · [Methods](docs/methods.md) · [Reproduce](docs/reproduce.md) · [Model Card](docs/model-card.md) · [Security](SECURITY.md) · [Citation](CITATION.cff) · [Raw results](results)
+[Model weights](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF) · [Checksums](SHA256SUMS) · [Methods](docs/methods.md) · [Reproduce](docs/reproduce.md) · [Model Card](docs/model-card.md) · [Security](SECURITY.md) · [Citation](CITATION.cff) · [Benchmark summary](results/v3/summary_v3.json) · [Raw results](results)
 
 ---
 
-## Released Tiers
+## Choose a model
 
-| Tier | Release Artifact | Size | Active / Total Experts | ARC-250 | Unseen `Tools-24` | Recommended Hardware |
-|---|---|---:|---:|---:|---:|---|
-| **`160E · Q3_K`** *(Recommended)* | `NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf` | **15.33 GB** | `10 / 160` | **80.4%** | **91.7%** (`22/24`) | **12 GB+ GPU + 16 GB+ RAM** (`27–30 tok/s` up to `16K` ctx) |
-| **`192E · Q3_K`** *(High-Accuracy)* | `upgrades/160-to-192-v3.ncd` *(2.51 GB patch)* | **17.76 GB** | `10 / 192` | **84.8%** | **100.0%** (`24/24`) | **12 GB+ GPU + 16–32 GB RAM** (`23–25.5 tok/s` up to `8K` ctx) |
-| **`224E · MXFP4`** *(Ceiling)* | `NemoChonk-224E-MXFP4-Q8_0-v2.gguf` | **26.33 GB** | `10 / 224` | **90.0%** | — | **24 GB GPU or 32 GB+ RAM** (`71.9%` MMLU, `63.0%` HellaSwag) |
+| Variant | Stored parameters | Model size | How to get it | Hardware notes |
+|---|---:|---:|---|---|
+| **160E Q3_K** | 33.15B | 15.33 GB | Download the GGUF | Tested with 12 GB VRAM and 16 GB host RAM. Close memory-heavy apps first. |
+| **192E Q3_K** | 38.79B | 17.76 GB | Apply the 2.51 GB patch to 160E | Allow 24–32 GB of host RAM as an estimate. The 16 GB test desktop reached **0.95 MiB** available. |
+| **224E MXFP4** | 44.43B | 26.33 GB | Download the GGUF | Comparison model tested on a Colab T4 with CPU offload and about 51 GiB of host RAM. Standalone GPU fit is unverified. |
 
-All three tiers preserve `100%` (`8/8`) on the core structured tool-calling suite and keep all 10 active experts per token, all shared experts, and all Mamba/SSM layers intact. Optional companions (`mmproj-F16.gguf` vision projector and `mtp-MXFP4-Q8_0.gguf` speculative draft head) are hosted alongside the weights.
+**What does 192E buy you?** On the same CPU evaluation items it answered 18 more ARC questions correctly and missed 7 that 160E got right. On HellaSwag it gained 26 and lost 11. The two models tied on MMLU and both hit the output limit in 21 of 50 code-tracing prompts on CUDA. These are small, fixed evaluation samples.
+
+The optional vision projector and draft head have only passed small CPU compatibility checks. See the [artifact list](docs/model-card.md#prepared-artifacts) for filenames and sizes.
 
 ---
 
 ## Quickstart (Consumer 12 GB+ GPU)
 
+Private downloads require access to both GitHub and Hugging Face. Use an account with read access to each. Stop the server before starting a different configuration.
+
 ### Windows x64
 
-Requires Windows x64, PowerShell 7, Python 3.11+, an AVX2 CPU, and an NVIDIA driver compatible with CUDA 12.4+. Disk space needed: **~18 GB free** for `160E`, or **~38 GB free** during `192E` byte-exact delta reconstruction (`15.33 GB` base + `2.51 GB` patch + `17.76 GB` reconstructed file + safety margin).
+Requires Windows x64, Git, GitHub CLI for private access, PowerShell 7, Python 3.11+, an AVX2 CPU, and an NVIDIA driver compatible with CUDA 12.4+. Disk space needed: **~18 GB free** for `160E`, or **~38 GB free** during `192E` delta reconstruction (`15.33 GB` base + `2.51 GB` patch + `17.76 GB` reconstructed file + working margin).
 
 ```powershell
-git clone https://github.com/saim-x/nemochonk-compression
+gh auth login
+gh repo clone saim-x/nemochonk-compression
 Set-Location nemochonk-compression
 python -m pip install requests huggingface-hub
+hf auth login
 
-# Recommended 12 GB+ GPU / 16 GB+ RAM tier (15.33 GB, --n-cpu-moe 16)
+# Recommended 12 GB+ GPU tier (15.33 GB, --n-cpu-moe 16)
 ./start.ps1 -WorkDir .\nemochonk -Variant 160E
 
-# Long-context 16K serving (auto-enables q8_0 KV cache)
+# Allocate a 16K q8_0 KV buffer (short-prompt timing verified; long-context speed/quality untested)
 ./start.ps1 -WorkDir .\nemochonk -Variant 160E -Context 16384
 
-# Higher-accuracy 192E tier (downloads only the 2.51 GB byte-exact upgrade patch on top of 160E)
+# Optional 192E variant (downloads the 2.51 GB delta patch on top of 160E)
 ./start.ps1 -WorkDir .\nemochonk -Variant 192E
 ```
 
 ### Linux x64
 
-Build `llama-server` from pinned `llama.cpp` commit `c6a808e3c4b9dfd7f1691a891137490d6046c223` with `-DGGML_CUDA=ON` (see [docs/reproduce.md](docs/reproduce.md)), download `NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf` with `scripts/fetch.py`, and launch [scripts/serve_12gb.sh](scripts/serve_12gb.sh):
+Follow the [Linux setup guide](docs/reproduce.md#install-the-models-on-linux) to build the pinned CUDA server and set `LLAMA_SERVER`. With that server installed, run these commands from the project root. The same guide covers the [192E upgrade](docs/reproduce.md#install-the-models-on-linux).
 
 ```bash
+python -m pip install requests huggingface-hub
+hf auth login
 python scripts/fetch.py NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf ./models --manifest SHA256SUMS
 CONTEXT=8192 bash scripts/serve_12gb.sh ./models/NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf
 ```
 
-The launcher binds strictly to `127.0.0.1:8080`, verifies every binary and GGUF file against [SHA256SUMS](SHA256SUMS), auto-enables `q8_0` KV cache (and bumps `192E` offload to `--n-cpu-moe 22`) above `2048` context, and disables RAM prompt caching and context checkpoints (`--cache-ram 0 --ctx-checkpoints 0`) to prevent host memory growth.
+Both launchers verify the model against [SHA256SUMS](SHA256SUMS). [Windows](start.ps1) also checks the runtime archives and installed binaries against hashes in the launcher. On [Linux](scripts/serve_12gb.sh), provide your own trusted build. Both bind to `127.0.0.1` on port `8080` by default, disable RAM prompt caching and context checkpoints, and switch to `q8_0` KV above 2,048 tokens. For 192E the default `--n-cpu-moe` rises from 20 to 22 at that threshold.
+
+### Test the local server
+
+Once the model has loaded, send a request from a second PowerShell window.
 
 ```powershell
 $body = @{
@@ -71,89 +85,95 @@ $reply.choices[0].message.content
 
 ![Breaking the 2-Bit Collapse Cliff](docs/figures/card_1_pareto_frontier.png)
 
-![NemoChonk-Nano-95B Compression Scorecard](docs/figures/card_2_downstream_recovery.png)
+![NemoChonk-Nano-95B Pruned-Model Scorecard](docs/figures/card_2_downstream_recovery.png)
 
-### Downstream Evaluation Summary
+### Downstream Evaluation Summary (Diagnostic Slices)
 
-| Evaluation | `112E · Q2_0` *(2-bit baseline, 8.75 GB)* | **`160E · Q3_K`** *(15.33 GB)* | **`192E · Q3_K`** *(17.76 GB)* | `224E · MXFP4` *(Ceiling, 26.33 GB)* |
+Multiple-choice benchmarks (`ARC`, `MMLU-114`, `HellaSwag-200`) use zero-shot raw completions constrained to a single greedy `A–D` letter (`temperature=0`, `seed=3060`) via `root ::= " " [ABCD]` grammar; see [docs/methods.md](docs/methods.md) for split construction and limitations.
+
+| Evaluation | `112E · Q2_0` *(24.69B, 8.75 GB)* | **`160E · Q3_K`** *(33.15B, 15.33 GB)* | **`192E · Q3_K`** *(38.79B, 17.76 GB)* | `224E · MXFP4` *(44.43B, 26.33 GB)* |
 |---|---:|---:|---:|---:|
-| **ARC-Challenge (n=250)** | [72/250 (28.8%)](results/arc112.json) *(CUDA)* | **[201/250 (80.4%)](results/v3/arc250_160_q3k_v3.json)** *(CPU)* | **[212/250 (84.8%)](results/v3/arc250_192_q3k_v3.json)** *(CPU)* | [225/250 (90.0%)](results/hybrid/extended224hi.json) *(T4)* |
-| **Matched ARC-50 (Reference CUDA, ref 92%)** | [12/50 (24.0%)](results/arc112.json) | **[42/50 (84.0%)](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)** | **[43/50 (86.0%)](results/v3/rtx3060-192e-q3k-v3.json)** | — *(T4: 44/50)* |
-| **MMLU (n=114, 2/subject)** | [34/114 (29.8%)](results/hybrid/breadth112.json) *(CUDA)* | **[69/114 (60.5%)](results/v3/breadth_160_q3k_v3.json)** *(CPU)* | **[69/114 (60.5%)](results/v3/breadth_192_q3k_v3.json)** *(CPU)* | [82/114 (71.9%)](results/hybrid/breadth224hi.json) *(T4)* |
-| **HellaSwag (n=200)** | [45/200 (22.5%)](results/hybrid/breadth112.json) *(CUDA)* | **[87/200 (43.5%)](results/v3/breadth_160_q3k_v3.json)** *(CPU)* | **[102/200 (51.0%)](results/v3/breadth_192_q3k_v3.json)** *(CPU)* | [126/200 (63.0%)](results/hybrid/breadth224hi.json) *(T4)* |
-| **Structured Tool Calling (`Tools-8`)** | [0/8 (0%)](results/tools112.json) *(CUDA)* | **[8/8 (100%)](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)** *(CPU & CUDA)* | **[8/8 (100%)](results/v3/rtx3060-192e-q3k-v3.json)** *(CPU & CUDA)* | [8/8 (100%)](results/hybrid/probes224hi.json) *(T4)* |
-| **Unseen-Schema Tool Calling (`Tools-24`, CUDA)** | — | **[22/24 (91.7%)](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)** | **[24/24 (100.0%)](results/v3/rtx3060-192e-q3k-v3-extended.json)** | — |
-| **Short Instructions (`Short-8` @ 512t)** | [4/8 (50.0%)](results/long112.json) *(CUDA)* | **[7/8](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)** *(CPU & CUDA `cpu-moe 16`)* | [6/8](results/v3/st_192_q3k_v3.json) *(CPU)* / **[7/8](results/v3/rtx3060-192e-q3k-v3.json)** *(CUDA)* | [7/8](results/hybrid/probes224hi.json) *(T4)* |
-| **CRUXEval Code Tracing (n=50 @ 512t)** | [3/50 (6.0%)](results/crux112.json) *(CUDA)* | [10/50 (20.0% / 62.5% non-trunc)](results/v3/crux50_160_q3k_v3.json) *(CPU)* | 14/50 *(≤512t subset, CUDA)* | [19/50 (38.0% / 73.1% non-trunc)](results/hybrid/probes224hi.json) *(T4)* |
-| **CRUXEval Code Tracing (n=50 @ 1024t, CUDA)** | — | **[19/50 (38.0% / 65.5% non-trunc)](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)** | **[18/50 (36.0% / 62.1% non-trunc)](results/v3/rtx3060-192e-q3k-v3-extended.json)** | — |
+| **ARC-Challenge (n=250, first 250 A–D)** | [72/250 (28.8%)](results/arc112.json) *(CUDA)* | **[201/250 (80.4%)](results/v3/arc250_160_q3k_v3.json)** *(CPU)* | **[212/250 (84.8%)](results/v3/arc250_192_q3k_v3.json)** *(CPU)* | [225/250 (90.0%)](results/hybrid/extended224hi.json) *(T4)* |
+| **Matched ARC-50 (CPU / T4; 95.19B ref `46/50`)** | — | **[42/50 (84.0%)](results/v3/arc250_160_q3k_v3.json)** *(ARC-250 prefix, CPU)* | [43/50 (86.0%)](results/v3/arc250_192_q3k_v3.json) *(ARC-250 prefix, CPU)* / [44/50 (88.0%)](results/v3/arc50_192_q3k_v3.json) *(dedicated CPU)* | [44/50 (88.0%)](results/hybrid/extended224hi.json) *(T4)* |
+| **Matched ARC-50 (Reference RTX 3060 CUDA)** | [12/50 (24.0%)](results/arc112.json) | **[42/50 (84.0%)](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)** | **[43/50 (86.0%)](results/v3/rtx3060-192e-q3k-v3.json)** | — |
+| **MMLU-114 (2/subject × 57, SHA-256 sample)** | [34/114 (29.8%)](results/hybrid/breadth112.json) *(CUDA)* | **[69/114 (60.5%)](results/v3/breadth_160_q3k_v3.json)** *(CPU)* | **[69/114 (60.5%)](results/v3/breadth_192_q3k_v3.json)** *(CPU)* | [82/114 (71.9%)](results/hybrid/breadth224hi.json) *(T4)* |
+| **HellaSwag-200 (validation, SHA-256 sample)** | [45/200 (22.5%)](results/hybrid/breadth112.json) *(CUDA)* | **[87/200 (43.5%)](results/v3/breadth_160_q3k_v3.json)** *(CPU)* | **[102/200 (51.0%)](results/v3/breadth_192_q3k_v3.json)** *(CPU)* | [126/200 (63.0%)](results/hybrid/breadth224hi.json) *(T4)* |
+| **Mock Tool Calling (`Tools-8`)** | [0/8 (0%)](results/tools112.json) *(CUDA)* | **[8/8 (100%)](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)** *(CUDA)* | **[8/8 (100%)](results/v3/rtx3060-192e-q3k-v3.json)** *(CPU & CUDA)* | [8/8 (100%)](results/hybrid/probes224hi.json) *(T4)* |
+| **Unseen-Schema Mock Tools (`Tools-24`, CUDA)** | — | **[22/24 (91.7%)](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)** | **[24/24 (100.0%)](results/v3/rtx3060-192e-q3k-v3-extended.json)** | — |
+| **Short Prompts (`Short-8` @ 512t)** | [4/8 (50.0%)](results/long112.json) *(CUDA)* | **[7/8](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)** *(CUDA `cpu-moe 16`)* / [6/8](results/v3/rtx3060-160e-q3k-v3.json) *(CUDA `cpu-moe 18`)* | [6/8](results/v3/st_192_q3k_v3.json) *(CPU)* / **[7/8](results/v3/rtx3060-192e-q3k-v3.json)** *(CUDA)* | [7/8](results/hybrid/probes224hi.json) *(T4)* |
+| **CRUXEval-50 @ 512t cap** | [3/50 (6.0%)](results/crux112.json) *(CUDA)* | [10/50 (20.0% / 62.5% non-trunc)](results/v3/crux50_160_q3k_v3.json) *(CPU)* | — *(not run at 512t cap)* | [19/50 (38.0% / 73.1% non-trunc)](results/hybrid/probes224hi.json) *(T4)* |
+| **CRUXEval-50 @ 1024t cap (CUDA)** | — | **[19/50 (38.0% / 65.5% non-trunc; 21 trunc)](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)** | **[18/50 (36.0% / 62.1% non-trunc; 21 trunc)](results/v3/rtx3060-192e-q3k-v3-extended.json)** | — |
 | **Vision Smoke Check (`mmproj-F16`, n=3)** | — | **[3/3 (100%)](results/v3/vision_160_q3k_v3.json)** *(CPU)* | — | — |
-| **MTP Companion (`mtp-MXFP4`)** | — | [Loads & accepts drafts](results/v3/mtp_160_q3k_v3.json) *(CPU compatibility check)* | — | — |
+| **MTP Companion (`mtp-MXFP4-Q8_0`)** | — | [Loads & accepts drafts](results/v3/mtp_160_q3k_v3.json) *(CPU repeated-prompt smoke check)* | — | — |
 
-### Reference Consumer Testbed Telemetry (12 GB VRAM / 16 GB RAM Floor)
+### Reference Consumer Testbed Telemetry (12 GB VRAM / 16 GB RAM)
 
-![Consumer 12 GB GPU + 16 GB RAM Serving Telemetry](docs/figures/card_4_rtx3060_memory_speed.png)
+![Reference Testbed Telemetry](docs/figures/card_4_rtx3060_memory_speed.png)
 
-All serving measurements below were collected on our **12 GB VRAM / 16 GB RAM reference floor** (Windows 11, Intel Core i5-10400, GeForce RTX 3060 12 GB, 16 GB DDR4 RAM; `-np 1 -fa on -lm none --fit off --cache-ram 0 --ctx-checkpoints 0`). GPUs with `16 GB+` VRAM or hosts with `24–32 GB` RAM can lower `--n-cpu-moe` for higher throughput. Each row reports the median of 3 warmed trials (`170` prompt tokens, `32` generated tokens):
+All serving rows below were recorded on the reference consumer testbed (Windows 11, Intel Core i5-10400, GeForce RTX 3060 12 GB, 16 GB DDR4 RAM; `-np 1 -fa on -lm none --fit off --cache-ram 0 --ctx-checkpoints 0`).
 
-| Tier & Profile | Context / KV | `--n-cpu-moe` | Prompt tok/s | Decode tok/s | Peak VRAM (incl. desktop) | Peak Server RSS | Min Free RAM |
-|---|---|---:|---:|---:|---:|---:|---:|
-| **[`160E · Q3_K` (Recommended)](results/v3/rtx3060-160e-q3k-v3-cpu16.json)** | `2,048` / `f16` (`20 MiB`) | `16` | `61.9` | **`29.69`** | `11,230 MiB` *(1,058 MiB free)* | `5,949 MiB` | `1,207 MiB` *(0 B re-read)* |
-| [`160E · Q3_K` (Extra VRAM headroom)](results/v3/rtx3060-160e-q3k-v3.json) | `2,048` / `f16` (`20 MiB`) | `18` | `58.2` | `28.35` | `10,943 MiB` *(1,345 MiB free)* | `6,361 MiB` | `843 MiB` *(0 B re-read)* |
-| [`160E · Q3_K` (4K ctx)](results/v3/rtx3060-160e-ctx4096-q8kv.json) | `4,096` / `q8_0` (`21 MiB`) | `16` | `60.1` | **`28.10`** | `11,613 MiB` *(675 MiB free)* | `5,946 MiB` | `2,785 MiB` |
-| [`160E · Q3_K` (8K ctx)](results/v3/rtx3060-160e-ctx8192-q8kv.json) | `8,192` / `q8_0` (`43 MiB`) | `16` | `60.1` | **`27.13`** | `11,632 MiB` *(656 MiB free)* | `5,914 MiB` | `3,139 MiB` |
-| **[`160E · Q3_K` (16K ctx)](results/v3/rtx3060-160e-ctx16384-q8kv.json)** | `16,384` / `q8_0` (`85 MiB`) | `16` | `60.2` | **`27.02`** | `11,601 MiB` *(687 MiB free)* | `5,948 MiB` | `3,140 MiB` |
-| **[`192E · Q3_K` (High-Acc 2K)](results/v3/rtx3060-192e-q3k-v3.json)** | `2,048` / `f16` (`20 MiB`) | `20` | `48.1` | **`25.50`** | `11,847 MiB` *(441 MiB free)* | `8,343 MiB` | `457 MiB` *(0 B re-read)* |
-| [`192E · Q3_K` (High-Acc 8K)](results/v3/rtx3060-192e-cpu22-ctx8192-q8kv.json) | `8,192` / `q8_0` (`43 MiB`) | `22` | `44.6` | **`22.95`** | `10,975 MiB` *(1,313 MiB free)* | `8,766 MiB` | `636 MiB` |
+> **Timing scope:** Every server speed row reports the median of 3 warmed trials of **170 prompt tokens and 32 generated tokens**. The `4K`, `8K`, and `16K` rows test **allocated `q8_0` KV buffer headroom** with that same short prompt (`170p/32g`) — they do **not** measure long-context throughput or long-context quality.
+
+| Tier & Run | Context Alloc / KV | `--n-cpu-moe` (CPU / GPU routed) | Prompt tok/s | Decode tok/s | Peak VRAM (incl. desktop) | Peak Server RSS | Min Free Host RAM |
+|---|---|---|---:|---:|---:|---:|---:|
+| **[`160E · Q3_K` 2K short run](results/v3/rtx3060-160e-q3k-v3-cpu16.json)** | `2,048` / `f16` (`20 MiB`) | `16` (`11 / 17`) | `61.9` | **`29.69`** | `11,230 MiB` *(1,058 MiB free)* | `5,949 MiB` | `1,207.2 MiB` |
+| **[`160E · Q3_K` 2K full suite](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)** | `2,048` / `f16` (`20 MiB`) | `16` (`11 / 17`) | `61.5` | **`26.73`** | **`11,998 MiB`** *(290 MiB free)* | `5,609 MiB` | **`123.37 MiB`** |
+| [`160E · Q3_K` 2K extra VRAM margin](results/v3/rtx3060-160e-q3k-v3.json) | `2,048` / `f16` (`20 MiB`) | `18` (`12 / 16`) | `58.2` | `28.35` | `10,943 MiB` *(1,345 MiB free)* | `6,361 MiB` | `842.9 MiB` |
+| [`160E · Q3_K` 4K alloc (`170p/32g`)](results/v3/rtx3060-160e-ctx4096-q8kv.json) | `4,096` / `q8_0` (`21 MiB`) | `16` (`11 / 17`) | `60.1` | `28.10` | `11,613 MiB` *(675 MiB free)* | `5,946 MiB` | `2,784.5 MiB` |
+| [`160E · Q3_K` 8K alloc (`170p/32g`)](results/v3/rtx3060-160e-ctx8192-q8kv.json) | `8,192` / `q8_0` (`43 MiB`) | `16` (`11 / 17`) | `60.1` | `27.13` | `11,632 MiB` *(656 MiB free)* | `5,914 MiB` | `3,138.6 MiB` |
+| [`160E · Q3_K` 16K alloc (`170p/32g`)](results/v3/rtx3060-160e-ctx16384-q8kv.json) | `16,384` / `q8_0` (`85 MiB`) | `16` (`11 / 17`) | `60.2` | `27.02` | `11,601 MiB` *(687 MiB free)* | `5,948 MiB` | `3,140.2 MiB` |
+| **[`192E · Q3_K` 2K primary run](results/v3/rtx3060-192e-q3k-v3.json)** | `2,048` / `f16` (`20 MiB`) | `20` (`14 / 14`) | `48.1` | **`25.50`** | `11,847 MiB` *(441 MiB free)* | `8,343 MiB` | `456.7 MiB` |
+| **[`192E · Q3_K` 2K extended eval](results/v3/rtx3060-192e-q3k-v3-extended.json)** | `2,048` / `f16` (`20 MiB`) | `20` (`14 / 14`) | — | — | **`12,010 MiB`** *(278 MiB free)* | `8,406 MiB` | **`0.95 MiB`** *(999,424 B)* |
+| [`192E · Q3_K` 8K alloc (`170p/32g`)](results/v3/rtx3060-192e-cpu22-ctx8192-q8kv.json) | `8,192` / `q8_0` (`43 MiB`) | `22` (`15 / 13`) | `44.6` | `22.95` | `10,975 MiB` *(1,313 MiB free)* | `8,766 MiB` | `636.0 MiB` |
 
 - **Synthetic `llama-bench` (3 repeats, `-fa 1 -t 6 -lm none`):**
   - `160E · Q3_K` (`-ncmoe 16`, [bench160q3v3.json](results/v3/bench160q3v3.json)): **`157.38 ± 0.98 tok/s`** (`pp512`), **`29.88 ± 0.34 tok/s`** (`tg128`).
   - `192E · Q3_K` (`-ncmoe 20`, [bench192q3v3.json](results/v3/bench192q3v3.json)): **`104.34 ± 7.87 tok/s`** (`pp512`), **`23.41 ± 2.79 tok/s`** (`tg128`).
-- **Memory guidance:** Because NemoChonk is a hybrid Mamba/Attention architecture, `q8_0` KV buffers stay under `85 MiB` even at `16,384` context. `160E · Q3_K` (`5.9 GiB` RSS) runs comfortably alongside desktop apps on 16 GB RAM; `192E · Q3_K` (`8.3–8.8 GiB` RSS) fits a quiet 16 GB system and is effortless on `24–32 GB` RAM.
+- **Host RAM constraints & variance:** **16 GB system RAM is constrained** when offloading MoE weights on a desktop OS. Under identical `--n-cpu-moe 16` `2K` settings, `160E · Q3_K` measured `29.69 tok/s` (`1,207.2 MiB` min free RAM, `11,230 MiB` peak VRAM) in the short timing run but `26.73 tok/s` (`123.37 MiB` min free RAM, `11,998 MiB` peak VRAM) across the full multi-suite run. For `192E · Q3_K` (`8,343–8,766 MiB` peak RSS), the extended CUDA run dropped to **`0.95 MiB` (`999,424 B`)** minimum available RAM (`12,010 MiB` peak VRAM). Although `llama-server` itself recorded `0 B` change in its process read counter after startup across checked runs, background OS/desktop activity can still exhaust free RAM and trigger host paging. We advise **24–32 GB system RAM for `192E · Q3_K` as an estimate**, and closing memory-heavy desktop apps on 16 GB systems.
 
 ---
 
 ## Design Findings & What Didn't Work
 
-Unlike smaller MoEs such as [Inkling-2-Mini](https://github.com/saim-x/inkling-prune) (`30B`, `128E`), **NemoChonk-Nano-95B** packs **90.19 billion routed expert weights** across **28 routed layers × 512 experts** (`768 × 4096` projections). Even at `1.0` bit per weight, routed experts alone exceed `10.5 GiB` before dense layers or KV cache. Here is what controlled ablations established:
+The upstream `NemoChonk-Nano-95B` text architecture stores **90.19 billion routed expert weights** across **28 routed layers × 512 experts** (`768 × 4096` projections) inside its `95.19B` total text parameters. Even at `1.0` bit per weight, routed weights alone occupy `10.50 GiB` before scales, dense weights, KV cache, or runtime buffers. Observed ablation findings:
 
-1. **Why 2-bit expert compression (`Q2_0` / `IQ2_S`) breaks down:** Our initial full-VRAM attempt (`112E · Q2_0`, `8.75 GB`) reached `57.25 tok/s` natively on a 12 GB GPU with `41/41` GPU layers, but collapsed to `24%` ARC-50 (`28.8%` ARC-250) and `0/8` tools. Keeping twice as many experts in 2-bit (`224E · Q2_0` at `14.33 GB` and `224E · IQ2_S` at `15.88 GB`) still failed (`38%–44%` ARC-50, `PPL 26.3–27.7`). Even an unpruned `512E · Q2_0` control dropped to `66.3%` top-token agreement. Shifting routed experts to **3-bit `Q3_K`** with selective CPU MoE offloading broke this cliff immediately (`PPL 9.53–10.83`, `80.4%–84.8%` ARC-250, `100%` `Tools-8`).
-2. **Dense `Q8_0 → Q4_K_M` is nearly free (`+0.024` nats KLD for `2.1 GB` saved):** Direct ablation on identical `160E · MXFP4` experts (`Q8_0` dense: `PPL 8.72`, `KLD 0.486` vs `Q4_K_M` dense: `PPL 9.01`, `KLD 0.510`) proved dense quantization costs almost nothing, freeing `2.1 GB` to preserve higher-precision routed experts.
-3. **Multi-domain calibration & unseen-schema tool generalization:** Calibrating with [calibrate_v3.py](scripts/calibrate_v3.py) across ARC-train (excluding all 250 test IDs/stems), WikiText-train, Python traces, tool schemas, and multilingual pairs traded a tiny WikiText-2 PPL shift (`10.56 → 10.83` on `160E · Q3_K`) to recover `8/8` tool calling and `7/8` short instructions. Testing on an independent 24-prompt suite with completely unseen function names and boolean/float/int schemas (`Tools-24` in [capabilities.py](scripts/capabilities.py)) confirmed real generalization: **`22/24` (`91.7%`)** on `160E · Q3_K` and **`24/24` (`100%`)** on `192E · Q3_K`.
-4. **Layer-aware boundary precision beats all-down `MXFP4`:** Early lexical blocks (`L3–L9`) and output blocks (`L36–L37`) exhibit much flatter routing (`52.6%–64.5%` coverage at `160E`) than the spiky semantic core (`L10–L34`, `79%–90%`). Protecting only those 8 boundary layers in lossless `MXFP4` (`16.14 GB`, `PPL 10.26`, `KLD 0.268`) outperformed keeping all 28 `ffn_down_exps` in `MXFP4` (`16.76 GB`, `PPL 10.30`, `KLD 0.283`) while saving `620 MB`.
+1. **2-bit routed-expert builds (`Q2_0` / `IQ2_S`) collapsed on science reasoning:** Fitting entirely in 12 GB VRAM (`112E · Q2_0`, `24.69B`, `8.75 GB`) achieved `57.25 tok/s` short-prompt decode (`41/41` layers on GPU), but dropped to `24.0%` ARC-50 (`28.8%` ARC-250), `PPL 45.98`, and `0/8` on `Tools-8`. Keeping twice as many experts in 2-bit (`224E · Q2_0` at `14.33 GB` and `224E · IQ2_S` at `15.88 GB`, neither tested on `Tools-8`) scored below the 3-bit variants on ARC-50 (`38%–44%`, `PPL 26.33–27.69`). Even an unpruned `512E · Q2_0` control (`28.70 GB`, [inventory512.json](results/inventory512.json)) dropped to `66.3%` top-token agreement (`PPL 12.99`, [kld512.txt](results/kld512.txt)). Moving pruned experts to **3-bit `Q3_K`** with CPU MoE offloading yielded `PPL 9.53–10.83`, `80.4%–84.8%` ARC-250, and `8/8` `Tools-8`.
+2. **Multi-domain calibration (`calibrate_v3.py`) & unseen-schema mock tool check:** Stage-2 calibration (`224E → 160E / 192E`) used `16 × 512` tokens (`81,920` expert assignments/layer on `224E · MXFP4`) spanning `ARC-Challenge` train (excluding all ARC-250 test IDs and case-folded stems), `WikiText-2` train prose, and small synthetic Python trace, `[AVAILABLE_TOOLS]`/`[TOOL_CALLS]`, and multilingual sets. Compared with an earlier `160E · Q3_K` build calibrated without those extra domains (`PPL 10.56`, `ARC-50 44/50`), the `v3` `160E · Q3_K` build showed `PPL 10.83`, `ARC-250 201/250 (80.4%)`, `8/8` `Tools-8`, and `7/8` `Short-8`. Because calibration includes tool-call formatting templates, we also ran a 24-prompt synthetic unseen-schema mock tool suite (`Tools-24` in [capabilities.py](scripts/capabilities.py), disjoint in tool names and schemas from both `Tools-8` and `calibrate_v3.py`): on reference CUDA, `160E · Q3_K` scored **`22/24` (`91.7%`)** and `192E · Q3_K` scored **`24/24` (`100.0%`)**.
+3. **Layer-aware boundary `MXFP4` vs. all-down `MXFP4`:** In Stage-2 calibration (`selection-160-v3.json`, `224E → 160E`, `81,920` assignments/layer, mean `88.90%`), route coverage is lower in the early entry blocks (`L3–L9`: `81.6%–85.3%`) and slightly lower at output blocks (`L36–L37`: `88.2%–88.3%`) than across the core (`L10–L34`: `87.6%–93.9%`). Keeping those 8 boundary layers in **source `MXFP4`** (`16.14 GB`, `PPL 10.26`, `KLD 0.268` vs. `224E`) edged out keeping all 28 `ffn_down_exps` in source `MXFP4` (`16.76 GB`, `PPL 10.30`, `KLD 0.283`) while using `620 MB` less weight.
 
-![Layer-Aware MoE Sparsity Profile](docs/figures/card_3_layer_routing_entropy.png)
+![Per-Layer Calibration Route Coverage](docs/figures/card_3_layer_routing_entropy.png)
 
-### Complete Screening Ablation Table (510-Token WikiText-2 & Matched ARC-50)
+### Screening Ablation Table (510-Token WikiText-2 & Matched ARC-50)
 
-| Model / Ablation | Experts / Precision | File Size | Perplexity ↓ | KLD vs 224E ↓ | Matched ARC-50 ↑ | Short-8 ↑ | Tools-8 ↑ | Role |
-|---|---|---:|---:|---:|---:|---:|---:|---|
-| 95B Reference | `512E` MXFP4 + Q8_0 | 53.38 GB | 5.58 | — | **46/50 (92%)** | — | — | Source reference |
-| **`224E · MXFP4`** | `224E` MXFP4 + Q8_0 | **26.33 GB** | **7.08** | 0.000 | **44/50 (88%)** | **7/8** | **8/8** | **Released Ceiling** |
-| `224E · Q3_K` | `224E` Q3_K + Q4_K_M | 20.19 GB | 8.46 | 0.120 | 42/50 (84%) | 7/8 | 8/8 | Ablation control |
-| `160E · MXFP4` | `160E` MXFP4 + Q4_K_M | 18.19 GB | 9.00 | 0.198 | **45/50 (90%)** | 5/8 | 8/8 | Optional patch (`hi-to-160mx.ncd`) |
-| **`192E · Q3_K`** | `192E` Q3_K + Q4_K_M | **17.76 GB** | **9.53** | **0.213** | **44/50** *(CPU)* | 6/8 *(CPU)* | **8/8** | **Released High-Acc (`160-to-192-v3.ncd`)** |
-| `160E · Boundary MXFP4` | `160E` Boundary MXFP4 + Q3_K | 16.14 GB | 10.26 | 0.268 | 41/50 (82%) | 7/8 | 8/8 | Layer-aware ablation |
-| `160E · Asym Down` | `160E` down=MXFP4, up=Q3_K | 16.76 GB | 10.30 | 0.283 | 41/50 (82%) | 7/8 | 8/8 | Ablation control |
-| **`160E · Q3_K`** | `160E` Q3_K + Q4_K_M | **15.33 GB** | **10.83** | **0.304** | **42/50 (84%)** | **7/8** | **8/8** | **Released Recommended** |
-| `128E · MXFP4` | `128E` MXFP4 + Q4_K_M | 15.18 GB | 11.10 | — | 44/50 (88%) | — | — | Same-size precision ablation |
-| `224E · IQ2_S` | `224E` IQ2_S + Q4_K_M | 15.88 GB | 27.69 | — | 22/50 (44%) | — | — | Collapsed 2-bit baseline |
-| `224E · Q2_0` | `224E` Q2_0 + Q4_K_M | 14.33 GB | 26.33 | — | 19/50 (38%) | 8/8 | — | Collapsed 2-bit baseline |
-| `112E · Q2_0` | `112E` Q2_0 + Q4_K_M | 8.75 GB | 45.98 | — | 12/50 (24%) | 4/8 | 0/8 | Collapsed 2-bit full-VRAM baseline |
+| Model / Ablation | Experts / Precision | Stored Params | File Size | Perplexity ↓ | KLD vs 224E ↓ | Matched ARC-50 ↑ | Short-8 ↑ | Tools-8 ↑ | Role |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 95.19B Text Reference | `512E` MXFP4 + Q8_0 | 95.19B | 53.38 GB | 5.58 | — | **46/50 (92%)** *(CPU)* | — | — | Converted text reference |
+| **`224E · MXFP4`** | `224E` MXFP4 + Q8_0 | **44.43B** | **26.33 GB** | **7.08–7.09** | 0.000 | **44/50 (88%)** *(T4)* | **7/8** *(T4)* | **8/8** *(T4)* | **Prepared Ceiling** |
+| `224E · Q3_K` | `224E` Q3_K + Q4_K_M | 44.43B | 20.19 GB | 8.46 | 0.120 | 42/50 (84%) *(CPU)* | 7/8 *(CPU)* | 8/8 *(CPU)* | Ablation control |
+| `160E · MXFP4` | `160E` MXFP4 + Q4_K_M | 33.15B | 18.19 GB | 9.00 | 0.198 | 45/50 *(v3 log)* / 44/50 *(hybrid)* | 5/8 *(CPU)* | 8/8 *(CPU)* | Optional patch (`hi-to-160mx.ncd`) |
+| **`192E · Q3_K`** | `192E` Q3_K + Q4_K_M | **38.79B** | **17.76 GB** | **9.53** | **0.213** | **43/50** *(prefix CPU & CUDA)* / **44/50** *(ded. CPU)* | 6/8 *(CPU)* / **7/8** *(CUDA)* | **8/8** | **Prepared High-Acc (`160-to-192-v3.ncd`)** |
+| `160E · Boundary MXFP4` | `160E` Boundary MXFP4 + Q3_K | 33.15B | 16.14 GB | 10.26 | 0.268 | 41/50 (82%) *(CPU)* | 7/8 *(CPU)* | 8/8 *(CPU)* | Layer-aware ablation |
+| `160E · Asym Down` | `160E` down=MXFP4, up=Q3_K | 33.15B | 16.76 GB | 10.30 | 0.283 | 41/50 (82%) *(CPU)* | 7/8 *(CPU)* | 8/8 *(CPU)* | Ablation control |
+| **`160E · Q3_K`** | `160E` Q3_K + Q4_K_M | **33.15B** | **15.33 GB** | **10.83** | **0.304** | **42/50 (84%)** *(prefix CPU & CUDA)* | **7/8** *(CUDA `cpu16`)* | **8/8** | **Prepared Recommended** |
+| `128E · MXFP4` | `128E` MXFP4 + Q4_K_M | 27.51B | 15.18 GB | 11.10 | — | 44/50 (88%) *(CPU)* | — | — | Same-size precision ablation |
+| `224E · IQ2_S` | `224E` IQ2_S + Q4_K_M | 44.43B | 15.88 GB | 27.69 | — | 22/50 (44%) *(CPU)* | — | — | Collapsed 2-bit baseline |
+| `224E · Q2_0` | `224E` Q2_0 + Q4_K_M | 44.43B | 14.33 GB | 26.33 | — | 19/50 (38%) *(CPU)* | 8/8 *(CPU)* | — | Collapsed 2-bit baseline |
+| `112E · Q2_0` | `112E` Q2_0 + Q4_K_M | 24.69B | 8.75 GB | 45.98 | — | 12/50 (24%) *(CUDA)* | 4/8 *(CUDA)* | 0/8 *(CUDA)* | Collapsed 2-bit full-VRAM baseline |
 
 ### Known Caveats & Failure Modes
 
-- **Greedy `<think>` repetition loop on `'cat' → 'gato'`:** The single consistent `Short-8` failure across `160E · Q3_K` and `192E · Q3_K` is the Spanish translation prompt at `temperature=0`, where a degraded lexical lookup traps `<think>` in a self-doubt loop (`"cat" no, "cat" = "cat" no...`) until exhausting the 512-token cap ([rtx3060-160e-q3k-v3-cpu16-full.json](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)).
-- **CPU vs. CUDA tie-breaking:** Minor deterministic variance exists between CPU and CUDA backends (`192E · Q3_K` scores `44/50` ARC-50 & `6/8` Short on CPU vs. `43/50` & `7/8` on CUDA; `160E · Q3_K` scores `7/8` Short at `--cpu-moe 16` vs. `6/8` at `--cpu-moe 18`). Both are reported explicitly without mixing runs.
-- **Scope limits:** `WikiText-2` (`510` tokens), `MMLU-114`, `HellaSwag-200`, `Tools-8/24`, and `Vision-3` are diagnostic slices rather than full-leaderboard replacements. The `mtp-MXFP4-Q8_0.gguf` check confirms CPU load-and-accept compatibility on a repeated prompt and is not a real-world GPU speedup benchmark. See [docs/methods.md](docs/methods.md) for full caveats.
+- **Greedy `<think>` repetition loop on `'cat' → 'gato'`:** The consistent `Short-8` failure across `160E · Q3_K` (`--n-cpu-moe 16`) and `192E · Q3_K` (CUDA) is the Spanish translation prompt at `temperature=0`, where `<think>` loops until hitting the 512-token cap ([rtx3060-160e-q3k-v3-cpu16-full.json](results/v3/rtx3060-160e-q3k-v3-cpu16-full.json)).
+- **Run-to-run variation.** Greedy results varied by run, backend and offload setting (`192E · Q3_K`: `44/50` dedicated CPU ARC-50 vs. `43/50` ARC-250 CPU prefix and `43/50` CUDA; `6/8` Short-8 on CPU vs. `7/8` on CUDA; `160E · Q3_K`: `7/8` Short-8 at `--n-cpu-moe 16` vs. `6/8` at `--n-cpu-moe 18`). All runs are reported separately without combining backends.
+- **Evaluation scope limits:** `WikiText-2` (`510` tokens), `ARC-50/250`, `MMLU-114`, `HellaSwag-200`, `Tools-8`, `Tools-24`, `Short-8`, `CRUXEval-50`, and `Vision-3` are diagnostic slices rather than full-leaderboard evaluations. `Tools-24` tests synthetic single-turn mock schemas and does not establish general multi-turn agentic reliability. The `mtp-MXFP4-Q8_0.gguf` log verifies CPU load-and-accept behavior on a repeated sentence only, not real-world GPU speedup. See [docs/methods.md](docs/methods.md) for full caveats.
 
 ---
 
 ## Reproducibility, License & Attribution
 
 1. Pinned source checkpoint and `llama.cpp` revision (`c6a808e3c4b9dfd7f1691a891137490d6046c223`): [configs/source.json](configs/source.json).
-2. Bit-exact rebuild instructions (fast path from `224E · MXFP4 + imatrix_224_v3.gguf` or full rebuild from the 95B source shards): [docs/reproduce.md](docs/reproduce.md).
-3. Verify all 27 automated unit & repository-integrity tests (`python -m unittest discover -s tests -v`) and regenerate all 4 editorial figures (`python scripts/make_figures.py`).
+2. Rebuild instructions from `224E · MXFP4 + imatrix_224_v3.gguf` or the pinned source shards: [docs/reproduce.md](docs/reproduce.md).
+3. Run the automated unit and repository-integrity test suite (`python -m unittest discover -s tests -v`) and regenerate all 4 figures (`python scripts/make_figures.py`).
 
-- **Code license:** [Apache 2.0](LICENSE) for all compression scripts, launchers, and benchmark tooling.
+- **Code license:** [Apache 2.0](LICENSE) for all compression scripts, launchers, and evaluation tooling.
 - **Model license:** [Mistral 5 Ecosystem Open-Weight License](MODEL_LICENSE.md) for all model weights and derivatives. **Attribution notice 2026 - Mistral.**
-- **Security & Citation:** See [SECURITY.md](SECURITY.md) and [CITATION.cff](CITATION.cff). Derived weights inherit upstream refusal-behavior edits from `OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored`; keep endpoints local and review generated code/tool calls before execution.
+- **Security & Citation:** See [SECURITY.md](SECURITY.md) and [CITATION.cff](CITATION.cff). Derived weights inherit upstream refusal-behavior edits from `OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored`; keep endpoints bound locally and review generated code or tool calls before execution.

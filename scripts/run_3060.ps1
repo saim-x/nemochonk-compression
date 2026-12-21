@@ -1,16 +1,22 @@
 param(
-    [Parameter(Mandatory)][string]$Model,
-    [string]$Server = "llama-server.exe",
-    [int]$Context = 2048,
+    [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Model,
+    [ValidateNotNullOrEmpty()][string]$Server = "llama-server.exe",
+    [ValidateRange(256,131072)][int]$Context = 2048,
     [ValidateRange(0,40)][int]$CpuMoe = 0,
-    [ValidateRange(1,128)][int]$Threads = 0,
+    [ValidateRange(0,128)][int]$Threads = 0,
     [ValidateSet('','f16','q8_0','q4_0')][string]$CacheTypeK = '',
     [ValidateSet('','f16','q8_0','q4_0')][string]$CacheTypeV = '',
     [ValidateRange(-1,1048576)][int]$ReasoningBudget = -1,
     [ValidateSet('none','mmap')][string]$LoadMode = 'none',
-    [int]$Port = 8080
+    [ValidateRange(1,65535)][int]$Port = 8080
 )
 $ErrorActionPreference = 'Stop'
+if (!(Test-Path -LiteralPath $Model -PathType Leaf)) {
+    throw "Model file not found: $Model"
+}
+if (!(Test-Path -LiteralPath $Server -PathType Leaf) -and !(Get-Command $Server -ErrorAction SilentlyContinue)) {
+    throw "Server executable not found: $Server"
+}
 if ($Threads -le 0) {
     $Threads = [Math]::Max(4, [int][Math]::Floor([Environment]::ProcessorCount / 2))
 }

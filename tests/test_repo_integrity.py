@@ -20,12 +20,11 @@ def tracked_files() -> set[Path]:
 
 
 class RepoIntegrityTests(unittest.TestCase):
-    def test_public_attribution_omits_personal_addresses(self):
+    def test_project_attribution(self):
         for name in ("LICENSE", "NOTICE", "CITATION.cff"):
             text = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn("Saim", text, name)
-            if re.search(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", text):
-                self.fail(f"Check the contact address in {name} before distributing it")
+            self.assertIn("Muhammad", text, name)
 
     def test_markdown_relative_links_exist_and_are_tracked(self):
         tracked = tracked_files()

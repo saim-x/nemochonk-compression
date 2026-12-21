@@ -4,15 +4,30 @@ license_name: mistral-5-ecosystem-open-weight-license
 license_link: LICENSE.md
 base_model: OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored
 base_model_relation: quantized
+pipeline_tag: text-generation
+library_name: gguf
 tags:
   - gguf
+  - llama.cpp
   - moe
+  - mixture-of-experts
   - nemochonk
+  - mistral
   - expert-pruning
+  - quantization
+  - q3_k
   - cpu-offloading
+  - rtx-3060
+  - 12gb-vram
+  - local-llm
+  - saimcodes
 ---
 
 # NemoChonk Nano · Pruned GGUF models for local inference
+
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--0077--6012-A6CE39.svg)](https://orcid.org/0009-0002-0077-6012) [![Code: GitHub](https://img.shields.io/badge/Code-saim--x%2Fnemochonk--compression-24292e.svg)](https://github.com/saim-x/nemochonk-compression) [![Code License: Apache-2.0](https://img.shields.io/badge/Code_License-Apache_2.0-blue.svg)](https://github.com/saim-x/nemochonk-compression/blob/main/LICENSE)
+
+**Author:** **Muhammad Saim** ([`@saimcodes`](https://huggingface.co/saimcodes) · [`github.com/saim-x`](https://github.com/saim-x)), National University of Computer and Emerging Sciences (FAST NUCES) · ORCID [`0009-0002-0077-6012`](https://orcid.org/0009-0002-0077-6012) · [X (`@saimcodes`)](https://x.com/saimcodes) · [Substack](https://substack.com/@saimcodes) · `k230708@nu.edu.pk`
 
 These models derive from [OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored](https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/tree/ebe02149e9b716be26b00563031bbeed35c69ba2). The parent has 95.19B text parameters and 512 routed experts per layer. Muhammad Saim selected smaller expert sets using calibration data and quantized the routed weights for CPU and GPU inference.
 
@@ -25,8 +40,6 @@ These models derive from [OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored](http
 ![NemoChonk-Nano-95B Pruned-Model Scorecard](figures/card_2_downstream_recovery.png)
 
 ## Prepared Artifacts
-
-For restricted downloads, sign in with `gh auth login` and `hf auth login` using accounts with read access.
 
 | Tier / Artifact | File | Stored Params | Size | ARC-250 | Mock `Tools-8` / Unseen `Tools-24` | Hardware & Memory Notes |
 |---|---|---:|---:|---:|---:|---|
@@ -102,6 +115,24 @@ Both Q3_K models repeated reasoning until the token limit on a simple Spanish tr
 ![Breaking the 2-Bit Collapse Cliff](figures/card_1_pareto_frontier.png)
 
 The upstream `95.19B` text architecture stores `90.19B` routed expert weights across `28 × 512` experts (`10.50 GiB` even at `1.0` bpw). Across our ablations, 2-bit routed-expert builds (`112E · Q2_0`, `224E · Q2_0`, `224E · IQ2_S`) degraded sharply on science reasoning (`24%–44%` ARC-50, `PPL 26.33–45.98`), and the full-VRAM `112E · Q2_0` build scored `0/8` on `Tools-8` (`224E · Q2_0` and `224E · IQ2_S` were not evaluated on `Tools-8`). Shifting pruned experts to **3-bit `Q3_K`** with `Q4_K_M` dense matrices and selective CPU MoE offloading recovers `80.4%–84.8%` ARC-250 and `91.7%–100%` unseen-schema mock `Tools-24` while running on a 12 GB consumer GPU.
+
+## Related MoE Compression Releases
+
+- **[`saimcodes/Inkling-2-Mini-LA-REAP-64E-GGUF`](https://huggingface.co/saimcodes/Inkling-2-Mini-LA-REAP-64E-GGUF)** — Loop-Aware Compression (`LA-REAP` & `LA-Quant`) for Inkling 2 Mini on 12 GB GPUs ([Code](https://github.com/saim-x/inkling-prune) · [Zenodo DOI: `10.5281/zenodo.25058774`](https://doi.org/10.5281/zenodo.25058774)).
+- **[`saimcodes/Qwen4-35B-A3B-S8-Turbo-GGUF`](https://huggingface.co/saimcodes/Qwen4-35B-A3B-S8-Turbo-GGUF)** — Running Alibaba's 56.4B Qwen4-35B-A3B MoE offline on a stock 2017 Samsung Galaxy S8 ([Code](https://github.com/saim-x/qwen4-35b-a3b-s8) · [Write-Up](https://saim-x.github.io/qwen4-35b-a3b-s8/blog/)).
+
+## Citation
+
+```bibtex
+@software{saim2026nemochonk,
+  title   = {nemochonk-compression: Expert Pruning and 3-Bit Compression for NemoChonk-Nano-95B on Consumer GPUs},
+  author  = {Saim, Muhammad},
+  year    = {2026},
+  month   = dec,
+  url     = {https://github.com/saim-x/nemochonk-compression},
+  note    = {National University of Computer and Emerging Sciences (FAST NUCES). ORCID: 0009-0002-0077-6012. Models: https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF}
+}
+```
 
 ## License, Safety & Attribution
 

@@ -26,6 +26,18 @@ class RepoIntegrityTests(unittest.TestCase):
             self.assertIn("Saim", text, name)
             self.assertIn("Muhammad", text, name)
 
+    def test_apache_license_has_canonical_grants_and_disclaimers(self):
+        text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+        for clause in (
+            "2. Grant of Copyright License.",
+            "3. Grant of Patent License.",
+            "no-charge, royalty-free, irrevocable",
+            "MERCHANTABILITY, or FITNESS FOR A",
+            "9. Accepting Warranty or Additional Liability.",
+            "Copyright 2026 Muhammad Saim",
+        ):
+            self.assertIn(clause, text)
+
     def test_markdown_relative_links_exist_and_are_tracked(self):
         tracked = tracked_files()
         md_files = [ROOT / "README.md", ROOT / "SECURITY.md", *sorted((ROOT / "docs").glob("*.md"))]

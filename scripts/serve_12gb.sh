@@ -133,6 +133,17 @@ if [[ ! -x "$SERVER" ]] && ! command -v "$SERVER" >/dev/null 2>&1; then
   die "Server executable not found: $SERVER"
 fi
 
+case "$MODEL_BASE" in
+  NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf|NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf|NemoChonk-224E-MXFP4-Q8_0-v2.gguf)
+    variant="${MODEL_BASE#NemoChonk-}"
+    python_bin="$(command -v python3 || command -v python || true)"
+    if [[ -n "$python_bin" ]]; then
+      "$python_bin" "$SCRIPT_DIR/headroom.py" "${variant%%-*}" --context "$CONTEXT" --cpu-moe "$CPU_MOE" --advisory >&2 \
+        || echo "WARNING: Could not check available RAM and VRAM." >&2
+    fi
+    ;;
+esac
+
 EXTRA_FLAGS=()
 if (( CPU_MOE > 0 )); then
   EXTRA_FLAGS+=(--n-cpu-moe "$CPU_MOE")

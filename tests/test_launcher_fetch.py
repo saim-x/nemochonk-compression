@@ -480,7 +480,7 @@ class WindowsLauncherTests(unittest.TestCase):
             repo = td_path / "repo"
             scripts_dir = repo / "scripts"
             scripts_dir.mkdir(parents=True)
-            for fname in ("fetch.py", "upgrade.py", "run_3060.ps1"):
+            for fname in ("fetch.py", "upgrade.py", "headroom.py", "run_3060.ps1"):
                 shutil.copy2(ROOT / "scripts" / fname, scripts_dir / fname)
 
             work = td_path / "work"
@@ -590,6 +590,7 @@ class WindowsLauncherTests(unittest.TestCase):
             self.assertFalse(m192.exists())
             r1 = self._run_ps(test_start, ["-WorkDir", str(work), "-Variant", "192E"], env=env)
             self.assertEqual(r1.returncode, 0, r1.stderr + r1.stdout)
+            self.assertIn("192E | context 2048 | --n-cpu-moe 20", r1.stdout)
             self.assertTrue(m192.exists())
             self.assertEqual(m192.read_bytes(), ref192.read_bytes())
             cmd1 = arg_log.read_text(encoding="utf-8")
@@ -604,6 +605,7 @@ class WindowsLauncherTests(unittest.TestCase):
                 env=env,
             )
             self.assertEqual(r2.returncode, 0, r2.stderr + r2.stdout)
+            self.assertIn("192E | context 8192 | --n-cpu-moe 22", r2.stdout)
             cmd2 = arg_log.read_text(encoding="utf-8")
             self.assertIn("--n-cpu-moe 22", cmd2)
             self.assertIn("--cache-type-k q8_0", cmd2)

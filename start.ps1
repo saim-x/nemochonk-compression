@@ -157,9 +157,9 @@ if (!$PSBoundParameters.ContainsKey('CpuMoe')) {
     $CpuMoe = $selected.CpuMoe
     if ($Variant -eq '192E' -and $Context -gt 2048) { $CpuMoe = 22 }
 }
-if ($Context -gt 2048 -and !$CacheTypeK -and !$CacheTypeV) {
-    $CacheTypeK = 'q8_0'
-    $CacheTypeV = 'q8_0'
+if ($Context -gt 2048) {
+    if (!$CacheTypeK) { $CacheTypeK = 'q8_0' }
+    if (!$CacheTypeV) { $CacheTypeV = 'q8_0' }
 }
 $model = $selected.File
 $modelsDir = Join-Path $root 'models'
@@ -190,6 +190,8 @@ if ($Variant -eq '192E') {
     if ($LASTEXITCODE) { throw "Model verification or download failed for $model" }
 }
 if ($PrepareOnly) { return }
+& $python "$PSScriptRoot/scripts/headroom.py" $Variant --context $Context --cpu-moe $CpuMoe --advisory
+if ($LASTEXITCODE) { Write-Warning 'Could not check available RAM and VRAM.' }
 $runArgs = @{
     Model           = $target
     Server          = $server

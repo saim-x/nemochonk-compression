@@ -1,6 +1,6 @@
 # Reproducing NemoChonk compression and evaluation
 
-Use Python 3.11 or 3.12. Start in the repository root. For private staging, sign in to GitHub before cloning and run `hf auth login` with read access to the [model repository](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF). Never put tokens in commands or logs. Read [MODEL_LICENSE.md](../MODEL_LICENSE.md) before using the weights.
+Use Python 3.11 or 3.12. Start in the repository root. Read [MODEL_LICENSE.md](../MODEL_LICENSE.md) before using the weights from the [model repository](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF). If accessing a private mirror, sign in to GitHub before cloning and run `hf auth login`; never put tokens in commands or logs.
 
 ## Audit the results without a GPU
 
@@ -142,7 +142,7 @@ For the 224E comparison the stored [ARC](../results/hybrid/extended224hi.json) a
 
 ## Windows serving and evaluation
 
-Run PowerShell 7 from the repository root. Install Python, the current NVIDIA driver, and GitHub CLI for private runtime downloads. Sign in with `gh auth login` and `hf auth login`. The launcher checks for a CUDA device even with `-PrepareOnly`. Use a dedicated working folder. The current server and benchmark binaries are in the pinned runtime archive described in [release notes](release.md).
+Run PowerShell 7 from the repository root. Install Python and the current NVIDIA driver (GitHub CLI and `hf auth login` are only needed if downloading from a private mirror). The launcher checks for a CUDA device even with `-PrepareOnly`. Use a dedicated working folder. The current server and benchmark binaries are in the pinned runtime archive described in [release notes](release.md).
 
 ```powershell
 python -m pip install '.[dev]'

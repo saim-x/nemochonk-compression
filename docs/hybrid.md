@@ -1,27 +1,16 @@
-# CPU offload and precision experiments
+# Reading offload measurements and historical controls
 
-## Reusing the smaller download
-
-To install the larger file from scratch, use `./start.ps1 -WorkDir E:\nemochonk-3060 -Variant 224E -PrepareOnly` from PowerShell 7. If you already have the verified 112E file in that folder, use `./start.ps1 -WorkDir E:\nemochonk-3060 -Upgrade -PrepareOnly`. The latter downloads a 5,645,646,092-byte patch instead of another 14,334,764,384 bytes. Allow 21 GB free for the patch, the reconstructed model and working space. The original stays intact. The patch works only with the 112E SHA-256 in the release manifest.
-
-The [upgrade program](../scripts/upgrade.py) indexes tensor spans by digest, splitting expert stacks at expert boundaries. Each patch operation either copies a byte range from the source model or inserts bytes carried in the patch. The destination is published under its final name only after a full digest check. Recreate the patch with the pinned GGUF Python package using `python scripts/upgrade.py pack path/to/112.gguf path/to/224.gguf 112-to-224.ncd`.
+For the current 160E to 192E upgrade, see the [reproduction guide](reproduce.md). The earlier 112E and 224E Q2_0 pair is a historical experiment. Its patch and models are no longer part of the distribution. The current 224E MXFP4 model uses different weights.
 
 ## How to measure a split
 
 `-CpuMoe N` places expert tensors in the first N transformer blocks on the CPU. Some blocks have no routed experts. For example, eight blocks contain four routed layers and 19 blocks contain 13. The server can still log 41/41 GPU layers because the individual expert tensors are overridden. Read the GPU and host buffer lines together.
 
-The experiments use the same pinned Windows runtime and one 2,048-token slot. They request direct weight loading with `-lm none` and disable the server's prompt cache and context checkpoints. Prompt reuse is disabled for the three timed generations. The reasoning budget and final output limit are separate controls. A budget of 64 asks the runtime to close the thinking section after 64 tokens. Each chat response has up to 512 tokens in total.
+## Historical Q2_0 controls
 
-```powershell
-$root = 'E:\nemochonk-3060'
-$server = "$root\bin-rc1\llama-server.exe"
-$small = "$root\models\NemoChonk-112E-Q2_0-Q4_K_M.gguf"
-$large = "$root\models\NemoChonk-224E-Q2_0-Q4_K_M.gguf"
-python scripts/evaluate.py $server $small results/hybrid/112e-cpu8-budget64.json --cpu-moe 8 --suite --reasoning-budget 64 --max-tokens 512 --tools --crux 50
-python scripts/evaluate.py $server $large results/hybrid/224e-cpu19-budget64.json --cpu-moe 19 --suite --reasoning-budget 64 --max-tokens 512 --arc 50 --tools --crux 50
-```
+The [112E experiment](../results/hybrid/112e-cpu8-budget64.json) used eight offload blocks and a 64-token thinking budget. The [224E timing run](../results/hybrid/224e-cpu19-timing.json) used 19 offload blocks. Each requested one 2,048-token slot, direct loading and disabled prompt caching. A reasoning budget limits thinking within the total response cap.
 
-[Additional reasoning budgets](../results/hybrid/112e-budgets.json) were tested against the same 112E server with `python scripts/budgets.py PORT results/hybrid/112e-budgets.json --budgets 0 256`. These probes shared the server during code tracing, after the timing trials. Scores measure the final response. They do not include an assessment of hidden reasoning.
+[Additional reasoning budgets](../results/hybrid/112e-budgets.json) were tested against the same 112E server during code tracing, after timing. Scores measure the final response.
 
 The first 112E memory-mapped trial started with 5,691 MiB device memory in use. It reached just 53 MiB of available system RAM and was stopped during warm-up. The later direct-load run started with 2,030 MiB device memory in use and had more host memory available. Background workloads differed, so these runs cannot isolate a causal effect of the load mode.
 

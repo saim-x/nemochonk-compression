@@ -1,4 +1,4 @@
-"""Summarize completed runs and require a common ARC item set for paired results."""
+"""Historical Q2_0 runs and paired score helpers. See release_summary.py for current weights."""
 
 import argparse
 import json

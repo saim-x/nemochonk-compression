@@ -1,4 +1,4 @@
-"""Estimate free memory for the two measured Q2_0 text files before starting a run."""
+"""Estimate free memory for known model layouts before starting a benchmark."""
 
 import time
 

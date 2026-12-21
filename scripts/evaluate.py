@@ -91,6 +91,18 @@ def gpu():
 
 
 def run(args):
+    if (
+        not args.suite
+        and (args.arc or args.breadth)
+        and (args.crux or args.tools or args.tools_unseen)
+    ):
+        raise ValueError("Use --suite to combine benchmark families")
+    if args.resume_arc and (not args.arc or args.suite or args.breadth):
+        raise ValueError("--resume-arc requires a standalone ARC run")
+    if args.crux_max_tokens is not None and (not args.crux or args.crux_max_tokens <= 0):
+        raise ValueError("--crux-max-tokens requires --crux and a positive cap")
+    if args.repeats < 0 or args.max_tokens < 1:
+        raise ValueError("Expected non-negative repeats and a positive token limit")
     if not args.cpu and platform.system() == "Windows" and args.load_mode in (None, "none"):
         from headroom import wait_for_memory
 
@@ -160,6 +172,8 @@ def run(args):
         "tasks": [],
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    if args.crux:
+        report["crux_max_tokens"] = args.crux_max_tokens or args.max_tokens
     log_path = args.output.with_suffix(".log")
     start = time.monotonic()
     stop = threading.Event()
@@ -319,7 +333,7 @@ def run(args):
 
                 save_progress()
                 if args.arc:
-                    report["arc"] = run_arc(post, args.arc, args.arc_file)
+                    report["arc"] = run_arc(post, args.arc, args.arc_file, args.arc_workers)
                     report["io_snapshots"]["arc"] = counters()
                     save_progress()
                 if args.tools:
@@ -331,7 +345,6 @@ def run(args):
                 if args.crux:
                     cap = args.crux_max_tokens or args.max_tokens
                     report["crux"] = run_crux(post, args.crux, args.crux_file, cap)
-                    report["crux_max_tokens"] = cap
                     save_progress()
             report["complete"] = True
         finally:
@@ -384,7 +397,7 @@ if __name__ == "__main__":
         "--wait-memory",
         type=int,
         default=900,
-        help="Seconds to wait for estimated Q2_0 memory on Windows, 0 skips the check",
+        help="Seconds to wait for estimated memory on Windows, 0 skips the check",
     )
     p.add_argument("--load-mode", choices=["none", "mmap", "dio"])
     p.add_argument("--moe-cache", type=int, default=0)

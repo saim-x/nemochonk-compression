@@ -1,190 +1,164 @@
-# Reproducing the Compression Pipeline and Benchmarks
+# Reproducing NemoChonk compression and evaluation
 
-## 1. Pinned Runtime and Environment
+Use Python 3.11 or 3.12. Start in the repository root. For private staging, sign in to GitHub before cloning and run `hf auth login` with read access to the [model repository](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF). Never put tokens in commands or logs. Read [MODEL_LICENSE.md](../MODEL_LICENSE.md) before using the weights.
 
-All conversion, importance-matrix collection, pruning, quantization, evaluation, and local GPU serving use the pinned `llama.cpp` commit [`c6a808e3c4b9dfd7f1691a891137490d6046c223`](https://github.com/ggml-org/llama.cpp/commit/c6a808e3c4b9dfd7f1691a891137490d6046c223) recorded in [configs/source.json](../configs/source.json).
+## Audit the results without a GPU
 
-### Linux (Build, Calibration, Pruning & Quantization)
+The [summary](../results/v3/summary_v3.json) contains the three model inventories, scores, matched item changes, and separate timing and extended-run memory measurements. The checks use the stored predictions, including the exact answer labels for the multiple-choice probes. CRUXEval counts use the saved grades and finish reasons. See [methods](methods.md) for the scope of each sample.
 
 ```bash
-export PROJECT="$PWD"
-export LLAMA_DIR="$PWD/../llama-nemochonk"
-git clone --no-checkout https://github.com/ggml-org/llama.cpp "$LLAMA_DIR"
-git -C "$LLAMA_DIR" checkout --detach c6a808e3c4b9dfd7f1691a891137490d6046c223
-
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e "$LLAMA_DIR/gguf-py" requests huggingface-hub pyarrow psutil numpy playwright
+export PROJECT="$PWD"
+export LLAMA_DIR="$PROJECT/../llama-nemochonk"
+rev=$(python -c 'import json; print(json.load(open("configs/source.json"))["runtime"])')
+git clone --no-checkout https://github.com/ggml-org/llama.cpp "$LLAMA_DIR"
+git -C "$LLAMA_DIR" checkout --detach "$rev"
+python -m pip install '.[dev]' -e "$LLAMA_DIR/gguf-py"
+python scripts/release_summary.py
+python -m unittest discover -s tests -v
+ruff check scripts tests
+ruff format --check scripts tests
+```
 
-# CPU-only build for imatrix, pruning, and quantization (avoids CUDA/CPU imatrix split errors)
+For an independent check of the answer keys, run `python scripts/check_predictions.py`. It downloads the four pinned datasets and verifies their digests, aligns item IDs, and regrades multiple choice, code tracing, mock tools, short instructions and vision responses. For an offline replay pass `--data-dir` with a directory containing `arc.parquet`, `mmlu.parquet`, `hellaswag.parquet` and `crux.jsonl`. Counts include repeated items across runs.
+
+Use `python scripts/release_summary.py --write` only to refresh the summary after reviewing changes to the underlying records. To render the four cards, install `python -m pip install '.[figures]'`, run `python -m playwright install chromium` and then `python scripts/make_figures.py`. Font availability and browser versions can affect rendering.
+
+## Install the models on Linux
+
+Continue in the same shell. Install CMake, Ninja, a C++ compiler, and the CUDA toolkit for GPU serving. Build the server from the [pinned source](../configs/source.json). The Linux launcher verifies the model file. Supply your own trusted server binary.
+
+```bash
+cmake -S "$LLAMA_DIR" -B "$LLAMA_DIR/cuda" -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_UI=OFF
+cmake --build "$LLAMA_DIR/cuda" --target llama-server -j 4
+export LLAMA_SERVER="$LLAMA_DIR/cuda/bin/llama-server"
+
+m160=NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf
+m192=NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf
+m224=NemoChonk-224E-MXFP4-Q8_0-v2.gguf
+python scripts/fetch.py "$m160" models --manifest SHA256SUMS
+bash scripts/serve_12gb.sh "models/$m160"
+```
+
+Stop the server before changing models. For 192E, keep the original 160E file and allow about 38 GB total free space before downloading either file. The Hub stores the delta. The reconstructed 192E hash in [SHA256SUMS](../SHA256SUMS) verifies the local output.
+
+```bash
+python scripts/fetch.py upgrades/160-to-192-v3.ncd models/upgrades --manifest SHA256SUMS
+python scripts/upgrade.py apply "models/$m160" "models/$m192" models/upgrades/160-to-192-v3.ncd
+CONTEXT=8192 bash scripts/serve_12gb.sh "models/$m192"
+```
+
+Run the final line alone to restart. For the optional 160E MXFP4 comparison, fetch `$m224` into `models` and `upgrades/hi-to-160mx.ncd` into `models/upgrades`, then use `python scripts/upgrade.py apply "models/$m224" models/NemoChonk-160E-MXFP4-Q4_K_M-v2.gguf models/upgrades/hi-to-160mx.ncd`. Both patch commands refuse to replace an existing output. [Offload notes](hybrid.md) explain how to read a placement log.
+
+## Rebuild the Q3_K weights on Linux
+
+Use the CPU build for calibration. Mixed CUDA and CPU expert placement caused inconsistent importance-matrix sizes during the original experiments.
+
+```bash
+export BIN="$LLAMA_DIR/build/bin"
 cmake -S "$LLAMA_DIR" -B "$LLAMA_DIR/build" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=OFF -DGGML_NATIVE=ON \
-  -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_CURL=OFF
-cmake --build "$LLAMA_DIR/build" \
-  --target llama-imatrix llama-quantize llama-perplexity llama-server llama-bench -j "$(nproc)"
-
-python -m unittest discover -s tests -v
+  -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_UI=OFF
+cmake --build "$LLAMA_DIR/build" -j 4 \
+  --target llama-imatrix llama-quantize llama-perplexity llama-server llama-bench
 ```
 
-> **Note on `llama-imatrix`:** Always run `llama-imatrix` on CPU (`-DGGML_CUDA=OFF` or `CUDA_VISIBLE_DEVICES="" ... -dev none`) to avoid the upstream `collect_imatrix: inconsistent size for CUDA0` error on split MoE tensors.
+Choose one path in [rebuild.sh](../scripts/rebuild.sh). Each uses an empty output directory, preserves the intermediate models and checks both final model hashes and the patch. A different converter, CPU build, floating-point kernel or calibration run can change the bytes. Keep the logs and compare the selection plans and inventories if a digest differs. Only claim byte identity after a successful checksum check.
 
----
+### From the hosted 224E file and calibration matrix
 
-## 2. Fast Path: Reproduce `160E · Q3_K`, `192E · Q3_K`, and `160-to-192-v3.ncd` from `224E · MXFP4`
-
-Because `NemoChonk-224E-MXFP4-Q8_0-v2.gguf` (`26.33 GB`) and `calibration/imatrix_224_v3.gguf` (`0.25 GB`) are hosted on the Hub with verified digests in [SHA256SUMS](../SHA256SUMS), you can reproduce both 12 GB+ GPU builds bit-for-bit on a 50 GiB RAM / 120 GB disk Linux machine without downloading the 63.3 GB 95B source shards:
+Budget roughly 50 GiB RAM and 120 GB free disk. This path skips conversion and calibration.
 
 ```bash
-mkdir -p ./work/hf
-python scripts/fetch.py NemoChonk-224E-MXFP4-Q8_0-v2.gguf ./work/hf --manifest SHA256SUMS
-python scripts/fetch.py calibration/imatrix_224_v3.gguf ./work/hf --manifest SHA256SUMS
-
-export PYTHONPATH="$LLAMA_DIR/gguf-py"
-BIN="$LLAMA_DIR/build/bin"
-
-# 1. Prune 224E -> 160E and quantize 160E · Q3_K (15.33 GB)
-python scripts/prune.py \
-  ./work/hf/NemoChonk-224E-MXFP4-Q8_0-v2.gguf \
-  ./work/hf/imatrix_224_v3.gguf \
-  ./work/p160 --source-experts 224 --keep 160
-
-"$BIN/llama-quantize" --allow-requantize \
-  --imatrix ./work/p160/imatrix.gguf \
-  --tensor-type ffn_up_exps=q3_k \
-  --tensor-type ffn_down_exps=q3_k \
-  ./work/p160/subset.gguf \
-  ./work/NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf \
-  Q4_K_M 8
-
-# 2. Prune 224E -> 192E and quantize 192E · Q3_K (17.76 GB)
-python scripts/prune.py \
-  ./work/hf/NemoChonk-224E-MXFP4-Q8_0-v2.gguf \
-  ./work/hf/imatrix_224_v3.gguf \
-  ./work/p192 --source-experts 224 --keep 192
-
-"$BIN/llama-quantize" --allow-requantize \
-  --imatrix ./work/p192/imatrix.gguf \
-  --tensor-type ffn_up_exps=q3_k \
-  --tensor-type ffn_down_exps=q3_k \
-  ./work/p192/subset.gguf \
-  ./work/NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf \
-  Q4_K_M 8
-
-# 3. Pack and verify the byte-exact 2.51 GB upgrade delta (160E -> 192E)
-python scripts/upgrade.py pack \
-  ./work/NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf \
-  ./work/NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf \
-  ./work/160-to-192-v3.ncd
-
-sha256sum \
-  ./work/NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf \
-  ./work/NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf \
-  ./work/160-to-192-v3.ncd
+export WORK="$PROJECT/work/rebuild-fast"
+bash scripts/rebuild.sh fast "$WORK"
 ```
 
-Expected SHA-256 digests match [SHA256SUMS](../SHA256SUMS):
-- `NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf`: `42e3662525355e61b9ce0bc9452165dd2e6ed885021a75898df0b322acc23787`
-- `NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf`: `e4e67210326ee1801e38de37a23b827bf0251640deb3e4861acff42bbb1b423f`
-- `upgrades/160-to-192-v3.ncd`: `11faf6e415b6d8e97ee3b03bc04f96ac8bee05a59a1b23d095f1c09ee860b750`
+### From the original four shards
 
----
-
-## 3. Full Path: Rebuilding from the 95B Source Checkpoint
-
-To rebuild from scratch (requires ~200 GB free disk and 64 GiB RAM):
+Budget at least 64 GiB RAM and about 300 GB free disk for conversion, intermediate models and caches. Additional dependencies include a compiler with OpenMP support and the Python conversion stack.
 
 ```bash
-mkdir -p ./work_full && cd ./work_full
-bash "$PROJECT/scripts/prepare.sh"
-# Generates base.gguf (53.38 GB), mmproj-F16.gguf, mtp-MXFP4-Q8_0.gguf, heldout.txt, and ref.bin
-
-# Stage 1: Prune 512E -> 224E MXFP4-Q8_0
-python "$PROJECT/scripts/calibrate_hybrid.py" --wiki train.txt --out cal_stage1.txt
-"$BIN/llama-imatrix" -m base.gguf -f cal_stage1.txt -o imatrix_512.gguf -c 512 -b 512 -t 8 --parse-special
-python "$PROJECT/scripts/prune.py" base.gguf imatrix_512.gguf p224 --source-experts 512 --keep 224
-# p224/subset.gguf == NemoChonk-224E-MXFP4-Q8_0-v2.gguf (26.33 GB)
-
-# Stage 2: Generate deterministic multi-domain corpus & collect importance matrix on 224E
-python "$PROJECT/scripts/calibrate_v3.py" --wiki train.txt --out cal_multidomain.txt
-"$BIN/llama-imatrix" -m p224/subset.gguf -f cal_multidomain.txt -o imatrix_224_v3.gguf -c 512 -b 512 -t 8 --parse-special
+python -m pip install '.[convert]' -e "$LLAMA_DIR/gguf-py"
+export WORK="$PROJECT/work/rebuild-source"
+bash scripts/rebuild.sh source "$WORK"
 ```
 
-From `p224/subset.gguf` and `imatrix_224_v3.gguf`, continue with Section 2 above.
+[prepare.sh](../scripts/prepare.sh) checks all four shards, converts the text reference, writes `vision.gguf` and `draft.gguf`, and produces an initial screening matrix. The two-stage build collects a separate matrix for each stage. The first stage reads `hybrid.txt` and selects 224 of 512 experts. The second reads `hybrid_v3.txt` and selects 160 or 192 from 224. Both set a maximum of 16 chunks of 512 tokens. Stored plans show 76,800 and 81,920 assignments per layer, respectively. That corresponds to 15 and 16 complete chunks at ten routes per token.
 
----
-
-## 4. Distributional Fidelity (`llama-perplexity` & KL Divergence)
-
-Held-out text is the first two 512-token chunks of `Salesforce/wikitext` (`wikitext-2-raw-v1` test, `SHA-256 f709034858f641c6aba21cef949780382adefca62fe9adf0805e2e3693deeb8a`):
+To reproduce just the calibration corpora without weights, run the following in the same activated environment. The scripts check the ARC and WikiText splits. [Calibration checksums](../configs/calibration.sha256) cover the resulting text files.
 
 ```bash
-# Generate reference logits on 224E · MXFP4 (or 53.38 GB base.gguf)
-"$BIN/llama-perplexity" -m ./work/hf/NemoChonk-224E-MXFP4-Q8_0-v2.gguf \
-  -f heldout.txt -c 512 -b 512 -ub 512 -t 8 --no-warmup --kl-divergence-base ref224.bin
-
-# Evaluate any candidate against the saved reference logits
-"$BIN/llama-perplexity" -m ./work/NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf \
-  -c 512 -b 512 -ub 512 -t 8 --no-warmup --kl-divergence-base ref224.bin --kl-divergence
+mkdir -p "$PROJECT/work/corpora"
+(
+  cd "$PROJECT/work/corpora" || exit 1
+  python "$PROJECT/scripts/heldout.py" --split train
+  python "$PROJECT/scripts/calibrate_hybrid.py"
+  python "$PROJECT/scripts/calibrate_v3.py"
+  sha256sum -c "$PROJECT/configs/calibration.sha256"
+)
 ```
 
----
+## Repeat the CPU probes
 
-## 5. Consumer 12 GB+ GPU Serving & Evaluation
+Use `WORK` from either rebuild above and the filename variables from the Linux section. The first two WikiText-2 test windows yield 510 scored positions. The comparison reference here is the converted 224E model. The historical 512E comparisons use different reference logits.
 
-### Local Runtime Preparation (Windows x64)
+```bash
+mkdir -p "$WORK/runs"
+(
+  cd "$WORK" || exit 1
+  python "$PROJECT/scripts/heldout.py" --split test
+  "$BIN/llama-perplexity" -m "$m224" -f heldout.txt -c 512 -b 512 -ub 512 \
+    --chunks 2 -t 8 --no-warmup --kl-divergence-base ref224.bin
+  for model in "$m160" "$m192"; do
+    "$BIN/llama-perplexity" -m "$model" -c 512 -b 512 -ub 512 -t 8 --no-warmup \
+      --kl-divergence-base ref224.bin --kl-divergence > "runs/$model.kld.txt" 2>&1
+    python "$PROJECT/scripts/evaluate.py" "$BIN/llama-server" "$model" "runs/$model.arc.json" \
+      --cpu --threads 8 --arc-workers 4 --arc 250
+    python "$PROJECT/scripts/evaluate.py" "$BIN/llama-server" "$model" "runs/$model.breadth.json" \
+      --cpu --threads 8 --arc-workers 4 --breadth
+  done
+)
+```
 
-Use [start.ps1](../start.ps1) (`-PrepareOnly`) to download and verify the pinned Windows AVX2 + CUDA 12.4 runtime and verified weights:
+For the 224E comparison the stored [ARC](../results/hybrid/extended224hi.json) and [breadth](../results/hybrid/breadth224hi.json) runs used a T4 with `--cpu-moe 26 --load-mode none` and a CUDA build. CPU results may differ. MMLU samples two items per subject. HellaSwag samples 200 validation items. All three tasks constrain the completion to an answer label. These are diagnostic slices.
+
+## Windows serving and evaluation
+
+Run PowerShell 7 from the repository root. Install Python, the current NVIDIA driver, and GitHub CLI for private runtime downloads. Sign in with `gh auth login` and `hf auth login`. The launcher checks for a CUDA device even with `-PrepareOnly`. Use a dedicated working folder. The current server and benchmark binaries are in the pinned runtime archive described in [release notes](release.md).
 
 ```powershell
-# Prepare 160E · Q3_K (15.33 GB) — needs ~18 GB free disk
-./start.ps1 -WorkDir .\nemochonk -Variant 160E -PrepareOnly
-
-# Prepare 192E · Q3_K (17.76 GB via 2.51 GB delta patch) — needs ~38 GB free during reconstruction
-./start.ps1 -WorkDir .\nemochonk -Variant 192E -PrepareOnly
-```
-
-### Benchmark Commands (12 GB+ GPU + 16 GB+ RAM)
-
-```powershell
-$root   = '.\nemochonk'
+python -m pip install '.[dev]'
+$root = '.\nemochonk'
+./start.ps1 -WorkDir $root -Variant 160E -PrepareOnly
+./start.ps1 -WorkDir $root -Variant 192E -PrepareOnly
 $server = "$root\bin-rc1\llama-server.exe"
-$bench  = "$root\bin-rc1\llama-bench.exe"
-$m160   = "$root\models\NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf"
-$m192   = "$root\models\NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf"
+$bench = "$root\bin-rc1\llama-bench.exe"
+$m160 = "$root\models\NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf"
+$m192 = "$root\models\NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf"
+$out = "$root\runs"
+New-Item -ItemType Directory -Force -Path $out | Out-Null
 
-# 1. Synthetic llama-bench (pp512 + tg128, 3 repeats)
-& $bench -m $m160 -ngl 99 -ncmoe 16 -fa 1 -t 6 -lm none -r 3 -p 512 -n 128 -o json > results/v3/bench160q3v3.json
-& $bench -m $m192 -ngl 99 -ncmoe 20 -fa 1 -t 6 -lm none -r 3 -p 512 -n 128 -o json > results/v3/bench192q3v3.json
-
-# 2. Full CUDA server suite (timing, Short-8, ARC-50, Tools-8, Tools-24 unseen, CRUXEval-50 @ 1024t)
-python scripts/evaluate.py $server $m160 results/v3/rtx3060-160e-q3k-v3-cpu16-full.json `
-  --cpu-moe 16 --load-mode none --suite --max-tokens 512 --arc 50 --tools --tools-unseen --crux 50 --crux-max-tokens 1024 --repeats 3 --wait-memory 0
-
-python scripts/evaluate.py $server $m192 results/v3/rtx3060-192e-q3k-v3.json `
-  --cpu-moe 20 --load-mode none --suite --max-tokens 512 --arc 50 --tools --repeats 3 --wait-memory 0
-
-# 3. Longer-context serving checks with Q8_0 KV cache (4K / 8K / 16K)
-python scripts/evaluate.py $server $m160 results/v3/rtx3060-160e-ctx16384-q8kv.json `
-  --cpu-moe 16 --load-mode none --context 16384 --cache-type-k q8_0 --cache-type-v q8_0 --skip-short --repeats 3 --wait-memory 0
-
-# 4. Regenerate all 4 editorial figures and run all unit & integrity tests
-python scripts/make_figures.py
-python -m unittest discover -s tests -v
+& $bench -m $m160 -ngl 99 -ncmoe 16 -fa 1 -t 6 -lm none -r 3 -p 512 -n 128 -o json > "$out\bench160.json"
+& $bench -m $m192 -ngl 99 -ncmoe 20 -fa 1 -t 6 -lm none -r 3 -p 512 -n 128 -o json > "$out\bench192.json"
 ```
 
-### Linux CUDA Serving
-
-After compiling `llama-server` with `-DGGML_CUDA=ON`:
-
-```bash
-CONTEXT=8192 bash scripts/serve_12gb.sh ./models/NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf
-```
-
-### Rebuilding the Windows Runtime from Source
-
-In an x64 Visual Studio Developer PowerShell with CMake and Ninja on `PATH`:
+Run one server at a time and leave the default memory check enabled. The original extended 192E test nearly exhausted system RAM. Use a host with additional headroom for that run. The synthetic benchmark commands above do not check free memory.
 
 ```powershell
-./scripts/build_windows.ps1 -WorkDir .\nc-build
-python scripts/package_runtime.py ./nc-build nemochonk-win-x64-avx2.zip
+python scripts/evaluate.py $server $m160 "$out\160-timing.json" --cpu-moe 16 --max-tokens 512
+python scripts/evaluate.py $server $m160 "$out\160-full.json" --cpu-moe 16 --suite --max-tokens 512 --arc 50 --tools --tools-unseen --crux 50 --crux-max-tokens 1024
+python scripts/evaluate.py $server $m192 "$out\192-main.json" --cpu-moe 20 --suite --max-tokens 512 --arc 50 --tools
+python scripts/evaluate.py $server $m192 "$out\192-extended.json" --cpu-moe 20 --suite --skip-short --repeats 0 --max-tokens 512 --tools-unseen --crux 50 --crux-max-tokens 1024
+
+foreach ($ctx in 4096,8192,16384) {
+    python scripts/evaluate.py $server $m160 "$out\160-$ctx.json" --cpu-moe 16 --context $ctx --cache-type-k q8_0 --cache-type-v q8_0 --skip-short
+}
+python scripts/evaluate.py $server $m192 "$out\192-8192.json" --cpu-moe 22 --context 8192 --cache-type-k q8_0 --cache-type-v q8_0 --skip-short
 ```
+
+These context checks time 170 input tokens and 32 generated tokens after warm-up. They do not measure a filled prompt, retrieval accuracy, or sustained throughput under a long conversation.
+
+To rebuild the Windows runtime in an x64 Visual Studio Developer PowerShell with CMake and Ninja, run `./scripts/build_windows.ps1 -WorkDir .\nc-build`, then `python scripts/package_runtime.py ./nc-build nemochonk-win-x64-avx2.zip`. The launcher pins the distributed binary hashes. A local compiler can produce different binaries.

@@ -69,7 +69,7 @@ CASES = [
 ]
 
 # 24 unseen-schema tool-calling generalization cases.
-# None of these function names, parameter keys, or prompt domains appear in calibrate_v3.py or TOOLS.
+# Function names are held out. Domains can overlap (for example, foreign exchange).
 UNSEEN_TOOLS = [
     function(
         "schedule_meeting",

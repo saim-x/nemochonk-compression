@@ -10,5 +10,8 @@ to the checkpoint, its configuration and derivative weights.
 
 Runtime and conversion depend on llama.cpp and its GGUF Python package (MIT).
 The signed scale search follows the approach used in saim-x/inkling-prune.
-Evaluation uses the WikiText-2 raw test split. Dataset text is downloaded
-separately and is not included here.
+Evaluation uses WikiText-2, ARC-Challenge, MMLU, HellaSwag and CRUXEval.
+Corresponding dataset repositories, revisions and split checksums are recorded
+in scripts/heldout.py, arc_eval.py, breadth.py and capabilities.py. The datasets
+are downloaded separately. Saved records include item IDs, predictions, labels
+and model outputs. The diagnostic tool and short prompts are in this repository.

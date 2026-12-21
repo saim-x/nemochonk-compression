@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use these compression scripts, calibration pipeline, or benchmark datasets, please cite this repository."
-title: "nemochonk-compression: Hybrid MoE Pruning and Layer-Aware 3-Bit Compression for NemoChonk-Nano-95B on Consumer GPUs"
+message: "If you use these compression scripts, calibration pipeline, or benchmark results, please cite this repository."
+title: "nemochonk-compression: Expert Pruning and 3-Bit Compression for NemoChonk-Nano-95B on Consumer GPUs"
 type: software
 authors:
   - family-names: Saim
@@ -18,6 +18,8 @@ keywords:
   - rtx-3060
 references:
   - type: generic
+    authors:
+      - name: OpenUncensored
     title: "OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored (revision ebe02149e9b716be26b00563031bbeed35c69ba2)"
     url: "https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/tree/ebe02149e9b716be26b00563031bbeed35c69ba2"
   - type: software

@@ -1,17 +1,11 @@
-# NemoChonk Nano for RTX 3060 · v0.1.0-rc.1
+# Windows runtime and model downloads
 
-This research release ships a Windows x64 AVX2 runtime, two experimental text GGUFs, a vision projector, an MTP draft model and reproducible evaluation scripts.
+The GitHub pre-release `v0.1.0-rc.1` hosts the **Windows runtime** used by the current [launcher](https://github.com/saim-x/nemochonk-compression/blob/main/start.ps1). Its historical model notes and checksum attachment describe the initial two-bit experiments. For the current weights, use the [current manifest](https://github.com/saim-x/nemochonk-compression/blob/main/SHA256SUMS) and [model card](https://github.com/saim-x/nemochonk-compression/blob/main/docs/model-card.md).
 
-## Findings
+- The Windows x64 AVX2 runtime archive is `nemochonk-win-x64-avx2.zip`. Its SHA-256 is `fabef794a3795454103e79d9c2381d5f11c950469e0fab434cc5f13d62fea5a1`. It contains the compiled programs, revision and notices. The launcher retrieves CUDA libraries separately.
+- [Hugging Face](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF) hosts the 160E Q3_K and 224E MXFP4 GGUFs. The 192E Q3_K file is reconstructed locally from 160E Q3_K and a 2.51 GB patch. The optional 160E MXFP4 file has a separate patch and requires the 224E parent.
+- Follow the [current setup instructions](https://github.com/saim-x/nemochonk-compression#readme) and [reproduction guide](https://github.com/saim-x/nemochonk-compression/blob/main/docs/reproduce.md). Do not use the obsolete 112E or 224E Q2_0 files as patch inputs.
 
-- The 8.75 GB build ran on an RTX 3060 with 12 GB VRAM and a 16 GB host. Median server generation was 57.25 tok/s. Peak total device usage was 11,387 MiB at a 2,048-token context.
-- The larger 14.33 GB build completed eight short instructions with a 512-token budget. It requires host offload on a 12 GB card and was tested on CPU.
-- The converted reference answered 46/50 matched ARC-Challenge items correctly. The 224E build scored 19/50 and the 112E build scored 12/50. The smaller build produced no valid calls on eight mock tool prompts. These results do not support production use.
-
-## Getting started
-
-Follow the [Windows quickstart](https://github.com/saim-x/nemochonk-compression#quickstart). The launcher verifies the runtime ZIP and retrieves the CUDA files separately from the pinned upstream release. It checks the model SHA-256 before starting a loopback server. The ZIP contains the compiled llama.cpp programs and license notices. Weights are hosted separately on [Hugging Face](https://huggingface.co/saimcodes/NemoChonk-Nano-95B-A7B-Uncensored-3060-GGUF).
-
-[Scores and raw records](https://github.com/saim-x/nemochonk-compression/tree/main/results) · [Reproduction guide](https://github.com/saim-x/nemochonk-compression/blob/main/docs/reproduce.md) · [Model license](https://github.com/saim-x/nemochonk-compression/blob/main/MODEL_LICENSE.md)
+The code and model weights have separate licenses. See [model terms](https://github.com/saim-x/nemochonk-compression/blob/main/MODEL_LICENSE.md).
 
 Attribution notice 2026 - Mistral.

@@ -18,6 +18,8 @@ def select(count, energy, keep, method="energy"):
     energy = np.asarray(energy, dtype=np.float64).reshape(-1)
     if count.shape != energy.shape or not 1 <= keep <= count.size:
         raise ValueError("Invalid shape or expert budget")
+    if method not in ("energy", "frequency"):
+        raise ValueError("Unknown selection method")
     for x in (count, energy):
         if not np.isfinite(x).all() or x.min() < 0 or x.sum() <= 0:
             raise ValueError("Empty or invalid calibration")
@@ -42,7 +44,13 @@ def plan(tensors, keep, method, source_experts=512):
             continue
         prefix = f"blk.{m[1]}."
         counts = [tensors[prefix + p + ".counts"].reshape(-1) for p in PROJECTIONS]
-        if not np.array_equal(*counts) or mat.shape != (source_experts, 4096) or counts[0].size != source_experts:
+        if (
+            not np.array_equal(*counts)
+            or mat.shape != (source_experts, 4096)
+            or counts[0].size != source_experts
+            or not np.isfinite(mat).all()
+            or (mat < 0).any()
+        ):
             raise ValueError(f"Unexpected calibration layout for {prefix}")
         c = counts[0]
         energy = mat.sum(axis=1, dtype=np.float64)
@@ -189,7 +197,12 @@ def main():
     print({k: v for k, v in summary.items() if k != "layers"}, flush=True)
     if not args.plan_only:
         write_subset(
-            im, args.out / "imatrix.gguf", layers, args.keep, True, source_experts=args.source_experts
+            im,
+            args.out / "imatrix.gguf",
+            layers,
+            args.keep,
+            True,
+            source_experts=args.source_experts,
         )
         write_subset(
             gguf.GGUFReader(args.model),

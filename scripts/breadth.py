@@ -5,7 +5,6 @@ import io
 from collections import defaultdict
 
 import requests
-
 from arc_eval import grade_choices
 
 SOURCES = {

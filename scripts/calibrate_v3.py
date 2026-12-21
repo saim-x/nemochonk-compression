@@ -2,13 +2,12 @@
 
 Mixes training-only ARC-Challenge items (excluding held-out test IDs/stems), WikiText-2 train
 prose, Python execution tracing, structured function calls, multilingual pairs, and reasoning
-instructions. All held-out benchmark prompts and answers are strictly excluded.
+instructions. Filter held-out ARC IDs and stems. Short answers and domains can overlap.
 """
 
 import argparse
 import hashlib
 import io
-import json
 import random
 from pathlib import Path
 

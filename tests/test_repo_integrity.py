@@ -1,5 +1,6 @@
 """Repository-integrity regression tests for links, figure inputs, launcher manifests, and probe disjointness."""
 
+import json
 import re
 import subprocess
 import sys
@@ -18,7 +19,7 @@ def tracked_files() -> set[Path]:
 class RepoIntegrityTests(unittest.TestCase):
     def test_markdown_relative_links_exist_and_are_tracked(self):
         tracked = tracked_files()
-        md_files = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
+        md_files = [ROOT / "README.md", ROOT / "SECURITY.md", *sorted((ROOT / "docs").glob("*.md"))]
         link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
         for md in md_files:
             text = md.read_text(encoding="utf-8")
@@ -81,6 +82,48 @@ class RepoIntegrityTests(unittest.TestCase):
         cal_text = "\n".join(t[0] for t in calibrate_v3.EXTRA_TOOLS)
         for name in unseen_names:
             self.assertNotIn(name, cal_text, f"Unseen tool {name} overlaps calibrate_v3.py")
+
+    def test_selection_plans_use_the_same_parent_and_nested_experts(self):
+        plans = [
+            json.loads((ROOT / "results/v3" / f"selection-{n}-v3.json").read_text())
+            for n in (160, 192)
+        ]
+        parent = json.loads((ROOT / "results/hybrid/selection-224-hybrid.json").read_text())
+        self.assertEqual(len(parent["layers"]), 28)
+        for plan, keep in zip(plans, (160, 192), strict=True):
+            self.assertEqual((plan["source_experts"], plan["keep"]), (224, keep))
+            self.assertEqual(plan["layers"].keys(), parent["layers"].keys())
+            for layer, row in plan["layers"].items():
+                self.assertEqual(row["assignments"], 16 * 512 * 10)
+                self.assertEqual(parent["layers"][layer]["assignments"], 15 * 512 * 10)
+                self.assertEqual(row["ids"], sorted(set(row["ids"])))
+                self.assertEqual(len(row["ids"]), keep)
+                self.assertTrue(0 <= min(row["ids"]) <= max(row["ids"]) < 224)
+        for layer, small in plans[0]["layers"].items():
+            self.assertLess(set(small["ids"]), set(plans[1]["layers"][layer]["ids"]))
+
+    def test_summary_detects_bad_evidence(self):
+        from release_summary import grade, timing
+
+        bad = {"id": "example", "expected": "A", "predicted": "B", "pass": True}
+        with self.assertRaises(ValueError):
+            grade({"arc": {"correct": 1, "n": 1, "rows": [bad]}}, "arc", 1)
+        with self.assertRaises(ValueError):
+            timing({"model": "example", "trials": []})
+
+    def test_mixed_evaluation_options_cannot_silently_drop_probes(self):
+        from types import SimpleNamespace
+
+        from evaluate import run
+
+        args = SimpleNamespace(suite=False, arc=50, breadth=False, crux=50)
+        with self.assertRaisesRegex(ValueError, "--suite"):
+            run(args)
+        args.crux = 0
+        args.tools = args.tools_unseen = args.resume_arc = False
+        args.crux_max_tokens = 512
+        with self.assertRaisesRegex(ValueError, "--crux"):
+            run(args)
 
 
 if __name__ == "__main__":

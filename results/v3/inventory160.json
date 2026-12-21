@@ -1,0 +1,16 @@
+{
+  "name": "NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf",
+  "bytes": 15325661536,
+  "experts": 160,
+  "tensor_types": {
+    "F32": 518,
+    "Q6_K": 37,
+    "Q4_K": 365,
+    "F16": 72,
+    "Q3_K": 56
+  },
+  "parameters": 33153561615,
+  "scale_sample": 0,
+  "negative_scales": 0,
+  "chat_template": true
+}

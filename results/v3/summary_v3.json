@@ -1,74 +1,191 @@
 {
-  "release_candidate": "v1.0.0-prep",
   "base_model": "OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored",
   "base_revision": "ebe02149e9b716be26b00563031bbeed35c69ba2",
   "llama_cpp_commit": "c6a808e3c4b9dfd7f1691a891137490d6046c223",
+  "timing_protocol": "Median of three warmed trials, 170 prompt and 32 generated tokens. Context names describe allocation only.",
   "variants": {
     "160E-Q3_K-Q4_K_M-v3": {
       "file": "NemoChonk-160E-Q3_K-Q4_K_M-v3.gguf",
       "size_bytes": 15325661536,
       "sha256": "42e3662525355e61b9ce0bc9452165dd2e6ed885021a75898df0b322acc23787",
+      "arc250_cpu": {
+        "correct": 201,
+        "n": 250
+      },
+      "mmlu114_cpu": {
+        "correct": 69,
+        "n": 114
+      },
+      "hellaswag200_cpu": {
+        "correct": 87,
+        "n": 200
+      },
+      "parameters": 33153561615,
       "wikitext2_ppl_510": 10.83,
       "kld_vs_224e_nats": 0.304,
-      "arc250_cpu": {"correct": 201, "n": 250},
-      "mmlu114_cpu": {"correct": 69, "n": 114},
-      "hellaswag200_cpu": {"correct": 87, "n": 200},
+      "vision3_cpu_smoke": {
+        "correct": 3,
+        "n": 3
+      },
+      "mtp_cpu_smoke": "verified_load_and_accept_only",
       "rtx3060_cuda_cpu16": {
-        "arc50": {"correct": 42, "n": 50},
-        "tools8": {"correct": 8, "n": 8},
-        "tools24_unseen": {"correct": 22, "n": 24},
-        "short8": {"correct": 7, "n": 8},
-        "cruxeval50_1024t": {"correct": 19, "n": 50, "truncated": 21},
+        "arc50": {
+          "correct": 42,
+          "n": 50
+        },
+        "tools8": {
+          "correct": 8,
+          "n": 8
+        },
+        "tools24_unseen": {
+          "correct": 22,
+          "n": 24
+        },
+        "short8": {
+          "correct": 7,
+          "n": 8
+        },
+        "cruxeval50_1024t": {
+          "correct": 19,
+          "n": 50,
+          "truncated": 21
+        },
         "server_2k_decode_tps": 29.69,
         "server_16k_q8kv_decode_tps": 27.02,
         "llama_bench_pp512_tps": 157.38,
         "llama_bench_tg128_tps": 29.88,
         "peak_vram_2k_mib": 11230,
         "peak_vram_16k_q8kv_mib": 11601,
-        "peak_rss_mib": 5949
-      },
-      "vision3_cpu_smoke": {"correct": 3, "n": 3},
-      "mtp_cpu_smoke": "verified_load_and_accept_only"
+        "peak_rss_2k_mib": 5949,
+        "min_available_ram_2k_bytes": 1265856512,
+        "extended_2k": {
+          "peak_vram_mib": 11998,
+          "peak_rss_mib": 5609,
+          "min_available_ram_bytes": 129363968,
+          "decode_tps": 26.73
+        }
+      }
     },
     "192E-Q3_K-Q4_K_M-v3": {
       "file": "NemoChonk-192E-Q3_K-Q4_K_M-v3.gguf",
-      "upgrade_patch": "upgrades/160-to-192-v3.ncd",
-      "upgrade_patch_sha256": "11faf6e415b6d8e97ee3b03bc04f96ac8bee05a59a1b23d095f1c09ee860b750",
-      "size_bytes": 17760265696,
+      "size_bytes": 17758885728,
       "sha256": "e4e67210326ee1801e38de37a23b827bf0251640deb3e4861acff42bbb1b423f",
+      "arc250_cpu": {
+        "correct": 212,
+        "n": 250
+      },
+      "mmlu114_cpu": {
+        "correct": 69,
+        "n": 114
+      },
+      "hellaswag200_cpu": {
+        "correct": 102,
+        "n": 200
+      },
+      "parameters": 38793459599,
       "wikitext2_ppl_510": 9.53,
       "kld_vs_224e_nats": 0.213,
-      "arc50_cpu": {"correct": 44, "n": 50},
-      "short8_cpu": {"correct": 6, "n": 8},
-      "arc250_cpu": {"correct": 212, "n": 250},
-      "mmlu114_cpu": {"correct": 69, "n": 114},
-      "hellaswag200_cpu": {"correct": 102, "n": 200},
+      "upgrade_patch": "upgrades/160-to-192-v3.ncd",
+      "upgrade_patch_sha256": "11faf6e415b6d8e97ee3b03bc04f96ac8bee05a59a1b23d095f1c09ee860b750",
+      "arc50_cpu": {
+        "correct": 44,
+        "n": 50
+      },
+      "arc250_first50_cpu": {
+        "correct": 43,
+        "n": 50
+      },
+      "short8_cpu": {
+        "correct": 6,
+        "n": 8
+      },
       "rtx3060_cuda_cpu20": {
-        "arc50": {"correct": 43, "n": 50},
-        "tools8": {"correct": 8, "n": 8},
-        "tools24_unseen": {"correct": 24, "n": 24},
-        "short8": {"correct": 7, "n": 8},
-        "cruxeval50_1024t": {"correct": 18, "n": 50, "truncated": 21},
-        "server_2k_decode_tps": 25.50,
+        "arc50": {
+          "correct": 43,
+          "n": 50
+        },
+        "tools8": {
+          "correct": 8,
+          "n": 8
+        },
+        "tools24_unseen": {
+          "correct": 24,
+          "n": 24
+        },
+        "short8": {
+          "correct": 7,
+          "n": 8
+        },
+        "cruxeval50_1024t": {
+          "correct": 18,
+          "n": 50,
+          "truncated": 21
+        },
+        "server_2k_decode_tps": 25.5,
         "server_8k_cpu22_q8kv_decode_tps": 22.95,
         "llama_bench_pp512_tps": 104.34,
         "llama_bench_tg128_tps": 23.41,
         "peak_vram_2k_mib": 11847,
         "peak_vram_8k_cpu22_q8kv_mib": 10975,
-        "peak_rss_2k_mib": 8343
+        "peak_rss_2k_mib": 8343,
+        "min_available_ram_2k_bytes": 478859264,
+        "extended_2k": {
+          "peak_vram_mib": 12010,
+          "peak_rss_mib": 8406,
+          "min_available_ram_bytes": 999424,
+          "decode_tps": null
+        }
       }
     },
     "224E-MXFP4-Q8_0-v2": {
       "file": "NemoChonk-224E-MXFP4-Q8_0-v2.gguf",
       "size_bytes": 26331096992,
       "sha256": "fd57cebf788a5fe0355f8d597154a331ee6c1f3b5c5f41d9e3ae6e68352c3d5e",
+      "arc250_t4": {
+        "correct": 225,
+        "n": 250
+      },
+      "mmlu114_t4": {
+        "correct": 82,
+        "n": 114
+      },
+      "hellaswag200_t4": {
+        "correct": 126,
+        "n": 200
+      },
+      "parameters": 44433357583,
       "wikitext2_ppl_510": 7.08,
-      "arc250_t4": {"correct": 225, "n": 250},
-      "mmlu114_t4": {"correct": 82, "n": 114},
-      "hellaswag200_t4": {"correct": 126, "n": 200},
-      "tools8_t4": {"correct": 8, "n": 8},
-      "short8_t4": {"correct": 7, "n": 8},
-      "cruxeval50_512t_t4": {"correct": 19, "n": 50, "truncated": 24}
+      "wikitext2_ppl_510_vs_512e_run": 7.09,
+      "tools8_t4": {
+        "correct": 8,
+        "n": 8
+      },
+      "short8_t4": {
+        "correct": 7,
+        "n": 8
+      },
+      "cruxeval50_512t_t4": {
+        "correct": 19,
+        "n": 50,
+        "truncated": 24
+      }
+    }
+  },
+  "paired_cpu_192_relative_to_160": {
+    "arc": {
+      "gained": 18,
+      "lost": 7,
+      "same_label": 219
+    },
+    "mmlu": {
+      "gained": 9,
+      "lost": 9,
+      "same_label": 89
+    },
+    "hellaswag": {
+      "gained": 26,
+      "lost": 11,
+      "same_label": 147
     }
   }
 }
